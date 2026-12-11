@@ -1,0 +1,59 @@
+---
+title: "Linear Regression & Mean Squared Error Intuition"
+description: "Build geometric intuition for slope, intercept, residuals, MSE, R-squared, and outlier sensitivity."
+slug: "linear-regression-intuition"
+technology: "machine-learning"
+category: "Supervised Learning"
+difficulty: "beginner"
+duration: 16
+publishedAt: "2026-12-07"
+order: 1
+status: "published"
+tags: ["machine-learning", "linear-regression", "mse", "supervised"]
+relatedLessons: ["machine-learning/decision-trees-and-overfitting"]
+featured: true
+examTakeaways:
+  - "Simple linear regression models y_hat = w*x + b where w is slope and b is intercept."
+  - "Ordinary Least Squares minimizes Mean Squared Error (MSE), which penalizes large outliers quadratically."
+  - "R-squared measures the proportion of variance in y explained by the model."
+---
+
+<ModeSection mode="understand">
+
+## Fitting the Best Straight Line
+
+Linear regression predicts a continuous numeric target `y_hat` from input features `x` using a weighted linear combination:
+
+<MathBlock
+  formula="\hat{y} = w x + b \qquad \text{and} \qquad \text{MSE} = \frac{1}{n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2"
+  caption="Linear prediction equation and Mean Squared Error objective"
+/>
+
+## Move the Line &amp; Watch Error Respond
+
+Drag **Slope (w)** and **Intercept (b)** below, click **Snap to Least-Squares Fit**, and toggle the outlier to see how a single extreme point pulls MSE upward.
+
+</ModeSection>
+
+<LinearRegressionVisualizer />
+
+<ModeSection mode="revise">
+
+<DefinitionPanel title="Core Regression Metrics" tone="orange">
+- **MSE:** Average squared residual — sensitive to outliers because errors are squared.
+- **RMSE:** Square root of MSE — back in the same units as target `y`.
+- **R² (Coefficient of Determination):** `1 - (SSE / SST)` — closer to `1.0` indicates tighter linear explanation.
+</DefinitionPanel>
+
+</ModeSection>
+
+<ExamTip title="Why Square Residuals Instead of Just Summing (y - y_hat)?">
+Summing raw residuals cancels positive and negative errors out! Squaring makes every error non-negative, penalizes large misses heavily, and keeps the loss smooth and differentiable for gradient descent.
+</ExamTip>
+
+<KnowledgeCheck
+  question="What happens to Mean Squared Error (MSE) when a single extreme outlier is added to the dataset?"
+  options='["MSE decreases automatically", "MSE grows sharply because the outlier residual is squared", "MSE stays identical", "MSE becomes negative"]'
+  correctIndex="1"
+  explanation="Because MSE squares each residual (y - y_hat)^2, a large error on a single outlier contributes disproportionately to the loss."
+/>

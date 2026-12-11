@@ -1,0 +1,78 @@
+---
+title: "NumPy Arrays, Slicing, and Broadcasting"
+description: "Understand n-dimensional ndarrays, shape tuples, 2D slicing views, and vectorized broadcasting."
+slug: "numpy-arrays-and-broadcasting"
+technology: "numpy"
+category: "Arrays & Vectorization"
+difficulty: "beginner"
+duration: 14
+publishedAt: "2026-12-05"
+order: 1
+status: "published"
+tags: ["numpy", "arrays", "broadcasting", "slicing", "vectorization"]
+featured: true
+examTakeaways:
+  - "NumPy ndarrays are homogeneous (all elements share one dtype) and stored in contiguous memory."
+  - "Slicing a NumPy array returns a VIEW, not a copy—modifying a slice updates the original array."
+  - "Broadcasting aligns shapes from right to left; dimensions of size 1 stretch automatically."
+---
+
+<ModeSection mode="understand">
+
+## Why NumPy Beats Python Lists for Math
+
+A standard Python `list` stores pointers to separate objects scattered in memory. A NumPy `ndarray` packs numbers of the same type (`int64`, `float64`) side-by-side in memory so vectorized operations run in compiled C loops.
+
+<DefinitionPanel title="Shape, Dimensions, and Axis">
+Every NumPy array carries `.ndim` (number of axes), `.shape` (tuple of lengths per axis, such as `(3, 4)` for 3 rows and 4 columns), and `.dtype` (element type).
+</DefinitionPanel>
+
+## Experiment With 2D Slicing &amp; Broadcasting
+
+Drag the row and column slice bounds below, then switch to **Broadcasting** to watch a scalar stretch across every cell.
+
+</ModeSection>
+
+<NumPyArrayVisualizer />
+
+<ModeSection mode="understand">
+
+```python
+import numpy as np
+
+arr = np.array([
+    [10, 20, 30, 40],
+    [50, 60, 70, 80],
+    [90, 100, 110, 120],
+])
+
+sub = arr[0:2, 1:3]   # shape (2, 2) -> [[20, 30], [60, 70]]
+shifted = arr + 5     # scalar 5 broadcasts across shape (3, 4)
+```
+
+</ModeSection>
+
+<ModeSection mode="revise">
+
+<ComparisonGrid
+  caption="Python List vs NumPy ndarray"
+  headers='["Property", "Python list", "NumPy ndarray"]'
+  rows='[
+    ["Element types", "Mixed types allowed", "Uniform dtype (e.g., float64)"],
+    ["Slice behavior", "Creates a shallow copy", "Creates a view sharing memory"],
+    ["`+` operator", "Concatenates two lists", "Element-wise addition (with broadcasting)"]
+  ]'
+/>
+
+</ModeSection>
+
+<CommonMistake title="Mutating a Slice Thinking It Is a Copy">
+Because `sub = arr[0:2, 1:3]` returns a **view**, setting `sub[0, 0] = 999` also changes `arr[0, 1]`! Call `.copy()` explicitly whenever you need an independent array.
+</CommonMistake>
+
+<KnowledgeCheck
+  question="Two NumPy arrays have shapes (4, 1) and (1, 3). What is the shape of their sum?"
+  options='["ValueError: incompatible shapes", "(4, 3)", "(1, 1)", "(4, 4)"]'
+  correctIndex="1"
+  explanation="Each dimension of size 1 stretches to match the other array (4 and 3), resulting in shape (4, 3)."
+/>

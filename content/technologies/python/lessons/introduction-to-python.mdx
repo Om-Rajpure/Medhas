@@ -1,0 +1,70 @@
+---
+title: "Introduction to Python & Core Data Types"
+description: "Learn variables, dynamic typing, strings, numbers, lists, and clean Pythonic thinking."
+slug: "introduction-to-python"
+technology: "python"
+category: "Foundations"
+difficulty: "beginner"
+duration: 10
+publishedAt: "2026-12-02"
+order: 1
+status: "published"
+tags: ["python", "variables", "types", "basics"]
+relatedLessons: ["python/python-loops-and-iteration"]
+featured: true
+examTakeaways:
+  - "Python uses indentation (4 spaces by convention) to define code blocks instead of curly braces."
+  - "Core immutable types: int, float, str, bool, tuple. Core mutable types: list, dict, set."
+  - "Use f-strings (f'Hello {name}') for clean, readable formatting."
+---
+
+<ModeSection mode="understand">
+
+## Why Python Powers Data Science & AI
+
+Python reads close to plain English while giving you access to the richest ecosystem of numerical and machine learning libraries (`NumPy`, `Pandas`, `Scikit-learn`, `PyTorch`).
+
+<DefinitionPanel title="Variables Are Labels, Not Rigid Boxes" tone="orange">
+In Python, assigning `score = 92` attaches the name `score` to an integer object `92`. You do not declare types upfront—Python tracks the type on the object itself (`type(score)` returns `int`).
+</DefinitionPanel>
+
+```python
+learner_name = "Aarav"
+lessons_completed = 4
+accuracy = 0.875
+tags = ["sql", "python", "pandas"]
+
+print(f"{learner_name} completed {lessons_completed} lessons ({accuracy:.1%})")
+```
+
+</ModeSection>
+
+<ModeSection mode="revise">
+
+## Built-in Types Cheat Sheet
+
+<ComparisonGrid
+  caption="Python Core Types & Mutability"
+  headers='["Type", "Example", "Mutable?", "Primary Use"]'
+  rows='[
+    ["int / float", "42, 3.14", "No", "Counts, metrics, continuous calculations"],
+    ["str", "\"MEDHAS\"", "No", "Text, labels, identifiers"],
+    ["list", "[10, 20, 30]", "Yes", "Ordered sequences that grow or change"],
+    ["tuple", "(10, 20)", "No", "Fixed coordinate pairs or records"],
+    ["dict", "{\"sql\": 5}", "Yes", "Fast key-value lookup tables"],
+    ["set", "{\"a\", \"b\"}", "Yes", "Unique elements and membership tests"]
+  ]'
+/>
+
+</ModeSection>
+
+<CommonMistake title="Confusing `is` With `==`">
+Use `==` to check whether two values are equal (`a == b`). Reserve `is` strictly for identity checks like `if value is None:`.
+</CommonMistake>
+
+<KnowledgeCheck
+  question="Which Python data structure guarantees unique elements and O(1) average membership checks?"
+  options='["list", "tuple", "set", "str"]'
+  correctIndex="2"
+  explanation="A Python set stores unique hashable elements and supports fast O(1) average-time `in` membership tests."
+/>

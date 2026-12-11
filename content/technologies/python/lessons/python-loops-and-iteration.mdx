@@ -1,0 +1,66 @@
+---
+title: "Python Loops, range(), and Iteration"
+description: "Step through for loops, range(start, stop, step), enumerate(), and clean accumulator patterns."
+slug: "python-loops-and-iteration"
+technology: "python"
+category: "Control Flow"
+difficulty: "beginner"
+duration: 12
+publishedAt: "2026-12-04"
+order: 2
+status: "published"
+tags: ["python", "loops", "for", "range", "enumerate"]
+prerequisites: ["python/introduction-to-python"]
+relatedLessons: ["python/introduction-to-python"]
+featured: true
+examTakeaways:
+  - "range(start, stop, step) includes start and excludes stop."
+  - "Use enumerate(iterable, start=1) when you need both index and item."
+  - "Avoid mutating a list while iterating over that same list directly."
+---
+
+<ModeSection mode="understand">
+
+## Repeating Work Cleanly
+
+Whenever you process rows in a dataset, score quiz answers, or inspect items in a list, loops let you write the logic once and run it across every element.
+
+<RealWorldExample title="Checking Attendance One Row at a Time">
+A `for` loop behaves like a teacher walking down a roster line by line: pick the next name, perform the action inside the indented block, and automatically stop when the list ends.
+</RealWorldExample>
+
+## Trace Python Loops Step-by-Step
+
+Use **Step**, **Auto-Step**, and **Back** below to watch variables update line by line.
+
+</ModeSection>
+
+<PythonLoopVisualizer />
+
+<ModeSection mode="revise">
+
+## Loop Helpers Quick Reference
+
+<ComparisonGrid
+  caption="Common Iteration Idioms"
+  headers='["Pattern", "What It Produces", "When to Use"]'
+  rows='[
+    ["range(5)", "0, 1, 2, 3, 4", "Repeat an action N times"],
+    ["range(2, 9, 2)", "2, 4, 6, 8", "Step through evenly spaced numbers"],
+    ["enumerate(items)", "(0, items[0]), (1, items[1])...", "Need both index and element"],
+    ["zip(a, b)", "(a[0], b[0]), (a[1], b[1])...", "Iterate two sequences side-by-side"]
+  ]'
+/>
+
+</ModeSection>
+
+<ExamTip title="Remember the Exclusive Stop Bound">
+In `range(2, 8, 2)`, `8` is the *exclusive* upper bound, so the final yielded number is `6`, never `8`.
+</ExamTip>
+
+<KnowledgeCheck
+  question="What is the output of `list(range(1, 6, 2))`?"
+  options='["[1, 3, 5]", "[1, 2, 3, 4, 5]", "[1, 3, 5, 6]", "[2, 4, 6]"]'
+  correctIndex="0"
+  explanation="Starting at 1 and stepping by 2 yields 1, 3, and 5; the next value 7 exceeds stop=6 so iteration ends."
+/>

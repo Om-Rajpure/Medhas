@@ -1,0 +1,90 @@
+---
+title: "SQL Joins Explained Visually"
+description: "Master INNER, LEFT, RIGHT, and FULL OUTER joins by tracing how rows match across two tables."
+slug: "sql-joins-explained"
+technology: "sql"
+category: "Querying & Joins"
+difficulty: "beginner"
+duration: 14
+publishedAt: "2026-12-03"
+order: 2
+status: "published"
+tags: ["sql", "joins", "inner join", "left join", "relational"]
+prerequisites: ["sql/introduction-to-sql"]
+relatedLessons: ["sql/introduction-to-sql"]
+featured: true
+examTakeaways:
+  - "INNER JOIN returns only rows with matching keys in both tables."
+  - "LEFT JOIN preserves every row from the left table, filling unmatched right columns with NULL."
+  - "RIGHT JOIN preserves every row from the right table."
+  - "FULL OUTER JOIN preserves all rows from both tables."
+---
+
+<ModeSection mode="understand">
+
+## Why Do We Split Data Across Tables?
+
+Relational databases store `employees` and `departments` in separate tables to avoid duplicating department names across thousands of employee rows. **SQL Joins** reconnect those tables on demand using a shared key such as `dept_id`.
+
+<RealWorldExample title="Attendance Sheet Meets Roster">
+Imagine an employee badge list (left table) and a department directory (right table). An **INNER JOIN** only prints badges whose department code exists in the directory. A **LEFT JOIN** prints *every* employee badge—even a new hire whose department hasn't been assigned yet (`NULL`).
+</RealWorldExample>
+
+## Experiment With Joins Live
+
+Switch between `INNER`, `LEFT`, `RIGHT`, and `FULL OUTER` below to see exactly which rows survive and where `NULL` appears.
+
+</ModeSection>
+
+<SQLJoinVisualizer />
+
+<ModeSection mode="understand">
+
+## Writing Clean Join Queries
+
+Always use explicit `JOIN ... ON` syntax and qualify column names with table aliases (`e.dept_id`, `d.dept_name`) so your queries remain unambiguous when both tables share column names.
+
+```sql
+SELECT e.emp_id, e.name, d.dept_name
+FROM employees e
+LEFT JOIN departments d
+  ON e.dept_id = d.dept_id;
+```
+
+</ModeSection>
+
+<ModeSection mode="revise">
+
+## Join Types Comparison
+
+<ComparisonGrid
+  caption="Quick Join Reference"
+  headers='["Join Type", "Left Unmatched", "Right Unmatched", "Typical Use Case"]'
+  rows='[
+    ["INNER JOIN", "Dropped", "Dropped", "Only records with valid matches in both tables"],
+    ["LEFT JOIN", "Kept (NULL on right)", "Dropped", "Find all customers including those with 0 orders"],
+    ["RIGHT JOIN", "Dropped", "Kept (NULL on left)", "Keep every reference category even if unused"],
+    ["FULL OUTER JOIN", "Kept (NULL on right)", "Kept (NULL on left)", "Reconcile two datasets and spot gaps on both sides"]
+  ]'
+/>
+
+</ModeSection>
+
+<CommonMistake title="Accidentally Turning a LEFT JOIN Into an INNER JOIN">
+If you write `LEFT JOIN departments d ON e.dept_id = d.dept_id WHERE d.dept_name = 'Analytics'`, the `WHERE` clause drops every row where `d.dept_name` is `NULL`, silently collapsing your `LEFT JOIN` into an `INNER JOIN`. Put filter conditions on the right table inside `ON` when you want to keep unmatched left rows.
+</CommonMistake>
+
+<FlashcardDeck
+  cards='[
+    {"front": "Which join keeps all left-table rows even with no match?", "back": "LEFT JOIN (fills right-table columns with NULL)"},
+    {"front": "What happens when join keys are NULL in both tables?", "back": "NULL does not equal NULL in SQL, so two NULL keys do not match in an equality ON clause."},
+    {"front": "How do you find employees with NO department using LEFT JOIN?", "back": "LEFT JOIN departments d ON e.dept_id = d.dept_id WHERE d.dept_id IS NULL"}
+  ]'
+/>
+
+<KnowledgeCheck
+  question="You want a list of ALL customers and their order count, including customers who have placed 0 orders. Which join should you start with?"
+  options='["INNER JOIN orders", "LEFT JOIN orders (customers on the left)", "CROSS JOIN orders", "SELF JOIN"]'
+  correctIndex="1"
+  explanation="Placing customers on the left and using LEFT JOIN orders keeps every customer row even when there are zero matching rows in orders."
+/>

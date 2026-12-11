@@ -1,0 +1,64 @@
+---
+title: "Decision Trees & Overfitting Control"
+description: "Understand recursive splits, Gini impurity, max_depth tuning, and the bias-variance tradeoff."
+slug: "decision-trees-and-overfitting"
+technology: "machine-learning"
+category: "Supervised Learning"
+difficulty: "intermediate"
+duration: 15
+publishedAt: "2026-12-08"
+order: 2
+status: "published"
+tags: ["machine-learning", "decision-trees", "gini", "overfitting", "bias-variance"]
+prerequisites: ["machine-learning/linear-regression-intuition"]
+relatedLessons: ["machine-learning/linear-regression-intuition"]
+featured: false
+examTakeaways:
+  - "Decision trees partition feature space using greedy splits that maximize purity (Gini or Entropy reduction)."
+  - "Shallow trees underfit (high bias); unconstrained deep trees overfit (high variance)."
+  - "Control tree complexity with max_depth, min_samples_leaf, or ensemble methods like Random Forests."
+---
+
+<ModeSection mode="understand">
+
+## Learning Decisions Like a Flowchart
+
+A Decision Tree asks a sequence of yes/no threshold questions (`study_hours <= 4.5?`) to split mixed examples into purer groups at each leaf.
+
+<MathBlock
+  formula="Gini(t) = 1 - \sum_{k=1}^{K} p_k^2"
+  caption="Gini impurity at node t: 0.0 means a pure node containing only one class"
+/>
+
+## Test Tree Depth Live
+
+Switch between `max_depth = 1`, `2`, and `3` to see why high training accuracy can hide validation failure.
+
+</ModeSection>
+
+<DecisionTreeVisualizer />
+
+<ModeSection mode="revise">
+
+<ComparisonGrid
+  caption="Tree Complexity vs Generalization"
+  headers='["Depth", "Train Accuracy", "Validation Accuracy", "Diagnosis"]'
+  rows='[
+    ["Too shallow (max_depth=1)", "Low/Moderate", "Low/Moderate", "Underfitting (high bias)"],
+    ["Well-tuned (max_depth=2)", "High", "High", "Balanced generalization"],
+    ["Too deep (unconstrained)", "Near 100%", "Drops noticeably", "Overfitting (high variance)"]
+  ]'
+/>
+
+</ModeSection>
+
+<CommonMistake title="Choosing max_depth Based on Training Accuracy Alone">
+A tree with `max_depth=None` can memorize nearly every training sample and score ~100% on training data while failing badly on unseen validation data. Always tune depth using cross-validation.
+</CommonMistake>
+
+<KnowledgeCheck
+  question="If a Decision Tree node contains 100% samples from a single class, what is its Gini impurity?"
+  options='["1.0", "0.5", "0.0", "-1.0"]'
+  correctIndex="2"
+  explanation="When p_1 = 1.0 and all other class proportions are 0, Gini = 1 - (1^2) = 0.0 (completely pure)."
+/>

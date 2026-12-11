@@ -1,0 +1,110 @@
+---
+title: "Introduction to SQL & Relational Thinking"
+description: "Understand tables, rows, columns, primary keys, and the logical execution order of a SELECT query."
+slug: "introduction-to-sql"
+technology: "sql"
+category: "Foundations"
+difficulty: "beginner"
+duration: 10
+publishedAt: "2026-12-01"
+order: 1
+status: "published"
+tags: ["sql", "select", "relational", "databases"]
+relatedLessons: ["sql/sql-joins-explained"]
+featured: true
+examTakeaways:
+  - "SQL stands for Structured Query Language and declares WHAT data you want, not HOW to loop over files."
+  - "Tables store entities as rows (records) and attributes as columns (fields)."
+  - "Logical SQL query evaluation order: FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY -> LIMIT."
+  - "Always test missing values with IS NULL or IS NOT NULL, never = NULL."
+---
+
+<ModeSection mode="understand">
+
+## Why SQL Matters
+
+Every modern product — from banking apps to streaming services — stores structured records in relational databases. **SQL (Structured Query Language)** is the universal language for asking questions about that data cleanly and reliably.
+
+<RealWorldExample title="Think of a Spreadsheet With Strict Rules">
+Imagine an organized digital workbook where every sheet (a **table**) tracks one kind of thing — like `students` or `orders`. Each **row** is one specific record (one student), and each **column** enforces one type of fact (`name`, `enrolled_on`, `score`). Unlike a freeform spreadsheet, a relational database guarantees consistent types and unique **Primary Keys** so records never get scrambled.
+</RealWorldExample>
+
+<DefinitionPanel title="Core Relational Terms">
+- **Table:** A structured collection of related records organized into rows and columns.
+- **Primary Key:** A column (or set of columns) that uniquely identifies every row and cannot be `NULL`.
+- **Foreign Key:** A column that references a Primary Key in another table to connect related data.
+</DefinitionPanel>
+
+## Your First Query: SELECT, FROM, WHERE
+
+A basic SQL query reads almost like a plain English sentence:
+
+```sql
+SELECT name, track, score
+FROM learners
+WHERE score >= 85
+ORDER BY score DESC;
+```
+
+Even though you *write* `SELECT` first, the database engine *evaluates* the clauses in a different logical order:
+
+<MermaidDiagram
+  caption="Logical execution order of a SQL SELECT statement"
+  chart="flowchart LR
+    A[FROM] --> B[WHERE]
+    B --> C[GROUP BY]
+    C --> D[HAVING]
+    D --> E[SELECT]
+    E --> F[ORDER BY]"
+/>
+
+</ModeSection>
+
+<ModeSection mode="revise">
+
+## Exam & Interview Quick Sheet
+
+<DefinitionPanel title="SQL in One Sentence" tone="orange">
+SQL is a declarative language for querying, filtering, aggregating, and managing data stored in relational database management systems (RDBMS).
+</DefinitionPanel>
+
+<ComparisonGrid
+  caption="Written Order vs Logical Execution Order"
+  headers='["Order", "Clause", "Purpose"]'
+  rows='[
+    ["1 (Executed first)", "FROM / JOIN", "Identifies source tables and combines rows"],
+    ["2", "WHERE", "Filters individual rows before grouping"],
+    ["3", "GROUP BY", "Buckets rows into summary groups"],
+    ["4", "HAVING", "Filters aggregated groups"],
+    ["5", "SELECT", "Projects final columns and aliases"],
+    ["6", "ORDER BY", "Sorts final result rows"]
+  ]'
+/>
+
+</ModeSection>
+
+<CommonMistake title="Never Compare NULL With Equals (=)">
+Writing `WHERE discount = NULL` always returns zero rows because `NULL` means *unknown*, not zero or empty string. Use `WHERE discount IS NULL` instead.
+</CommonMistake>
+
+<ExamTip title="Interview Favorite: Why Can't WHERE Use a SELECT Alias?">
+Because `WHERE` executes **before** `SELECT`! Any column alias defined in `SELECT` does not exist yet during `WHERE`, though most databases allow aliases inside `ORDER BY` (which runs after `SELECT`).
+</ExamTip>
+
+<KnowledgeCheck
+  question="In logical SQL execution, which clause runs BEFORE SELECT?"
+  options='["ORDER BY", "LIMIT", "WHERE", "OFFSET"]'
+  correctIndex="2"
+  explanation="FROM and WHERE execute before SELECT projects columns and aliases; ORDER BY and LIMIT execute after SELECT."
+/>
+
+<PracticeChallenge
+  title="Write a Clean Filtered Query"
+  prompt="Write a SQL query on table `orders(id, customer_id, amount, status)` to return `id` and `amount` for all 'completed' orders above 500, sorted highest amount first."
+  hint="Filter with WHERE using single quotes for string literals, then sort with ORDER BY amount DESC."
+  solution="SELECT id, amount
+FROM orders
+WHERE status = 'completed'
+  AND amount > 500
+ORDER BY amount DESC;"
+/>

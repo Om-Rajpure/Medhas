@@ -1,0 +1,71 @@
+---
+title: "Pandas DataFrames Essentials"
+description: "Filter rows, select columns, distinguish .loc from .iloc, and summarize groups with groupby()."
+slug: "pandas-dataframes-essentials"
+technology: "pandas"
+category: "DataFrames & Aggregation"
+difficulty: "beginner"
+duration: 15
+publishedAt: "2026-12-06"
+order: 1
+status: "published"
+tags: ["pandas", "dataframe", "groupby", "loc", "iloc"]
+featured: true
+examTakeaways:
+  - "A DataFrame is a 2D labeled table; each column is a Pandas Series."
+  - ".loc uses explicit labels (inclusive stop); .iloc uses 0-based integer positions (exclusive stop)."
+  - "Combine boolean conditions with & and | (wrapped in parentheses), not Python `and`/`or`."
+---
+
+<ModeSection mode="understand">
+
+## Tabular Data Powerhouse
+
+Think of a **Pandas DataFrame** as SQL + NumPy combined in Python: named columns with rich types, intuitive row filtering, missing-value handling, and one-line `groupby()` aggregations.
+
+## Explore Filtering, Sorting &amp; GroupBy Live
+
+Filter learners by track and score below, or toggle **GroupBy Track** to inspect mean score and study hours per group.
+
+</ModeSection>
+
+<PandasDataFrameExplorer />
+
+<ModeSection mode="understand">
+
+```python
+import pandas as pd
+
+# Boolean filtering requires & with parentheses around each mask
+high_sql = df[(df["track"] == "SQL") & (df["score"] >= 85)]
+
+# GroupBy split-apply-combine
+summary = df.groupby("track")[["score", "hours"]].mean()
+```
+
+</ModeSection>
+
+<ModeSection mode="revise">
+
+<ComparisonGrid
+  caption=".loc vs .iloc Key Differences"
+  headers='["Feature", ".loc[]", ".iloc[]"]'
+  rows='[
+    ["Indexing basis", "Row/column labels", "Integer positions (0-based)"],
+    ["Slice stop bound", "Inclusive (includes end label)", "Exclusive (like Python lists)"],
+    ["Boolean masks", "Supported directly", "Requires .to_numpy() or array mask"]
+  ]'
+/>
+
+</ModeSection>
+
+<CommonMistake title="Using Python `and` Instead of `&` in DataFrame Masks">
+Writing `df[df["track"] == "SQL" and df["score"] >= 85]` raises `ValueError: The truth value of a Series is ambiguous`. Always use `&` (and), `|` (or), and `~` (not) with parentheses around each comparison.
+</CommonMistake>
+
+<KnowledgeCheck
+  question="Which expression correctly selects rows 0, 1, and 2 (first three rows) using integer position?"
+  options='["df.iloc[0:3]", "df.loc[0:3]", "df.iloc[1:3]", "df.filter(0, 3)"]'
+  correctIndex="0"
+  explanation="`.iloc[0:3]` uses exclusive stop indexing at positions 0, 1, and 2 (three rows)."
+/>
