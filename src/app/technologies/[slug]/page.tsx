@@ -1,0 +1,110 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight, BookOpen, Clock } from "lucide-react";
+import { TechnologyDetailClient } from "@/components/learning/TechnologyDetailClient";
+import { getContentSnapshot, getTechnologyBySlug } from "@/lib/content/discovery";
+
+export function generateStaticParams() {
+  return getContentSnapshot().technologies.map((tech) => ({ slug: tech.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const tech = getTechnologyBySlug(slug);
+  if (!tech) {
+    return { title: "Technology Not Found" };
+  }
+
+  return {
+    title: `${tech.name} Track`,
+    description: tech.description,
+    alternates: {
+      canonical: `/technologies/${tech.slug}`,
+    },
+  };
+}
+
+export default async function TechnologyDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const tech = getTechnologyBySlug(slug);
+
+  if (!tech) {
+    notFound();
+  }
+
+  const starterLesson =
+    (tech.recommendedStartSlug
+      ? tech.lessons.find((l) => l.frontmatter.slug === tech.recommendedStartSlug)
+      : null) ?? tech.lessons[0] ?? null;
+
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+      <Link
+        href="/technologies"
+        className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-ink-muted hover:text-brand-orange"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        <span>All Technologies</span>
+      </Link>
+
+      <header className="mt-4 rounded-2xl border border-border-warm bg-surface p-6 shadow-2xs sm:p-8">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-lg border border-border-warm bg-canvas px-2.5 py-1 font-mono text-xs font-semibold text-ink-muted">
+            {tech.category}
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-lg border border-border-warm bg-canvas px-2.5 py-1 font-mono text-xs font-semibold text-ink">
+            <BookOpen className="h-3.5 w-3.5 text-brand-orange" aria-hidden="true" />
+            <span>
+              {tech.lessonCount} {tech.lessonCount === 1 ? "lesson" : "lessons"}
+            </span>
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-lg border border-border-warm bg-canvas px-2.5 py-1 font-mono text-xs text-ink-muted">
+            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{tech.totalDurationMinutes} min</span>
+          </span>
+        </div>
+
+        <h1 className="mt-3 text-3xl font-extrabold text-ink sm:text-4xl">{tech.name}</h1>
+        <p className="mt-2 max-w-2xl text-base leading-relaxed text-ink-muted">
+          {tech.description}
+        </p>
+
+        {starterLesson && (
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <Link
+              href={`/technologies/${tech.slug}/${starterLesson.frontmatter.slug}`}
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand-orange px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-orange-hover"
+            >
+              <span>Start with: {starterLesson.frontmatter.title}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        )}
+      </header>
+
+      <TechnologyDetailClient
+        techSlug={tech.slug}
+        lessons={tech.lessons.map((lesson) => ({
+          id: lesson.id,
+          slug: lesson.frontmatter.slug,
+          title: lesson.frontmatter.title,
+          description: lesson.frontmatter.description,
+          category: lesson.frontmatter.category,
+          difficulty: lesson.frontmatter.difficulty,
+          duration: lesson.frontmatter.duration,
+          order: lesson.frontmatter.order,
+          tags: lesson.frontmatter.tags,
+        }))}
+      />
+    </div>
+  );
+}
