@@ -1,0 +1,309 @@
+---
+id: "sql-t01-s01"
+slug: "introduction-to-sql"
+title: "Introduction to SQL"
+sectionNumber: "01"
+order: 1
+description: "Understand what SQL stands for, why relational databases need it, how SQL queries communicate with a DBMS, and how to read a basic SELECT statement."
+duration: 12
+status: "published"
+modes: ["understand", "revise", "interview"]
+completable: true
+---
+
+<ModeSection mode="understand">
+
+## Learning Objectives
+
+After completing this section, you will be able to:
+
+- Explain what **SQL** stands for and define it accurately.
+- Understand why applications and teams rely on SQL instead of scattered spreadsheets.
+- Distinguish clearly between **SQL**, a **database**, and a **DBMS**.
+- Trace how a SQL query travels from a user or app to a result table.
+- Read a simple `SELECT ... FROM ... WHERE` query line by line and predict its output.
+
+---
+
+## The Mumbai College Problem: Why Scattered Files Break Down
+
+Imagine a busy college in Mumbai with **5,000 students**. Every semester, the college office has to track student names, roll numbers, branches, attendance, semester marks, fee receipts, and contact details.
+
+Now imagine all of that information sitting across **hundreds of separate Excel files** on different staff computers. Look at what goes wrong right away:
+
+- Finding one student's marks means hunting through dozens of folders.
+- Updating a student's phone number in the attendance sheet leaves the **old** phone number inside the exam fee sheet.
+- Generating a report for the entire IT department becomes a slow copy-paste marathon.
+
+<CollegeChaosComparison />
+
+To manage data cleanly at scale, we store records in an organized **database** and talk to it using **SQL**.
+
+---
+
+## What Is SQL?
+
+<DefinitionPanel title="Standard Definition — SQL">
+**SQL (Structured Query Language)** is a standardized language used to define, manipulate, retrieve, and manage data in relational database systems.
+</DefinitionPanel>
+
+In plain words: **SQL is the language through which users and applications communicate with relational databases.** Instead of opening files and scrolling row by row, you write an SQL request asking for what you want or what needs to change, such as:
+
+- Show all students.
+- Find students from the `IT` branch.
+- Add a new student record.
+- Change a student's city.
+- Remove a specific student record.
+
+---
+
+## Why Do We Need SQL?
+
+Here are the six core jobs SQL handles every day, with familiar examples:
+
+1. **Retrieve required data:** Display all orders placed on a food delivery app in December above ₹500.
+2. **Insert new records:** Register a newly admitted First-Year Engineering student into the college portal.
+3. **Modify existing information:** Update a passenger's boarding station or a student's branch after counseling.
+4. **Delete records:** Remove a cancelled duplicate entry or expired temporary booking.
+5. **Create and manage database structures:** Create a new `exam_results` table before semester exams begin.
+6. **Control access and permissions:** Allow a class teacher to view attendance while restricting fee-edit permissions to the accounts office through supported database features.
+
+---
+
+## SQL Is Not a Database
+
+Beginners very often mix up three separate things. Keep them crystal clear:
+
+<ComparisonGrid
+  caption="SQL vs. Database vs. DBMS"
+  headers='["Term", "What It Actually Is", "Quick Analogy"]'
+  rows='[
+    ["SQL", "The standardized query language used to communicate with a relational database.", "The language you speak when ordering at a counter."],
+    ["Database", "An organized electronic collection of related data.", "The organized storeroom or ledger holding all records."],
+    ["DBMS", "Software that creates, manages, secures, and serves the database.", "The manager who listens to your request and fetches items safely."]
+  ]'
+/>
+
+<TechnicalNote title="Scope Note">
+In this section, we focus on how SQL acts as the communication language. You will explore full DBMS responsibilities and architectures in **Topic 02: Database Management Systems**.
+</TechnicalNote>
+
+---
+
+## How SQL Communication Works
+
+When your college portal shows your marks, your browser isn't directly digging through raw hard-disk files. A clean five-step conversation happens:
+
+`USER / APPLICATION` &rarr; `SQL QUERY` &rarr; `RELATIONAL DBMS` &rarr; `DATABASE` &rarr; `QUERY RESULT`
+
+Let us trace a real query on a sample `students` table:
+
+| student_id | name | branch |
+|---|---|---|
+| 101 | Rahul | IT |
+| 102 | Priya | CS |
+| 103 | Aman | IT |
+| 104 | Sneha | EXTC |
+
+Suppose an admin asks for all students in the **IT** branch using Oracle-compatible SQL:
+
+```sql
+SELECT *
+FROM students
+WHERE branch = 'IT';
+```
+
+**Line-by-line breakdown:**
+
+- `SELECT`: Requests data columns to display in the result.
+- `*`: Requests **all** columns (`student_id`, `name`, `branch`).
+- `FROM`: Identifies the source table.
+- `students`: The name of the table containing student records.
+- `WHERE`: Applies a filter condition to keep only matching rows.
+- `branch = 'IT'`: Keeps records whose `branch` value is `'IT'` (single quotes wrap text literals in SQL).
+
+**Expected Output:**
+
+| student_id | name | branch |
+|---|---|---|
+| 101 | Rahul | IT |
+| 103 | Aman | IT |
+
+---
+
+## Interactive Flow & SQL Query Explorer
+
+Explore each stage of the SQL communication pipeline and run safe, predefined queries on a sample dataset below.
+
+<SqlIntroVisualizer />
+
+<CommonMistake title="Calling SQL a Database Software">
+Saying "We store our student records in SQL" is technically inaccurate. Records are stored in a **database** managed by a **DBMS** (such as Oracle, PostgreSQL, or MySQL); **SQL** is the *language* you send to that DBMS.
+</CommonMistake>
+
+---
+
+## Knowledge Checkpoints
+
+<KnowledgeCheck
+  question="What is SQL?"
+  options='["Database software", "A language used to work with relational databases", "A spreadsheet application", "An operating system"]'
+  correctIndex="1"
+  explanation="SQL (Structured Query Language) is a standardized language used by users and applications to define, retrieve, manipulate, and manage data in relational databases."
+/>
+
+<KnowledgeCheck
+  question="Which SQL clause specifies the source table containing the records?"
+  options='["WHERE", "SELECT", "FROM", "ORDER"]'
+  correctIndex="2"
+  explanation="FROM specifies the table (such as FROM students), SELECT specifies which columns to return, and WHERE filters which rows match."
+/>
+
+</ModeSection>
+
+<ModeSection mode="revise">
+
+## Exam Revision — Section 01: Introduction to SQL
+
+<ExamConceptCard
+  concept="SQL (Structured Query Language)"
+  fullForm="SQL = Structured Query Language"
+  definition="SQL is a standardized language used to define, retrieve, manipulate, and manage data in relational database systems."
+  oneLiner="SQL = The language used to communicate with relational databases."
+  keywords='["Structured", "Query", "Language", "Database", "Retrieve", "Manipulate", "Relational"]'
+  syntax="SELECT *
+FROM students
+WHERE branch = \u0027IT\u0027;"
+  facts='["SQL is a language, NOT a database and NOT a DBMS.", "SELECT chooses columns (* means all columns), FROM picks the table, and WHERE filters rows.", "Text values in WHERE use single quotes (\u0027IT\u0027)."]'
+  commonMistake="Writing that SQL is a database or spreadsheet software in exam definitions."
+  likelyQuestions='["Expand SQL and define it in two sentences.", "Differentiate between SQL, Database, and DBMS.", "Explain the role of SELECT, FROM, and WHERE with an example."]'
+/>
+
+<ComparisonGrid
+  caption="One-Minute Comparison: SQL vs. Database vs. DBMS"
+  headers='["Concept", "Meaning", "Example"]'
+  rows='[
+    ["SQL", "Language to query and manage relational data", "SELECT * FROM students;"],
+    ["Database", "Organized electronic collection of related data", "College student & exam records"],
+    ["DBMS", "Software that manages and controls the database", "Oracle Database, MySQL, PostgreSQL"]
+  ]'
+/>
+
+### Short-Answer Quick Recall
+
+- **Is SQL a database?** No. SQL is the *language* used to talk to a relational database.
+- **What does `SELECT` do?** Requests the columns/data to return.
+- **What does `FROM` specify?** Identifies the source table (`students`).
+- **What is the purpose of `WHERE`?** Filters rows so only records matching a condition (such as `branch = 'IT'`) are returned.
+
+<FlashcardDeck
+  cards='[
+    {"front": "What is the full form of SQL?", "back": "Structured Query Language."},
+    {"front": "Is SQL a database? Explain in one line.", "back": "No — a database is the organized collection of data, whereas SQL is the language used to communicate with it."},
+    {"front": "In SELECT * FROM students WHERE branch = \u0027IT\u0027;, what does * mean?", "back": "The asterisk (*) requests all columns from the students table."},
+    {"front": "Trace the 5-step SQL communication flow.", "back": "User / Application -> SQL Query -> Relational DBMS -> Database -> Query Result."}
+  ]'
+/>
+
+<MCQPractice
+  title="Section 01 Exam MCQ Practice"
+  questions='[
+    {
+      "id": "s01-mcq-1",
+      "question": "What does SQL stand for?",
+      "options": [
+        "Sequential Query Logic",
+        "Structured Query Language",
+        "System Query Layer",
+        "Standard Quick Lookup"
+      ],
+      "correctIndex": 1,
+      "explanation": "SQL stands for Structured Query Language."
+    },
+    {
+      "id": "s01-mcq-2",
+      "question": "Which statement accurately distinguishes SQL from a DBMS?",
+      "options": [
+        "SQL is the storage hard drive; DBMS is the spreadsheet",
+        "SQL is the query language; DBMS is the software that manages the database",
+        "SQL and DBMS are identical terms",
+        "DBMS can only run without SQL"
+      ],
+      "correctIndex": 1,
+      "explanation": "A DBMS is the database management software, while SQL is the standardized language used to send instructions to a relational DBMS."
+    },
+    {
+      "id": "s01-mcq-3",
+      "question": "In `SELECT * FROM students WHERE branch = \u0027IT\u0027;`, which clause filters matching rows?",
+      "options": ["SELECT", "FROM", "WHERE", "students"],
+      "correctIndex": 2,
+      "explanation": "WHERE applies the filter condition (branch = \u0027IT\u0027) so only IT students appear in the result."
+    }
+  ]'
+/>
+
+</ModeSection>
+
+<ModeSection mode="interview">
+
+## Interview Preparation — Section 01: Introduction to SQL
+
+<InterviewQA
+  items='[
+    {
+      "id": "s01-int-1",
+      "category": "Beginner",
+      "question": "What is SQL, and what does SQL stand for?",
+      "modelAnswer": "SQL stands for Structured Query Language. It is a standardized language used to define, retrieve, manipulate, and manage data stored in relational database systems.",
+      "detailedExplanation": "Users and applications send SQL statements to a Relational DBMS, which reads or updates the database and returns a structured result.",
+      "example": "SELECT * FROM students WHERE branch = \u0027IT\u0027;",
+      "commonMistakeToAvoid": "Saying SQL stands for Standard Query Language or calling SQL a database software.",
+      "followUp": "Can you name three actions you can perform using SQL besides reading data?",
+      "interviewerExpects": "Exact full form and clear definition covering defining, retrieving, and manipulating relational data."
+    },
+    {
+      "id": "s01-int-2",
+      "category": "Conceptual",
+      "question": "Is SQL a programming language?",
+      "modelAnswer": "SQL is a domain-specific declarative query language designed for relational data rather than a general-purpose procedural programming language like Python or Java.",
+      "detailedExplanation": "Instead of writing step-by-step loops to build UIs or OS apps, you declare what data you want or want to modify, and the database engine executes it.",
+      "commonMistakeToAvoid": "Saying SQL is not a language at all, or claiming you can build complete web/mobile user interfaces solely in SQL.",
+      "followUp": "What does it mean when people say SQL is declarative?",
+      "interviewerExpects": "Understanding that SQL specializes in database operations rather than general-purpose application logic."
+    },
+    {
+      "id": "s01-int-3",
+      "category": "Tricky",
+      "question": "Is SQL a database? What is the difference between SQL and a DBMS?",
+      "modelAnswer": "No, SQL is not a database. A database is the organized collection of data, a DBMS is the software that manages that data, and SQL is the language used to communicate with a relational DBMS.",
+      "detailedExplanation": "For example, Oracle Database or PostgreSQL is the DBMS software managing your college database, whereas `SELECT * FROM students;` is the SQL query sent to it.",
+      "commonMistakeToAvoid": "Saying \u0027My data is saved inside SQL\u0027 or confusing SQL with Oracle/MySQL products.",
+      "followUp": "If an app clicks a button to view IT students, which component runs the query?",
+      "interviewerExpects": "Clean separation of language (SQL), data collection (Database), and management software (DBMS)."
+    },
+    {
+      "id": "s01-int-4",
+      "category": "Basic",
+      "question": "Why do we use SQL, and how does an SQL query interact with a database?",
+      "modelAnswer": "We use SQL to retrieve, insert, update, delete, structure, and control access to relational data consistently. An application sends an SQL query to the Relational DBMS, which accesses the database and returns the query result.",
+      "detailedExplanation": "The five-stage flow is User/Application -> SQL Query -> Relational DBMS -> Database -> Query Result.",
+      "example": "SELECT * FROM students WHERE branch = \u0027IT\u0027;",
+      "commonMistakeToAvoid": "Claiming the user directly reads raw disk files without passing through the DBMS.",
+      "followUp": "What happens in that query if you remove the WHERE clause?",
+      "interviewerExpects": "Clear understanding of the request-to-DBMS-to-result flow."
+    },
+    {
+      "id": "s01-int-5",
+      "category": "Scenario-Based",
+      "question": "A Mumbai college stores 5,000 student marks and contact numbers across hundreds of Excel sheets, causing mismatched phone numbers and slow department reports. Why would moving to a database with SQL help?",
+      "modelAnswer": "A centralized database keeps related student records in a consistent structure, and SQL lets staff query, filter by branch, and update contact details cleanly from one place instead of editing multiple disconnected Excel copies.",
+      "detailedExplanation": "For example, finding all IT-branch students becomes a single `SELECT * FROM students WHERE branch = \u0027IT\u0027;` query instead of merging dozens of spreadsheets manually.",
+      "example": "SELECT * FROM students WHERE branch = \u0027IT\u0027;",
+      "commonMistakeToAvoid": "Claiming SQL automatically fixes typos without anyone validating inputs.",
+      "followUp": "In `SELECT * FROM students WHERE branch = \u0027IT\u0027;`, what does SELECT do vs. FROM vs. WHERE?",
+      "interviewerExpects": "Connecting practical organizational problems directly to databases and SQL querying."
+    }
+  ]'
+/>
+
+</ModeSection>

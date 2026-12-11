@@ -15,6 +15,14 @@ export const LazySQLJoinVisualizer = dynamic(
   { ssr: false, loading: () => <VisualizerFallback label="SQL Join Visualizer" /> },
 );
 
+export const LazySQLFoundationsExplorer = dynamic(
+  () =>
+    import("@/components/visualizers/SQLFoundationsExplorer").then(
+      (m) => m.SQLFoundationsExplorer,
+    ),
+  { ssr: false, loading: () => <VisualizerFallback label="SQL Foundations Explorer" /> },
+);
+
 export const LazyPythonLoopVisualizer = dynamic(
   () => import("@/components/visualizers/PythonLoopVisualizer").then((m) => m.PythonLoopVisualizer),
   { ssr: false, loading: () => <VisualizerFallback label="Python Loop Visualizer" /> },
@@ -52,4 +60,46 @@ export const LazyDecisionTreeVisualizer = dynamic(
 export const LazyMermaidDiagram = dynamic(
   () => import("@/components/mdx/MermaidDiagram").then((m) => m.MermaidDiagram),
   { ssr: false, loading: () => <VisualizerFallback label="Diagram" /> },
+);
+
+export const LazyCollegeChaosComparison = dynamic(
+  () => import("@/components/visualizers/SqlIntroVisualizer").then((m) => m.CollegeChaosComparison),
+  { ssr: false, loading: () => <VisualizerFallback label="College Record Comparison" /> },
+);
+
+export const LazySqlIntroVisualizer = dynamic(
+  () => import("@/components/visualizers/SqlIntroVisualizer").then((m) => m.SqlIntroVisualizer),
+  { ssr: false, loading: () => <VisualizerFallback label="SQL Query Explorer" /> },
+);
+
+export const LazyUnderstandingDataVisualizer = dynamic(
+  () =>
+    import("@/components/visualizers/UnderstandingDataVisualizer").then(
+      (m) => m.UnderstandingDataVisualizer,
+    ),
+  { ssr: false, loading: () => <VisualizerFallback label="Data Context Builder" /> },
+);
+
+export const LazyEntityAttributeVisualizer = dynamic(
+  () =>
+    import("@/components/visualizers/EntityAttributeVisualizer").then(
+      (m) => m.EntityAttributeVisualizer,
+    ),
+  { ssr: false, loading: () => <VisualizerFallback label="Entity Builder" /> },
+);
+
+export const LazyDatabaseExplorerVisualizer = dynamic(
+  () =>
+    import("@/components/visualizers/DatabaseExplorerVisualizer").then(
+      (m) => m.DatabaseExplorerVisualizer,
+    ),
+  { ssr: false, loading: () => <VisualizerFallback label="Database Explorer" /> },
+);
+
+export const LazyCrudSimulatorVisualizer = dynamic(
+  () =>
+    import("@/components/visualizers/CrudSimulatorVisualizer").then(
+      (m) => m.CrudSimulatorVisualizer,
+    ),
+  { ssr: false, loading: () => <VisualizerFallback label="CRUD Simulator" /> },
 );

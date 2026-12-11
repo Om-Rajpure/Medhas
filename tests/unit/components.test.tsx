@@ -1,7 +1,29 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { ModeSection } from "@/components/mdx/EducationalBlocks";
 import { FlashcardDeck, KnowledgeCheck } from "@/components/mdx/InteractiveBlocks";
+import { LearningModeProvider, useLearningMode } from "@/components/mdx/LearningModeContext";
+import {
+  InterviewQA,
+  MCQPractice,
+  RevisionChecklist,
+} from "@/components/mdx/TopicStudyBlocks";
+import { SectionNavigationProvider } from "@/components/learning/SectionNavigationContext";
+import {
+  DesktopSectionNav,
+  MobileSectionNav,
+} from "@/components/learning/SectionNavigationPanels";
+import { TopicSection } from "@/components/mdx/TopicSection";
+import { CrudSimulatorVisualizer } from "@/components/visualizers/CrudSimulatorVisualizer";
+import { DatabaseExplorerVisualizer } from "@/components/visualizers/DatabaseExplorerVisualizer";
+import { EntityAttributeVisualizer } from "@/components/visualizers/EntityAttributeVisualizer";
+import { SQLFoundationsExplorer } from "@/components/visualizers/SQLFoundationsExplorer";
 import { SQLJoinVisualizer } from "@/components/visualizers/SQLJoinVisualizer";
+import {
+  CollegeChaosComparison,
+  SqlIntroVisualizer,
+} from "@/components/visualizers/SqlIntroVisualizer";
+import { UnderstandingDataVisualizer } from "@/components/visualizers/UnderstandingDataVisualizer";
 import { PracticeArenaClient } from "@/components/learning/PracticeArenaClient";
 
 describe("Interactive learning components", () => {
@@ -82,5 +104,238 @@ describe("Interactive learning components", () => {
     }
 
     expect(screen.getByText(/You scored 4 out of 4/i)).toBeInTheDocument();
+  });
+
+  it("SQLFoundationsExplorer switches between relational structure and execution stepper", () => {
+    render(<SQLFoundationsExplorer />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Primary Key" }));
+    expect(screen.getByText(/Primary Key: students.student_id/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("tab", { name: /Query Execution Stepper/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Common Trap \(= NULL\)/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /3\. SELECT/i }));
+    expect(screen.getByText(/0 rows returned/i)).toBeInTheDocument();
+  });
+
+  it("MCQPractice, InterviewQA, and RevisionChecklist work interactively", () => {
+    render(
+      <div>
+        <MCQPractice
+          title="Sample MCQ"
+          questions={[
+            {
+              id: "m1",
+              question: "Which clause filters rows?",
+              options: ["SELECT", "WHERE"],
+              correctIndex: 1,
+              explanation: "WHERE filters rows.",
+            },
+          ]}
+        />
+        <InterviewQA
+          items={[
+            {
+              id: "iq1",
+              category: "Tricky",
+              question: "Why does = NULL fail?",
+              modelAnswer: "NULL means unknown.",
+              detailedExplanation: "Three-valued logic yields UNKNOWN.",
+              followUp: "Use IS NULL.",
+              interviewerExpects: "Understanding of UNKNOWN.",
+            },
+          ]}
+        />
+        <RevisionChecklist title="Ready?" items={["Item A", "Item B"]} />
+      </div>,
+    );
+
+    fireEvent.click(screen.getByRole("radio", { name: "WHERE" }));
+    fireEvent.click(screen.getByRole("button", { name: "Check Answer" }));
+    expect(screen.getByText("Score: 1/1 checked (1 total)")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /View explanation/i }));
+    expect(screen.getByText("Three-valued logic yields UNKNOWN.")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("checkbox", { name: "Item A" }));
+    expect(screen.getByText("1 / 2 checked")).toBeInTheDocument();
+  });
+
+  it("switching learning modes preserves KnowledgeCheck state", () => {
+    function Harness() {
+      const { setMode } = useLearningMode();
+      return (
+        <div>
+          <button type="button" onClick={() => setMode("revise")}>
+            To Revise
+          </button>
+          <button type="button" onClick={() => setMode("interview")}>
+            To Interview
+          </button>
+          <button type="button" onClick={() => setMode("understand")}>
+            To Understand
+          </button>
+          <ModeSection mode="understand">
+            <KnowledgeCheck
+              question="Check persistence"
+              options={["Opt A", "Opt B"]}
+              correctIndex={0}
+              explanation="Opt A is right."
+            />
+          </ModeSection>
+          <ModeSection mode="revise">
+            <p>Revise Body</p>
+          </ModeSection>
+          <ModeSection mode="interview">
+            <p>Interview Body</p>
+          </ModeSection>
+        </div>
+      );
+    }
+
+    render(
+      <LearningModeProvider>
+        <Harness />
+      </LearningModeProvider>,
+    );
+
+    fireEvent.click(screen.getByRole("radio", { name: "Opt A" }));
+    fireEvent.click(screen.getByRole("button", { name: "Check Answer" }));
+    expect(screen.getByText("Correct!")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "To Revise" }));
+    fireEvent.click(screen.getByRole("button", { name: "To Interview" }));
+    fireEvent.click(screen.getByRole("button", { name: "To Understand" }));
+    expect(screen.getByText("Correct!")).toBeInTheDocument();
+  });
+
+  it("Section navigation renders data-driven sections, tracks completion separately, and navigates prev/next", () => {
+    const sections = [
+      { id: "sec-1", title: "Introduction to SQL", order: 1, completable: true },
+      { id: "sec-2", title: "Understanding Data", order: 2, completable: true },
+    ];
+    let collapsed = false;
+    const scrollIntoViewMock = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoViewMock;
+
+    const { rerender } = render(
+      <LearningModeProvider>
+        <SectionNavigationProvider
+          lessonId="sql/introduction-to-sql"
+          topicNumber="01"
+          topicTitle="Introduction to SQL"
+          technologySlug="sql"
+          technologyName="SQL"
+          sections={sections}
+          availableTopics={[
+            {
+              id: "sql/introduction-to-sql",
+              topicNumber: "01",
+              title: "Introduction to SQL",
+              href: "/technologies/sql/introduction-to-sql",
+            },
+          ]}
+        >
+          <MobileSectionNav />
+          <DesktopSectionNav
+            collapsed={collapsed}
+            onToggleCollapse={() => {
+              collapsed = !collapsed;
+            }}
+          />
+          <TopicSection id="sec-1">Body 1</TopicSection>
+          <TopicSection id="sec-2">Body 2</TopicSection>
+        </SectionNavigationProvider>
+      </LearningModeProvider>,
+    );
+
+    expect(screen.getByText("0/2 done")).toBeInTheDocument();
+    expect(screen.getByText("1 / 2 viewed")).toBeInTheDocument();
+
+    // Mark section 1 complete explicitly
+    fireEvent.click(screen.getAllByRole("button", { name: "Mark Section Complete" })[0]!);
+    expect(screen.getByText("1/2 done")).toBeInTheDocument();
+
+    // Navigate to next section via section prev/next button
+    fireEvent.click(screen.getByRole("button", { name: /Next: 02\. Understanding Data/i }));
+    expect(scrollIntoViewMock).toHaveBeenCalled();
+
+    // Mobile dropdown opens and closes on selection
+    fireEvent.click(screen.getByRole("button", { name: /On this page/i }));
+    expect(screen.getByRole("navigation", { name: "Mobile section navigation" })).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole("navigation", { name: "Mobile section navigation" }).querySelector("button")!,
+    );
+    expect(
+      screen.queryByRole("navigation", { name: "Mobile section navigation" }),
+    ).not.toBeInTheDocument();
+
+    // Collapse desktop nav
+    rerender(
+      <LearningModeProvider>
+        <SectionNavigationProvider
+          lessonId="sql/introduction-to-sql"
+          topicNumber="01"
+          topicTitle="Introduction to SQL"
+          technologySlug="sql"
+          technologyName="SQL"
+          sections={sections}
+          availableTopics={[]}
+        >
+          <DesktopSectionNav collapsed={true} onToggleCollapse={() => {}} />
+        </SectionNavigationProvider>
+      </LearningModeProvider>,
+    );
+    expect(screen.getByRole("button", { name: "Expand section navigation" })).toBeInTheDocument();
+  });
+
+  it("Topic 01 visualizers render and respond accurately across Sections 01-05", () => {
+    render(
+      <div>
+        <CollegeChaosComparison />
+        <SqlIntroVisualizer />
+        <UnderstandingDataVisualizer />
+        <EntityAttributeVisualizer />
+        <DatabaseExplorerVisualizer />
+        <CrudSimulatorVisualizer />
+      </div>,
+    );
+
+    // Section 01: College comparison & SQL Query Explorer
+    fireEvent.click(screen.getByRole("tab", { name: "Organized SQL Database" }));
+    expect(screen.getByText(/Centralized College Database \+ SQL/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Show students from Mumbai" }));
+    expect(screen.getByText(/Simulated Result Table \(2 of 4 rows\)/i)).toBeInTheDocument();
+
+    // Section 02: Data context builder
+    fireEvent.click(screen.getByRole("button", { name: /Reveal Labels & Context/i }));
+    expect(screen.getByText(/Structured Table \+ Context \(Information\)/i)).toBeInTheDocument();
+
+    // Section 03: Entity Builder
+    fireEvent.click(screen.getByRole("button", { name: "Bike Entity" }));
+    expect(
+      screen.getByRole("button", { name: "Instance 1: Yamaha RX100" }),
+    ).toBeInTheDocument();
+
+    // Section 04: Digital College Database Organizer
+    fireEvent.click(screen.getByRole("tab", { name: "Courses" }));
+    expect(screen.getByText(/Database Management Systems/)).toBeInTheDocument();
+
+    // Section 05: CRUD Simulator CREATE + duplicate rejection + WHERE danger
+    fireEvent.click(screen.getByRole("button", { name: "Add Student" }));
+    expect(screen.getByText(/Current `students` Table \(4 rows\)/i)).toBeInTheDocument();
+
+    // Attempting duplicate 101 shows friendly error
+    fireEvent.change(screen.getByLabelText("Student ID"), { target: { value: "101" } });
+    fireEvent.click(screen.getByRole("button", { name: "Add Student" }));
+    expect(screen.getByRole("alert")).toHaveTextContent(/Duplicate Student ID 101 rejected/i);
+
+    // Reset restores 3 rows
+    fireEvent.click(screen.getByRole("button", { name: "Reset Dataset" }));
+    expect(screen.getByText(/Current `students` Table \(3 rows\)/i)).toBeInTheDocument();
+
+    // WHERE danger visualizer
+    fireEvent.click(screen.getByRole("button", { name: /Danger: Missing WHERE/i }));
+    expect(screen.getByText(/ALL 3 rows in the table/i)).toBeInTheDocument();
   });
 });

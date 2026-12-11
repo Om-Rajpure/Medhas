@@ -16,13 +16,27 @@ import {
 import { FlashcardDeck, KnowledgeCheck } from "@/components/mdx/InteractiveBlocks";
 import { MathBlock } from "@/components/mdx/MathBlock";
 import {
+  ExamConceptCard,
+  InterviewQA,
+  MCQPractice,
+  RevisionChecklist,
+} from "@/components/mdx/TopicStudyBlocks";
+import { TopicSection } from "@/components/mdx/TopicSection";
+import {
+  LazyCollegeChaosComparison,
+  LazyCrudSimulatorVisualizer,
+  LazyDatabaseExplorerVisualizer,
   LazyDecisionTreeVisualizer,
+  LazyEntityAttributeVisualizer,
   LazyLinearRegressionVisualizer,
   LazyMermaidDiagram,
   LazyNumPyArrayVisualizer,
   LazyPandasDataFrameExplorer,
   LazyPythonLoopVisualizer,
+  LazySQLFoundationsExplorer,
   LazySQLJoinVisualizer,
+  LazySqlIntroVisualizer,
+  LazyUnderstandingDataVisualizer,
 } from "@/components/visualizers/LazyVisualizers";
 import { slugifyHeading } from "@/lib/content/headings";
 import { sanitizeExternalUrl, sanitizeInternalPath } from "@/lib/security/url";
@@ -174,11 +188,23 @@ const APPROVED_MDX_COMPONENTS = {
   VideoEmbed,
   KnowledgeCheck,
   FlashcardDeck,
+  ExamConceptCard,
+  MCQPractice,
+  InterviewQA,
+  RevisionChecklist,
+  TopicSection,
   MathBlock,
   MermaidDiagram: LazyMermaidDiagram,
 
   // Approved lazy-loaded interactive visualizers
+  SQLFoundationsExplorer: LazySQLFoundationsExplorer,
   SQLJoinVisualizer: LazySQLJoinVisualizer,
+  CollegeChaosComparison: LazyCollegeChaosComparison,
+  SqlIntroVisualizer: LazySqlIntroVisualizer,
+  UnderstandingDataVisualizer: LazyUnderstandingDataVisualizer,
+  EntityAttributeVisualizer: LazyEntityAttributeVisualizer,
+  DatabaseExplorerVisualizer: LazyDatabaseExplorerVisualizer,
+  CrudSimulatorVisualizer: LazyCrudSimulatorVisualizer,
   PythonLoopVisualizer: LazyPythonLoopVisualizer,
   NumPyArrayVisualizer: LazyNumPyArrayVisualizer,
   PandasDataFrameExplorer: LazyPandasDataFrameExplorer,

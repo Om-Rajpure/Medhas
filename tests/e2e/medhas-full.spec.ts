@@ -17,7 +17,10 @@ test("draft lessons are strictly excluded from routes, search, listings, and sit
   const sitemapResp = await page.request.get("/sitemap.xml");
   expect(sitemapResp.status()).toBe(200);
   const sitemapXml = await sitemapResp.text();
-  expect(sitemapXml).toContain("/technologies/sql/introduction-to-sql");
+  expect(sitemapXml).toContain("/technologies/sql/topic-01-sql-database-fundamentals");
+  expect(sitemapXml).toContain(
+    "/technologies/sql/topic-04-oracle-character-large-object-data-types/char-data-type",
+  );
   expect(sitemapXml).not.toContain("window-functions-draft");
 });
 
@@ -50,12 +53,12 @@ test("lesson experience: mode toggle, bookmark, completion persistence across re
   await expect(page.getByRole("button", { name: /Bookmarked/i })).toBeVisible();
 
   await page.getByRole("button", { name: /Mark Complete/i }).click();
-  await expect(page.getByRole("button", { name: /Completed/i })).toBeVisible();
+  await expect(page.locator("header").getByRole("button", { name: /Completed/i })).toBeVisible();
 
   // Reload and verify localStorage persistence
   await page.reload();
   await expect(page.getByRole("button", { name: /Bookmarked/i })).toBeVisible();
-  await expect(page.getByRole("button", { name: /Completed/i })).toBeVisible();
+  await expect(page.locator("header").getByRole("button", { name: /Completed/i })).toBeVisible();
 
   // Verify Progress page reflects genuine completion & bookmark
   await page.goto("/progress");
@@ -111,7 +114,19 @@ test("all target viewports have zero horizontal overflow on lesson and practice 
   for (const width of VIEWPORTS) {
     await page.setViewportSize({ width, height: 800 });
 
-    for (const url of ["/", "/technologies/sql", "/technologies/sql/sql-joins-explained", "/practice"]) {
+    for (const url of [
+      "/",
+      "/technologies/sql",
+      "/technologies/sql/topic-01-sql-database-fundamentals",
+      "/technologies/sql/topic-01-sql-database-fundamentals/introduction-to-sql",
+      "/technologies/sql/topic-01-sql-database-fundamentals/understanding-data",
+      "/technologies/sql/topic-01-sql-database-fundamentals/entity-attribute-and-data",
+      "/technologies/sql/topic-01-sql-database-fundamentals/introduction-to-database",
+      "/technologies/sql/topic-01-sql-database-fundamentals/crud-operations",
+      "/technologies/sql/topic-04-oracle-character-large-object-data-types/char-data-type",
+      "/technologies/sql/sql-joins-explained",
+      "/practice",
+    ]) {
       const resp = await page.goto(url);
       expect(resp?.status()).toBe(200);
       const overflowDetails = await page.evaluate(() => {
@@ -170,4 +185,179 @@ test("security headers, search query filtering, and Practice Arena E2E flow", as
     }
   }
   await expect(page.getByText(/You scored 4 out of 4/i)).toBeVisible();
+});
+
+test("SQL 5-Topic & Section architecture: overview, dedicated section pages, 3 modes, bookmarks, completion, continue learning, and desktop/mobile nav", async ({
+  page,
+}) => {
+  const consoleErrors: string[] = [];
+  page.on("console", (msg) => {
+    if (msg.type() === "error") consoleErrors.push(msg.text());
+  });
+
+  // 1. SQL Learning Path displays all 5 topics
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/technologies/sql");
+  for (const title of [
+    "SQL & Database Fundamentals",
+    "Database Management Systems",
+    "Relational Database Concepts",
+    "Oracle Character & Large Object Data Types",
+    "Oracle Date & Numeric Data Types",
+  ]) {
+    await expect(page.getByRole("heading", { name: title })).toBeVisible();
+  }
+
+  // 2. Open Topic 01 Overview
+  await page.getByRole("link", { name: /SQL & Database Fundamentals/i }).first().click();
+  await expect(page).toHaveURL(/\/technologies\/sql\/topic-01-sql-database-fundamentals$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "SQL & Database Fundamentals",
+  );
+  await expect(page.getByText("0 of 5 sections completed")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What You Will Learn" })).toBeVisible();
+
+  // 3. Start with Section 01 -> dedicated URL
+  await page.getByRole("link", { name: /Start with Section 01/i }).click();
+  await expect(page).toHaveURL(
+    /\/technologies\/sql\/topic-01-sql-database-fundamentals\/introduction-to-sql$/,
+  );
+  await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText(
+    "Section 01: Introduction to SQL",
+  );
+
+  // 4. All 3 learning modes available & keyboard accessible with populated content
+  await expect(page.getByRole("tab", { name: "Understand Completely" })).toBeVisible();
+  await page.getByRole("button", { name: "Show students from Mumbai" }).click();
+  await expect(page.getByText(/Simulated Result Table \(2 of 4 rows\)/i)).toBeVisible();
+
+  await page.getByRole("tab", { name: "Revise for Exams" }).click();
+  await expect(page.getByRole("heading", { name: /Exam Revision — Section 01/i })).toBeVisible();
+  await page.getByRole("tab", { name: "Interview Preparation" }).click();
+  await expect(
+    page.getByRole("heading", { name: /Interview Preparation — Section 01/i }),
+  ).toBeVisible();
+  await page.getByRole("tab", { name: "Understand Completely" }).click();
+
+  // 5. Bookmark & explicit Section Completion persist across reload
+  await page.getByRole("button", { name: /^Bookmark$/i }).click();
+  await page.locator("header").getByRole("button", { name: /^Mark Complete$/i }).click();
+  await page.reload();
+  await expect(page.getByRole("button", { name: /Bookmarked/i })).toBeVisible();
+  await expect(page.locator("header").getByRole("button", { name: /Completed/i })).toBeVisible();
+  await expect(page.getByText("Topic: 1/5 (20%)")).toBeVisible();
+
+  // 6. Desktop section navigation panel collapses/expands and jumps to Section 02
+  const desktopNav = page.getByRole("navigation", { name: "Topic sections navigation" });
+  await expect(desktopNav.locator("a[href*='/topic-01-sql-database-fundamentals/']")).toHaveCount(
+    5,
+  );
+  await page.getByRole("button", { name: "Collapse section navigation" }).click();
+  await expect(desktopNav).toBeHidden();
+  await page.getByRole("button", { name: "Expand section navigation" }).click();
+  await expect(desktopNav).toBeVisible();
+
+  // 7. Next Section navigation & browser Back/Forward
+  await page.getByRole("link", { name: /Next Section · 02/i }).click();
+  await expect(page).toHaveURL(
+    /\/technologies\/sql\/topic-01-sql-database-fundamentals\/understanding-data$/,
+  );
+  await page.goBack();
+  await expect(page).toHaveURL(
+    /\/technologies\/sql\/topic-01-sql-database-fundamentals\/introduction-to-sql$/,
+  );
+  await page.goForward();
+  await expect(page).toHaveURL(
+    /\/technologies\/sql\/topic-01-sql-database-fundamentals\/understanding-data$/,
+  );
+
+  // 8. Return to Topic Overview -> Continue Learning points to active incomplete Section 02
+  await page.getByRole("link", { name: /Return to Topic 01 Overview/i }).click();
+  await expect(page).toHaveURL(/\/technologies\/sql\/topic-01-sql-database-fundamentals$/);
+  await expect(page.getByText("1 of 5 sections completed")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Continue: Section 02/i })).toHaveAttribute(
+    "href",
+    "/technologies/sql/topic-01-sql-database-fundamentals/understanding-data",
+  );
+
+  // 9. Last section of Topic 04 links to Next Topic 05 Overview
+  await page.goto(
+    "/technologies/sql/topic-04-oracle-character-large-object-data-types/large-object-data-types",
+  );
+  await page.getByRole("link", { name: /Next Topic · Topic 05/i }).click();
+  await expect(page).toHaveURL(/\/technologies\/sql\/topic-05-oracle-date-numeric-data-types$/);
+
+  // 10. Mobile (375px): expandable "On this topic" dropdown + auto-close + Escape
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(
+    "/technologies/sql/topic-04-oracle-character-large-object-data-types/char-data-type",
+  );
+  const mobileToggle = page.getByRole("button", { name: /On this topic/i });
+  await expect(mobileToggle).toBeVisible();
+  await mobileToggle.click();
+
+  const mobilePanel = page.getByRole("navigation", { name: "Mobile topic sections" });
+  await expect(mobilePanel).toBeVisible();
+  await mobilePanel.getByRole("link", { name: /04\s*CHAR vs VARCHAR2/i }).click();
+  await expect(page).toHaveURL(
+    /\/technologies\/sql\/topic-04-oracle-character-large-object-data-types\/char-vs-varchar2$/,
+  );
+  await expect(mobilePanel).toBeHidden();
+
+  await mobileToggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(mobilePanel).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(mobilePanel).toBeHidden();
+
+  // 11. Sections 02, 03, 04, and 05 interactive components end-to-end verification
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(
+    "/technologies/sql/topic-01-sql-database-fundamentals/understanding-data",
+  );
+  await page.getByRole("button", { name: /Reveal Labels & Context/i }).click();
+  await expect(page.getByText(/Structured Table \+ Context \(Information\)/i)).toBeVisible();
+
+  await page.goto(
+    "/technologies/sql/topic-01-sql-database-fundamentals/entity-attribute-and-data",
+  );
+  await page.getByRole("button", { name: "Bike Entity" }).click();
+  await expect(page.getByText(/Yamaha RX100/).first()).toBeVisible();
+
+  await page.goto(
+    "/technologies/sql/topic-01-sql-database-fundamentals/introduction-to-database",
+  );
+  await page.getByRole("tab", { name: "Courses" }).click();
+  await expect(page.getByText(/Database Management Systems/).first()).toBeVisible();
+
+  await page.goto(
+    "/technologies/sql/topic-01-sql-database-fundamentals/crud-operations",
+  );
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("CRUD Operations");
+  await page.getByRole("button", { name: "Add Student" }).click();
+  await expect(page.getByText(/Current `students` Table \(4 rows\)/i)).toBeVisible();
+  await page.getByRole("tab", { name: "DELETE" }).click();
+  await page.getByRole("button", { name: "Delete Student" }).click();
+  await page.getByRole("button", { name: /Confirm Delete/i }).click();
+  await expect(page.getByText(/Current `students` Table \(3 rows\)/i)).toBeVisible();
+  await page.getByRole("button", { name: "Reset Dataset" }).click();
+  await expect(page.getByText(/Current `students` Table \(3 rows\)/i)).toBeVisible();
+
+  expect(consoleErrors).toEqual([]);
+});
+
+test("unknown topic or section URLs render 404 not-found page", async ({ page }) => {
+  const badTopicResp = await page.goto("/technologies/sql/non-existent-topic");
+  expect(badTopicResp?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "We couldn't find that lesson or page",
+  );
+
+  const badSectionResp = await page.goto(
+    "/technologies/sql/topic-01-sql-database-fundamentals/non-existent-section",
+  );
+  expect(badSectionResp?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "We couldn't find that lesson or page",
+  );
 });

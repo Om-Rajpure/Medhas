@@ -1,0 +1,272 @@
+---
+id: "sql-t01-s02"
+slug: "understanding-data"
+title: "Understanding Data"
+sectionNumber: "02"
+order: 2
+description: "Learn what raw data is, why accuracy and context matter, how data becomes information, and the difference between structured, semi-structured, and unstructured data."
+duration: 12
+status: "published"
+modes: ["understand", "revise", "interview"]
+completable: true
+---
+
+<ModeSection mode="understand">
+
+## Learning Objectives
+
+After completing this section, you will be able to:
+
+- Define **data** accurately in beginner-friendly and exam-ready terms.
+- Recognize raw facts, observations, measurements, and values in everyday life.
+- Explain why not every stored data value is automatically accurate.
+- Differentiate **data** from **information** using context and processing.
+- Classify **structured**, **semi-structured**, and **unstructured** forms of data.
+
+---
+
+## Look at These Five Values First
+
+Suppose someone hands you a sticky note with these five lines:
+
+```text
+Rahul
+21
+IT
+Mumbai
+87
+```
+
+Can you be 100% sure what `21` or `87` represents? Is `21` a roll number, a cricket score, an age, or a flat number? Without labels, these are just isolated values.
+
+Now add labels and context:
+
+| Name | Age | Branch | City | Marks |
+|---|---:|---|---|---:|
+| Rahul | 21 | IT | Mumbai | 87 |
+
+Instantly everything clicks! You are looking at a student record for Rahul, age 21, studying IT in Mumbai, who scored 87 marks. **Context turns isolated values into clear meaning.**
+
+---
+
+## What Is Data?
+
+<DefinitionPanel title="Standard Definition — Data">
+**Data** consists of raw facts, observations, measurements, or values that represent something about the real world.
+</DefinitionPanel>
+
+Simply put, data is the basic raw input we collect before interpreting it for a specific purpose. Everyday Indian examples of raw data values include:
+
+- `21` (a number)
+- `Rahul` (a name)
+- `Mumbai` (a city)
+- `87` (a score)
+- `12 December 2026` (a date)
+- `₹5,000` (an amount)
+
+---
+
+## Data and Facts — Accuracy Is Not Automatic
+
+A **fact** is a statement or observation considered true in a particular context. Data can record facts, measurements, observations—**or even incorrect values!**
+
+<CommonMistake title="Assuming All Data Is Automatically Accurate">
+Do not assume that every value stored in a form or computer is true or unchanged. For example, a student registration sheet might list Rahul&apos;s age as `25`, even though his actual age is `21`. That `25` still exists as stored **data**, even though it is inaccurate!
+</CommonMistake>
+
+That is why software systems later check and validate data rather than trusting every typed value blindly.
+
+---
+
+## Data vs. Information
+
+<DefinitionPanel title="Standard Definition — Information" tone="orange">
+**Information** is data that has been processed, organized, or interpreted to provide meaning or support understanding.
+</DefinitionPanel>
+
+<RealWorldExample title="Two Everyday Examples: Data Becoming Information">
+- **College Exam Marks:** Suppose five students score `72, 85, 90, 65, 88`. By themselves, those are five raw **data** values. Once calculated into `"The average marks of the student group are 80"`, you have **information** that helps a teacher judge class performance.
+- **UPI Transactions:** Suppose your UPI history records four separate amounts: `₹100`, `₹250`, `₹500`, `₹150`. Processing them together gives `"Total transactions amount to ₹1,000"` — actionable **information** for your monthly budget!
+</RealWorldExample>
+
+---
+
+## Basic Forms of Data
+
+Data is organized in three common ways (these describe *organization*, not whether the data is useful):
+
+### 1. Structured Data
+Data organized according to a predefined structure, typically rows and columns in a table.
+- **Example:** A college `students` table with fixed columns (`Name`, `Age`, `Branch`, `City`, `Marks`).
+
+### 2. Semi-Structured Data
+Data that does not follow a rigid relational table structure, yet still contains organization through tags, keys, or metadata.
+- **Example:** A **JSON** student record:
+
+```json
+{
+  "name": "Rahul",
+  "branch": "IT",
+  "age": 21
+}
+```
+
+### 3. Unstructured Data
+Data without a predefined tabular structure.
+- **Examples:** Student passport photographs, audio voice notes, lecture videos, and free-form PDF essays or documents.
+
+---
+
+## Interactive Lab: Context Builder & Data Detective
+
+Experiment with turning raw unlabelled values into a labeled table, then test your instincts on 7 real-world examples in **Data Detective**.
+
+<UnderstandingDataVisualizer />
+
+---
+
+## Knowledge Checkpoints
+
+<KnowledgeCheck
+  question="Which statement best defines data?"
+  options='["Data is always 100% accurate processed conclusions", "Data consists of raw facts, observations, measurements, or values representing something about the real world", "Data only means numbers stored in Excel", "Data is exclusively JSON files"]'
+  correctIndex="1"
+  explanation="Data consists of raw facts, observations, measurements, or values before processing and interpretation—and stored data can sometimes contain errors."
+/>
+
+<KnowledgeCheck
+  question="Is a student photograph (.jpg) structured, semi-structured, or unstructured data?"
+  options='["Structured data", "Semi-structured data", "Unstructured data", "Always a relational table"]'
+  correctIndex="2"
+  explanation="An image has no predefined row-and-column structure or key-value tags, making it unstructured data."
+/>
+
+</ModeSection>
+
+<ModeSection mode="revise">
+
+## Exam Revision — Section 02: Understanding Data
+
+<ExamConceptCard
+  concept="Data & Information"
+  definition="Data consists of raw facts, observations, measurements, or values representing something about the real world. Information is processed, organized, or interpreted data that provides meaning."
+  oneLiner="DATA = Raw values. INFORMATION = Meaningful interpretation."
+  keywords='["Raw facts", "Observations", "Measurements", "Values", "Context", "Structured", "Semi-structured", "Unstructured", "Information"]'
+  facts='["Not all stored data is automatically accurate (typos or outdated entries are still data).", "Structured = rows & columns; Semi-structured = tags/keys like JSON; Unstructured = images, audio, video, free text.", "Category describes how data is organized, not whether it is useful."]'
+  commonMistake="Writing that all data is always true and accurate, or calling JSON a rigid relational structured table."
+  likelyQuestions='["Define Data and Information with examples.", "Differentiate between Data and Information.", "Explain Structured, Semi-Structured, and Unstructured data with one example each."]'
+/>
+
+<ComparisonGrid
+  caption="Comparison: Data vs. Information & Forms of Data"
+  headers='["Category", "Key Characteristic", "Indian Example"]'
+  rows='[
+    ["Data", "Raw unorganized facts or values", "₹100, ₹250, ₹500, ₹150"],
+    ["Information", "Processed/organized data with meaning", "Total UPI spend = ₹1,000"],
+    ["Structured Data", "Predefined rows and columns", "Student marks table"],
+    ["Semi-Structured Data", "Flexible structure with keys/tags", "JSON student object"],
+    ["Unstructured Data", "No predefined tabular structure", "Student photo, audio, video"]
+  ]'
+/>
+
+### Short-Answer Quick Recall
+
+1. **What is data?** Raw facts, observations, measurements, or values.
+2. **Is every data value correct?** No—recorded data can contain mistakes (e.g., wrong age entered).
+3. **What is information?** Data processed or organized to convey meaning.
+4. **Example of semi-structured data?** JSON or XML with key/tag labels.
+
+<FlashcardDeck
+  cards='[
+    {"front": "Memory trick: Data vs. Information?", "back": "DATA = Raw values; INFORMATION = Meaningful interpretation."},
+    {"front": "Is every stored data value automatically accurate?", "back": "No. A form can store an incorrect age (25 instead of 21)—it is still data, just inaccurate."},
+    {"front": "Why is JSON called semi-structured rather than structured?", "back": "JSON has organization via keys/tags without requiring a rigid row-and-column table schema."},
+    {"front": "Give two examples of unstructured data.", "back": "Photographs (images), audio recordings, videos, or free-form documents."}
+  ]'
+/>
+
+<MCQPractice
+  title="Section 02 Exam MCQ Practice"
+  questions='[
+    {
+      "id": "s02-mcq-1",
+      "question": "If individual marks are `72, 85, 90, 65, 88`, what is `Average marks = 80`?",
+      "options": ["Raw unlabelled data", "Information", "Unstructured audio", "Metadata error"],
+      "correctIndex": 1,
+      "explanation": "Computing the average processes raw scores into meaningful Information."
+    },
+    {
+      "id": "s02-mcq-2",
+      "question": "Which data form uses keys or tags without a rigid relational table?",
+      "options": ["Structured data", "Semi-structured data", "Unstructured data", "Binary pixel data"],
+      "correctIndex": 1,
+      "explanation": "Semi-structured data (like JSON) uses keys/tags for organization without a rigid relational schema."
+    },
+    {
+      "id": "s02-mcq-3",
+      "question": "A database accidentally stores Rahul\u0027s age as 25 instead of 21. Is 25 still data?",
+      "options": [
+        "No, incorrect numbers are not data",
+        "Yes, it is stored data, though it is inaccurate",
+        "Yes, and storing it makes 25 true",
+        "Only if exported to JSON"
+      ],
+      "correctIndex": 1,
+      "explanation": "Stored values remain data even when they contain human or sensor errors—accuracy requires verification."
+    }
+  ]'
+/>
+
+</ModeSection>
+
+<ModeSection mode="interview">
+
+## Interview Preparation — Section 02: Understanding Data
+
+<InterviewQA
+  items='[
+    {
+      "id": "s02-int-1",
+      "category": "Beginner",
+      "question": "What is data, and is all data accurate?",
+      "modelAnswer": "Data consists of raw facts, observations, measurements, or values representing something about the real world. No—not all data is accurate; stored data can contain typos, outdated entries, or incorrect values.",
+      "detailedExplanation": "For instance, a student record storing age = 25 when the student is actually 21 still holds data, just inaccurate data.",
+      "commonMistakeToAvoid": "Defining data as \u0027100% verified true facts\u0027—accuracy is a property we verify, not guaranteed automatically.",
+      "followUp": "What happens if an organization calculates reports on inaccurate data?",
+      "interviewerExpects": "Accurate definition plus awareness that data can be erroneous."
+    },
+    {
+      "id": "s02-int-2",
+      "category": "Definition-Based",
+      "question": "What is the difference between Data and Information? Give a real-world example.",
+      "modelAnswer": "Data is raw, unorganized facts or values (such as UPI amounts ₹100, ₹250, ₹500, ₹150), while Information is data that has been processed, organized, or interpreted to provide meaning (such as \u0027Total UPI spend is ₹1,000\u0027).",
+      "detailedExplanation": "Context and processing (like labeling columns or computing totals/averages) turn isolated values into information for decision-making.",
+      "commonMistakeToAvoid": "Using the two words interchangeably or saying data cannot contain text.",
+      "followUp": "Can the same set of numbers act as data in one step and information in another?",
+      "interviewerExpects": "Crisp distinction centered on context, processing, and meaning."
+    },
+    {
+      "id": "s02-int-3",
+      "category": "Tricky",
+      "question": "Is JSON structured data?",
+      "modelAnswer": "JSON is typically classified as semi-structured data, not fully structured relational data.",
+      "detailedExplanation": "While JSON organizes values using readable key-value pairs (such as `{\"name\": \"Rahul\", \"branch\": \"IT\"}`), it does not enforce a rigid row-and-column table schema across every record by default.",
+      "example": "{\"name\": \"Rahul\", \"branch\": \"IT\", \"age\": 21}",
+      "commonMistakeToAvoid": "Saying JSON is unstructured (it clearly has keys) or calling it identical to a strict relational SQL table.",
+      "followUp": "How do structured, semi-structured, and unstructured data differ?",
+      "interviewerExpects": "Clear differentiation of tabular schema (structured), tagged/keyed (semi-structured), and untabulated media/text (unstructured)."
+    },
+    {
+      "id": "s02-int-4",
+      "category": "Scenario-Based",
+      "question": "A college admission app stores a student\u0027s marks in an SQL table, their extra-curricular certificates as scanned PDFs/images, and API form payloads as JSON. How do you classify each?",
+      "modelAnswer": "The SQL marks table is structured data, the JSON API payload is semi-structured data, and the scanned PDFs/images are unstructured data.",
+      "detailedExplanation": "Each form serves a valid purpose: tabular marks support SQL filtering and averages, JSON handles flexible API payloads, and images store scanned proof.",
+      "commonMistakeToAvoid": "Assuming unstructured data is useless—it is simply not organized in predefined rows and columns.",
+      "followUp": "Why does adding labels to raw values (`Rahul`, `21`, `IT`) matter before storing them?",
+      "interviewerExpects": "Practical classification across all three forms without dismissing unstructured data."
+    }
+  ]'
+/>
+
+</ModeSection>

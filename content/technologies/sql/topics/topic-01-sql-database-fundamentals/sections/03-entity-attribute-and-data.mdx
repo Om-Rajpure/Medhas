@@ -1,0 +1,236 @@
+---
+id: "sql-t01-s03"
+slug: "entity-attribute-and-data"
+title: "Entity, Attribute and Data"
+sectionNumber: "03"
+order: 3
+description: "Distinguish entity types, attributes, entity instances, and attribute values so you can model real-world objects cleanly for databases."
+duration: 12
+status: "published"
+modes: ["understand", "revise", "interview"]
+completable: true
+---
+
+<ModeSection mode="understand">
+
+## Learning Objectives
+
+After completing this section, you will be able to:
+
+- Define an **entity** and give real-world examples.
+- Define an **attribute** as a property describing an entity.
+- Distinguish an **entity type** from an **entity instance**.
+- Identify actual **attribute values (data)** for a specific instance.
+- Model everyday objects like students, bikes, and e-commerce products cleanly.
+
+---
+
+## Start With a Real-World Student
+
+Imagine a college student named Rahul. We want to keep track of:
+
+- **Student ID:** `101`
+- **Name:** `Rahul`
+- **Age:** `21`
+- **Branch:** `IT`
+- **City:** `Mumbai`
+
+Wait—what exactly are we storing here? We are storing facts about a **real-world object**: a **Student**. Breaking that down into **Entity**, **Attribute**, and **Data Value** is the foundation of relational modeling.
+
+---
+
+## Entity, Attribute, Instance & Value
+
+<DefinitionPanel title="Standard Definitions — Entity, Attribute, Instance & Value">
+- **Entity:** A distinguishable real-world object, person, place, event, or thing about which data is stored (for example: *Student, Employee, Customer, Product, Bike, College*).
+- **Attribute:** A property or characteristic that describes an entity.
+- **Entity Instance:** An individual, concrete occurrence of an entity type.
+- **Attribute Value (Data):** The actual value assigned to an attribute for a particular entity instance.
+</DefinitionPanel>
+
+### How They Fit Together
+
+Look at two familiar examples:
+
+- **Student Attributes:** `Student ID`, `Name`, `Age`, `Branch`, `City`, `Marks`.
+  - *Student* is the **entity type**.
+  - *Rahul (Student ID 101)* is one **entity instance**.
+  - *Priya (Student ID 102)* is another **entity instance** of the same Student entity type!
+- **Bike Attributes:** `Registration Number`, `Model`, `Colour`, `Engine Capacity`, `Price`.
+
+For Rahul's instance:
+
+| Attribute | Attribute Value (Data) |
+|---|---|
+| Student ID | 101 |
+| Name | Rahul |
+| Age | 21 |
+| Branch | IT |
+| City | Mumbai |
+
+<ExamTip title="Easy Memory Trick">
+- **ENTITY** = *What* are we describing? (Student)
+- **ATTRIBUTE** = *Which* property? (Age)
+- **DATA VALUE** = What is the *actual value*? (`21`)
+</ExamTip>
+
+---
+
+## Interactive Lab: Entity Builder & Identify the Three
+
+Explore **Student** and **Bike** entities interactively, test yourself with **Quiz Mode (Hide Values)**, and complete all 5 identification challenges below.
+
+<EntityAttributeVisualizer />
+
+---
+
+## Practical Application: Modeling an E-Commerce Product
+
+When an Indian e-commerce platform sells electronics, it models a **Product** entity once and reuses that structure for thousands of items:
+
+- **Entity:** `Product`
+- **Attributes:** `Product ID`, `Product Name`, `Price`, `Brand`, `Category`
+- **One Instance's Attribute Values:** `501`, `Wireless Mouse`, `₹799`, `Logitech`, `Electronics`
+
+Every single product in the catalog is simply another **instance** sharing those same attributes with its own data values.
+
+---
+
+## Knowledge Checkpoints
+
+<KnowledgeCheck
+  question="In `Student (Student ID: 101, Name: Rahul, Age: 21)`, what are `Student`, `Age`, and `21`?"
+  options='["Student = Attribute, Age = Entity, 21 = Instance", "Student = Entity Type, Age = Attribute, 21 = Attribute Value", "Student = Value, Age = Database, 21 = Entity", "All three are entity instances"]'
+  correctIndex="1"
+  explanation="Student is the entity type, Age is an attribute describing Student, and 21 is the actual attribute value for Rahul\u0027s instance."
+/>
+
+<KnowledgeCheck
+  question="Can one Entity Type (such as Student) have multiple Entity Instances?"
+  options='["No, only one instance per table is allowed", "Yes—Rahul (101) and Priya (102) are two distinct instances of Student", "Only if their attributes are completely different", "Only in unstructured data"]'
+  correctIndex="1"
+  explanation="An entity type defines the shared category and attributes, while each individual student (Rahul, Priya, Aman) is a separate entity instance."
+/>
+
+</ModeSection>
+
+<ModeSection mode="revise">
+
+## Exam Revision — Section 03: Entity, Attribute and Data
+
+<ExamConceptCard
+  concept="Entity, Attribute, Instance & Value"
+  definition="An Entity is a distinguishable real-world object/person/place/event about which data is stored. An Attribute is a property describing an entity. An Entity Instance is one individual occurrence of an entity type, and an Attribute Value is the actual data stored for an attribute."
+  oneLiner="ENTITY = What object? | ATTRIBUTE = Which property? | VALUE = Actual data."
+  keywords='["Entity", "Attribute", "Property", "Entity instance", "Attribute value", "Characteristics"]'
+  facts='["Entity examples: Student, Employee, Customer, Product, Bike, College.", "One entity type (Student) can have thousands of instances (Rahul 101, Priya 102).", "Attributes map cleanly to columns in relational tables, and instances map to rows."]'
+  commonMistake="Confusing an entity type (Student) with an entity instance (Rahul), or mixing up attribute names (City) with values (Mumbai)."
+  likelyQuestions='["Define Entity and Attribute with two examples.", "Differentiate between Entity Type and Entity Instance.", "Differentiate between Attribute and Attribute Value using a Product or Student example."]'
+/>
+
+<ComparisonGrid
+  caption="Side-by-Side Comparison"
+  headers='["Term", "Meaning", "Student Example", "Bike Example"]'
+  rows='[
+    ["Entity Type", "Category of real-world object", "Student", "Bike"],
+    ["Entity Instance", "One specific occurrence", "Rahul (ID 101)", "Yamaha RX100"],
+    ["Attribute", "Property describing the entity", "Branch, Age, City", "Colour, Price, Engine Capacity"],
+    ["Attribute Value", "Actual stored data for that property", "\u0027IT\u0027, 21, \u0027Mumbai\u0027", "\u0027Black\u0027, \u0027₹25,000\u0027, \u002798 cc\u0027"]
+  ]'
+/>
+
+<FlashcardDeck
+  cards='[
+    {"front": "Define Entity in one crisp exam sentence.", "back": "An entity is a distinguishable real-world object, person, place, event, or thing about which data is stored."},
+    {"front": "Define Attribute.", "back": "An attribute is a property or characteristic that describes an entity."},
+    {"front": "What is the difference between Student and Rahul (101)?", "back": "Student is the entity type; Rahul (101) is an individual entity instance."},
+    {"front": "In Colour: Black, which is the attribute and which is the data value?", "back": "Colour is the attribute; Black is the attribute value (data)."}
+  ]'
+/>
+
+<MCQPractice
+  title="Section 03 Exam MCQ Practice"
+  questions='[
+    {
+      "id": "s03-mcq-1",
+      "question": "Which of the following is an ATTRIBUTE of a Bike entity?",
+      "options": ["Bike", "Engine Capacity", "₹25,000", "Yamaha RX100"],
+      "correctIndex": 1,
+      "explanation": "Engine Capacity is a property describing a Bike; ₹25,000 is a price value, Bike is the entity type, and Yamaha RX100 identifies an instance."
+    },
+    {
+      "id": "s03-mcq-2",
+      "question": "In an e-commerce system, `Wireless Mouse` for Product 501 is best described as:",
+      "options": ["An entity type", "An attribute name", "An attribute value (data)", "A database software"],
+      "correctIndex": 2,
+      "explanation": "\u0027Wireless Mouse\u0027 is the actual value stored for the Product Name attribute on product instance 501."
+    },
+    {
+      "id": "s03-mcq-3",
+      "question": "Why is distinguishing Entity Type from Entity Instance important?",
+      "options": [
+        "So we design one model (e.g., Student) that supports thousands of individual students cleanly",
+        "Because only 1 instance is allowed per entity",
+        "Because instances do not have attributes",
+        "To avoid using attributes altogether"
+      ],
+      "correctIndex": 0,
+      "explanation": "Defining an entity type once lets a database store unlimited instances (Rahul, Priya, Aman...) consistently."
+    }
+  ]'
+/>
+
+</ModeSection>
+
+<ModeSection mode="interview">
+
+## Interview Preparation — Section 03: Entity, Attribute and Data
+
+<InterviewQA
+  items='[
+    {
+      "id": "s03-int-1",
+      "category": "Definition-Based",
+      "question": "What is an entity, and what is an attribute?",
+      "modelAnswer": "An entity is a distinguishable real-world object, person, place, event, or thing about which we store data (such as Student or Product). An attribute is a property or characteristic describing that entity (such as Name, Branch, or Price).",
+      "detailedExplanation": "In relational databases, an entity type typically becomes a table, and its attributes become the columns of that table.",
+      "example": "Entity: Student -> Attributes: student_id, name, age, branch, city",
+      "commonMistakeToAvoid": "Listing values like \u0027Rahul\u0027 or \u0027₹799\u0027 as attributes—those are attribute values, not attribute names.",
+      "followUp": "Can a single entity have multiple attributes?",
+      "interviewerExpects": "Accurate definitions plus clear example separation."
+    },
+    {
+      "id": "s03-int-2",
+      "category": "Conceptual",
+      "question": "Differentiate between an Entity Type, an Entity Instance, and an Attribute Value.",
+      "modelAnswer": "An Entity Type is the category (Student), an Entity Instance is one specific occurrence (Rahul with ID 101), and an Attribute Value is the actual data stored for one property of that instance (Age = 21).",
+      "detailedExplanation": "Understanding this hierarchy prevents mixing up schema design (entity + attributes) with actual row data (instances + values).",
+      "commonMistakeToAvoid": "Saying an entity can only have one instance.",
+      "followUp": "Can a Student entity have multiple instances? Give an example.",
+      "interviewerExpects": "Clear three-level distinction with concrete sample values."
+    },
+    {
+      "id": "s03-int-3",
+      "category": "Tricky",
+      "question": "In `Bike | Yamaha RX100 | Colour: Black | Price: ₹25,000`, why is `Colour` an attribute while `Black` is data?",
+      "modelAnswer": "Colour names the property being tracked across all bikes (the attribute), whereas Black is the specific stored fact for that particular bike instance (the attribute value/data).",
+      "detailedExplanation": "Every bike instance has a Colour property, while individual instances carry specific values like Black, Red, or Grey.",
+      "commonMistakeToAvoid": "Calling both Colour and Black attributes.",
+      "followUp": "How would this look if stored in a relational database table?",
+      "interviewerExpects": "Precision in separating property definitions from stored data values."
+    },
+    {
+      "id": "s03-int-4",
+      "category": "Scenario-Based",
+      "question": "How would you model an e-commerce Product in a database?",
+      "modelAnswer": "Define `Product` as the entity type with attributes such as `product_id`, `product_name`, `brand`, `category`, and `price`. Each item sold (e.g., 501, Wireless Mouse, Logitech, Electronics, ₹799) becomes one entity instance with concrete attribute values.",
+      "detailedExplanation": "This structure scales cleanly whether the store stocks 10 items or 100,000 items.",
+      "example": "Entity: Product\nAttributes: product_id, product_name, price, brand, category\nInstance 501 Values: 501 | Wireless Mouse | ₹799 | Logitech | Electronics",
+      "commonMistakeToAvoid": "Hardcoding specific product names like \u0027Wireless_Mouse_Price\u0027 as attribute names.",
+      "followUp": "What if two products have the same name and brand?",
+      "interviewerExpects": "Practical modeling using a generic entity schema with an identifying ID attribute."
+    }
+  ]'
+/>
+
+</ModeSection>

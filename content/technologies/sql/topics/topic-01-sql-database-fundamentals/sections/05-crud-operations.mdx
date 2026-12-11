@@ -1,0 +1,372 @@
+---
+id: "sql-t01-s05"
+slug: "crud-operations"
+title: "CRUD Operations"
+sectionNumber: "05"
+order: 5
+description: "Master Create (INSERT), Read (SELECT), Update (UPDATE), and Delete (DELETE) operations in Oracle-compatible SQL, understand why WHERE is critical, and practice inside a live CRUD simulator."
+duration: 16
+status: "published"
+modes: ["understand", "revise", "interview"]
+completable: true
+---
+
+<ModeSection mode="understand">
+
+## Learning Objectives
+
+After completing this section, you will be able to:
+
+- Expand **CRUD** (**Create, Read, Update, Delete**) and explain how each operation affects records.
+- Match each CRUD operation to its SQL statement (`INSERT`, `SELECT`, `UPDATE`, `DELETE`).
+- Read basic `INSERT`, `SELECT`, `UPDATE`, and `DELETE` queries line by line.
+- Explain why the `WHERE` clause is vital in `UPDATE` and `DELETE`.
+- Distinguish row removal (`DELETE`) from removing a table object (`DROP`).
+- Predict query outcomes and run safe simulated CRUD operations interactively.
+
+---
+
+## Opening Scenario: A Day in the College Student Database
+
+Suppose you manage a college student database. In a single morning:
+
+1. A new student joins &rarr; you need to **add** a record.
+2. A faculty coordinator asks for IT students &rarr; you need to **view** records.
+3. One student transfers from IT to CS &rarr; you need to **modify** a record.
+4. A duplicate test entry needs cleanup &rarr; you need to **remove** a record.
+
+Every application on your phone runs on these exact four operations—known together as **CRUD**.
+
+---
+
+## What Is CRUD?
+
+<DefinitionPanel title="Standard Definition — CRUD">
+**CRUD** is an acronym for the four fundamental operations performed on stored data: **Create**, **Read**, **Update**, and **Delete**.
+</DefinitionPanel>
+
+- **C — Create** &rarr; `INSERT` *(Add)*
+- **R — Read** &rarr; `SELECT` *(View)*
+- **U — Update** &rarr; `UPDATE` *(Modify)*
+- **D — Delete** &rarr; `DELETE` *(Remove)*
+
+<ExamTip title="Quick Memory Trick">
+**CRUD** = **Add, View, Modify, Remove** (`INSERT`, `SELECT`, `UPDATE`, `DELETE`).
+</ExamTip>
+
+---
+
+## 1. CREATE — `INSERT`
+
+**Purpose:** Add a new record (row) into a table.
+
+```sql
+INSERT INTO students (
+    student_id,
+    student_name,
+    branch,
+    city
+)
+VALUES (
+    101,
+    'Rahul',
+    'IT',
+    'Mumbai'
+);
+```
+
+**Line-by-line breakdown:**
+- `INSERT INTO`: Specifies that a new row is being inserted into a table.
+- `students`: Target table name.
+- `(student_id, student_name, branch, city)`: Column list receiving values.
+- `VALUES`: Introduces the data values for each listed column in the exact same order.
+- `101, 'Rahul', 'IT', 'Mumbai'`: The new student record's values.
+
+| State | Rows in `students` |
+|---|---|
+| **Before** | *(empty table — 0 rows)* |
+| **After** | `(101, 'Rahul', 'IT', 'Mumbai')` — 1 row |
+
+---
+
+## 2. READ — `SELECT`
+
+**Purpose:** Retrieve existing records without modifying stored data.
+
+```sql
+-- Retrieve all columns and all rows
+SELECT *
+FROM students;
+```
+
+- `SELECT`: Chooses columns to display (`*` means all columns).
+- `FROM students`: Identifies the source table.
+
+To retrieve only matching records, add `WHERE`:
+
+```sql
+-- Retrieve only IT branch students
+SELECT *
+FROM students
+WHERE branch = 'IT';
+```
+
+Changing `WHERE branch = 'IT'` to `WHERE branch = 'CS'` changes which rows appear in the result table without changing the stored table itself.
+
+---
+
+## 3. UPDATE — `UPDATE`
+
+**Purpose:** Modify existing values inside one or more records.
+
+```sql
+UPDATE students
+SET branch = 'CS'
+WHERE student_id = 101;
+```
+
+**Line-by-line breakdown:**
+- `UPDATE students`: Names the table to modify.
+- `SET branch = 'CS'`: Assigns the new column value.
+- `WHERE student_id = 101`: Targets **only** student `101`.
+
+| State | Row `101` (`Rahul`) | Row `102` (`Priya`) |
+|---|---|---|
+| **Before** | `(101, 'Rahul', 'IT', 'Mumbai')` | `(102, 'Priya', 'CS', 'Pune')` |
+| **After** | `(101, 'Rahul', 'CS', 'Mumbai')` | `(102, 'Priya', 'CS', 'Pune')` *(unchanged)* |
+
+<CommonMistake title="Running UPDATE Without a WHERE Clause">
+Look carefully at what happens if you forget `WHERE`:
+```sql
+UPDATE students
+SET branch = 'CS';
+```
+Because no `WHERE` condition filters the target rows, this statement can overwrite `branch` to `'CS'` for **every single student in the entire table!** Always double-check your `WHERE` condition before running `UPDATE`.
+</CommonMistake>
+
+---
+
+## 4. DELETE — `DELETE`
+
+**Purpose:** Remove selected rows from a table.
+
+```sql
+DELETE FROM students
+WHERE student_id = 101;
+```
+
+- `DELETE FROM students`: Targets rows inside `students`.
+- `WHERE student_id = 101`: Removes only row `101`, leaving rows `102` and `103` intact.
+
+| State | Remaining Rows |
+|---|---|
+| **Before** | `101 (Rahul)`, `102 (Priya)`, `103 (Aman)` |
+| **After** | `102 (Priya)`, `103 (Aman)` |
+
+<CommonMistake title="Running DELETE Without a WHERE Clause">
+```sql
+DELETE FROM students;
+```
+Without a `WHERE` clause, **all rows in the table** are targeted for deletion! Always verify your `WHERE` condition first.
+</CommonMistake>
+
+---
+
+## 5. `DELETE` vs. `DROP`
+
+Beginners often confuse `DELETE` with `DROP`:
+
+- **`DELETE`:** Removes **rows** (data) from an existing table; the table structure stays intact.
+- **`DROP`:** Removes an entire **database object** (such as the whole table itself, structure + data).
+
+```sql
+-- Removes only student 101 (table remains)
+DELETE FROM students
+WHERE student_id = 101;
+
+-- Removes the entire students table object (NOT normal CRUD Delete!)
+DROP TABLE students;
+```
+
+<TechnicalNote title="Scope Note">
+`DROP` is not the normal CRUD Delete operation. Deeper command classifications (such as DDL, DML, and transactions) are covered in later topics.
+</TechnicalNote>
+
+---
+
+## Interactive Lab: Student CRUD Simulator, `WHERE` Safety & Predict the Result
+
+Practice **Create (`INSERT`)**, **Read (`SELECT`)**, **Update (`UPDATE`)**, and **Delete (`DELETE`)** live on a simulated `students` table, explore the danger of omitting `WHERE`, and solve 5 prediction challenges.
+
+<CrudSimulatorVisualizer />
+
+---
+
+## Knowledge Checkpoints
+
+<KnowledgeCheck
+  question="What does CRUD stand for?"
+  options='["Copy, Run, Undo, Debug", "Create, Read, Update, Delete", "Compile, Read, Upload, Drop", "Create, Replace, Use, Drop"]'
+  correctIndex="1"
+  explanation="CRUD stands for Create (INSERT), Read (SELECT), Update (UPDATE), and Delete (DELETE)."
+/>
+
+<KnowledgeCheck
+  question="What is the critical difference between `DELETE FROM students WHERE student_id = 101;` and `DROP TABLE students;`?"
+  options='["They are identical aliases", "DELETE removes matching rows while keeping the table structure; DROP removes the entire table object", "DROP only removes row 101 while DELETE drops the database", "DELETE can never use a WHERE clause"]'
+  correctIndex="1"
+  explanation="DELETE removes selected rows from an existing table, whereas DROP TABLE removes the entire table object itself."
+/>
+
+</ModeSection>
+
+<ModeSection mode="revise">
+
+## Exam Revision — Section 05: CRUD Operations
+
+<ExamConceptCard
+  concept="CRUD Operations in SQL"
+  fullForm="CRUD = Create, Read, Update, Delete"
+  definition="CRUD refers to the four fundamental operations on stored data: Create (INSERT), Read (SELECT), Update (UPDATE), and Delete (DELETE)."
+  oneLiner="CRUD = Add (INSERT), View (SELECT), Modify (UPDATE), Remove (DELETE)."
+  keywords='["INSERT INTO", "VALUES", "SELECT", "FROM", "WHERE", "UPDATE", "SET", "DELETE FROM"]'
+  syntax="INSERT INTO students (student_id, student_name, branch, city) VALUES (101, \u0027Rahul\u0027, \u0027IT\u0027, \u0027Mumbai\u0027);
+SELECT * FROM students WHERE branch = \u0027IT\u0027;
+UPDATE students SET branch = \u0027CS\u0027 WHERE student_id = 101;
+DELETE FROM students WHERE student_id = 101;"
+  facts='["Omitting WHERE in UPDATE modifies every row in the table.", "Omitting WHERE in DELETE targets every row in the table for removal.", "DELETE removes rows; DROP removes the entire database table object."]'
+  commonMistake="Forgetting WHERE in UPDATE/DELETE, confusing SELECT with UPDATE, or assuming DELETE removes the entire table structure like DROP TABLE."
+  likelyQuestions='["Expand CRUD and map each operation to its SQL statement.", "Explain what happens if UPDATE or DELETE is executed without a WHERE clause.", "Differentiate between DELETE and DROP with syntax examples."]'
+/>
+
+<ComparisonGrid
+  caption="CRUD-to-SQL Mapping & DELETE vs. DROP"
+  headers='["CRUD Operation", "Action", "SQL Statement", "Key Clauses"]'
+  rows='[
+    ["Create", "Add new record(s)", "INSERT", "INSERT INTO ... VALUES (...)"],
+    ["Read", "Retrieve record(s)", "SELECT", "SELECT ... FROM ... WHERE ..."],
+    ["Update", "Modify existing record(s)", "UPDATE", "UPDATE ... SET ... WHERE ..."],
+    ["Delete", "Remove selected record(s)", "DELETE", "DELETE FROM ... WHERE ..."],
+    ["(Non-CRUD) Drop", "Remove whole table object", "DROP", "DROP TABLE table_name;"]
+  ]'
+/>
+
+<FlashcardDeck
+  cards='[
+    {"front": "Expand CRUD and name the 4 matching SQL statements.", "back": "Create (INSERT), Read (SELECT), Update (UPDATE), Delete (DELETE)."},
+    {"front": "What happens if you run UPDATE students SET branch = \u0027CS\u0027; without WHERE?", "back": "Every single row in the students table gets branch updated to \u0027CS\u0027."},
+    {"front": "What happens if you run DELETE FROM students; without WHERE?", "back": "All rows in the students table are targeted for deletion."},
+    {"front": "Differentiate DELETE vs. DROP.", "back": "DELETE removes rows while keeping the table; DROP removes the entire table object."}
+  ]'
+/>
+
+<MCQPractice
+  title="Section 05 Exam MCQ Practice"
+  questions='[
+    {
+      "id": "s05-mcq-1",
+      "question": "Which SQL statement is used for the Create operation in CRUD?",
+      "options": ["SELECT", "UPDATE", "INSERT", "DROP"],
+      "correctIndex": 2,
+      "explanation": "INSERT adds new records to a table, corresponding to Create."
+    },
+    {
+      "id": "s05-mcq-2",
+      "question": "Which clause restricts UPDATE or DELETE to specific records instead of the entire table?",
+      "options": ["VALUES", "SET", "WHERE", "INTO"],
+      "correctIndex": 2,
+      "explanation": "WHERE filters which rows are affected by SELECT, UPDATE, and DELETE."
+    },
+    {
+      "id": "s05-mcq-3",
+      "question": "What happens when `DELETE FROM students;` runs with no WHERE clause?",
+      "options": [
+        "Only the first row is deleted",
+        "All rows in students are targeted for deletion",
+        "The table structure is renamed",
+        "SQL automatically inserts a backup row"
+      ],
+      "correctIndex": 1,
+      "explanation": "Without WHERE, DELETE applies to every row in the table."
+    },
+    {
+      "id": "s05-mcq-4",
+      "question": "Which statement removes the entire `students` table object rather than just its rows?",
+      "options": [
+        "DELETE FROM students;",
+        "SELECT * FROM students;",
+        "DROP TABLE students;",
+        "UPDATE students SET branch = NULL;"
+      ],
+      "correctIndex": 2,
+      "explanation": "DROP TABLE removes the table object itself, whereas DELETE removes rows."
+    }
+  ]'
+/>
+
+</ModeSection>
+
+<ModeSection mode="interview">
+
+## Interview Preparation — Section 05: CRUD Operations
+
+<InterviewQA
+  items='[
+    {
+      "id": "s05-int-1",
+      "category": "Beginner",
+      "question": "What is CRUD, and what does each operation represent in SQL?",
+      "modelAnswer": "CRUD stands for Create, Read, Update, and Delete—the four basic operations on stored data. In SQL, they correspond to INSERT (Create), SELECT (Read), UPDATE (Update), and DELETE (Delete).",
+      "detailedExplanation": "Almost every data-driven feature—from registering a user to editing a delivery address—maps to one of these four operations.",
+      "commonMistakeToAvoid": "Mapping Create to CREATE TABLE instead of INSERT (CRUD operates on data records; CREATE TABLE defines structure).",
+      "followUp": "Which two CRUD statements require extra care with WHERE?",
+      "interviewerExpects": "Accurate expansion and 1-to-1 SQL statement mapping."
+    },
+    {
+      "id": "s05-int-2",
+      "category": "Basic",
+      "question": "What is the purpose of SELECT and WHERE in a Read operation?",
+      "modelAnswer": "SELECT specifies which columns to retrieve from a table, and WHERE filters rows so only records meeting a condition (such as `branch = \u0027IT\u0027`) are returned.",
+      "detailedExplanation": "Without WHERE, SELECT returns every row from the table.",
+      "example": "SELECT * FROM students WHERE branch = \u0027IT\u0027;",
+      "commonMistakeToAvoid": "Saying SELECT modifies rows inside the table.",
+      "followUp": "What does `*` represent in `SELECT *`?",
+      "interviewerExpects": "Clear understanding of column projection vs. row filtering."
+    },
+    {
+      "id": "s05-int-3",
+      "category": "Tricky",
+      "question": "What happens if UPDATE or DELETE is executed without a WHERE clause?",
+      "modelAnswer": "Without a WHERE clause, UPDATE modifies every single row in the table, and DELETE targets every single row in the table for removal.",
+      "detailedExplanation": "Forgetting WHERE in production is a classic data-loss bug, which is why engineers always verify the WHERE predicate (often running a SELECT with the same WHERE first).",
+      "example": "-- Safe:\nUPDATE students SET branch = \u0027CS\u0027 WHERE student_id = 101;\n-- Dangerous (updates ALL rows):\nUPDATE students SET branch = \u0027CS\u0027;",
+      "commonMistakeToAvoid": "Assuming SQL will refuse to run UPDATE/DELETE without WHERE or only touch the first row.",
+      "followUp": "How can you double-check which rows an UPDATE or DELETE will affect before running it?",
+      "interviewerExpects": "Immediate awareness of table-wide impact when WHERE is omitted."
+    },
+    {
+      "id": "s05-int-4",
+      "category": "Definition-Based",
+      "question": "Differentiate between DELETE and DROP in SQL.",
+      "modelAnswer": "DELETE removes selected rows (data) from a table while keeping the table structure intact, whereas DROP removes the entire database object (such as the whole table and its definition).",
+      "detailedExplanation": "DELETE can filter specific records with WHERE; DROP TABLE deletes the entire table itself and is not the normal CRUD Delete operation.",
+      "example": "DELETE FROM students WHERE student_id = 101;\nDROP TABLE students;",
+      "commonMistakeToAvoid": "Saying DELETE deletes the table definition or that DROP takes a WHERE clause.",
+      "followUp": "Which one is part of standard CRUD operations on records?",
+      "interviewerExpects": "Sharp distinction between row-level removal and object-level removal."
+    },
+    {
+      "id": "s05-int-5",
+      "category": "Scenario-Based",
+      "question": "Write an SQL query to update student 101\u0027s branch to `CS`, and another query to delete student 103 from `students`.",
+      "modelAnswer": "Use `UPDATE students SET branch = \u0027CS\u0027 WHERE student_id = 101;` for updating, and `DELETE FROM students WHERE student_id = 103;` for deleting.",
+      "detailedExplanation": "Both statements use single quotes around string values and target a unique `student_id` in WHERE so unrelated students remain untouched.",
+      "example": "UPDATE students\nSET branch = \u0027CS\u0027\nWHERE student_id = 101;\n\nDELETE FROM students\nWHERE student_id = 103;",
+      "commonMistakeToAvoid": "Writing `UPDATE students WHERE ...` before `SET`, or omitting `FROM` / `WHERE`.",
+      "followUp": "How would you add a brand-new student 104 (`Sneha`, `EXTC`, `Thane`) first?",
+      "interviewerExpects": "Exact, clean Oracle-compatible SQL syntax for UPDATE and DELETE with WHERE."
+    }
+  ]'
+/>
+
+</ModeSection>

@@ -1,39 +1,72 @@
 # MEDHAS — Development Status
 
-**Last Updated:** 2026-12-11  
-**Current Phase:** Phase 8 Complete — Release Ready
+**Last Updated:** 2026-12-12  
+**Current Phase:** Topic 01 Complete Educational Content & Interactive Learning Experiences Implemented
 
 ---
 
-## Completed Phases
+## 1. Completed Scope: SQL Topic 01 (`SQL & Database Fundamentals`)
 
-| Phase | Name | Status | Summary & Verification |
-|---|---|---|---|
-| **Phase 0** | Repository Audit & Planning | Completed | Inspected all 4 reference `.docx` files and supplied logo; documented `PROJECT_AUDIT.md`, `DEVELOPMENT_ROADMAP.md`, and `DEVELOPMENT_STATUS.md`. |
-| **Phase 1** | Foundation & Brand System | Completed | Initialized Next.js 16 App Router, strict TypeScript (`strict: true`), Tailwind CSS v4 design tokens, `Manrope` + `JetBrains Mono`, MEDHAS assets in `public/brand/`, responsive `AppShell` (mobile drawer, mobile bottom bar, collapsible desktop sidebar), `Footer` with `MEDHAS is a product by OS7` (`https://os7.in`), error/not-found routes. |
-| **Phase 2** | Content Engine | Completed | Built `src/config/technologies.ts` (14 technology tracks), `src/lib/content/schema.ts` (Zod validation), `src/lib/content/discovery.ts` (single discovery pipeline, slug collision checks, prerequisite/related reference checks, deterministic ordering, draft exclusion), and 8 published + 1 draft MDX lessons. |
-| **Phase 3** | Home & Technology Explorer | Completed | Built live Home dashboard (`HomeDashboardClient`, recently added lessons, technology tracks), `/technologies` directory, `/technologies/[slug]` with category grouping & difficulty/status filters, `/roadmaps`, and `/search` with instant filtering. |
-| **Phase 4** | Complete Lesson Experience | Completed | Built `/technologies/[slug]/[lesson]` with `Understand Completely` & `Revise for Exams` mode toggle, server-side Shiki `codeToTokens` highlighting + copy button, KaTeX math (`trust: false`), lazy Mermaid diagrams (`securityLevel: "strict"`), bookmarks, completions, outline rail, related lessons, and previous/next navigation. |
-| **Phase 5** | Interactive Learning Components | Completed | Built reusable MDX blocks (`DefinitionPanel`, `ExamTip`, `RealWorldExample`, `CommonMistake`, `TechnicalNote`, `ComparisonGrid`, `KnowledgeCheck`, `FlashcardDeck`, `PracticeChallenge`, `VideoEmbed`) and 6 lazy-loaded browser visualizers (`SQLJoinVisualizer`, `PythonLoopVisualizer`, `NumPyArrayVisualizer`, `PandasDataFrameExplorer`, `LinearRegressionVisualizer`, `DecisionTreeVisualizer`). |
-| **Phase 6** | Progress & Practice Arena | Completed | Built `ProgressRepository` + `LocalStorageProgressRepository` (`medhas.learner.v1` Zod-validated schema, SSR-safe `useSyncExternalStore` hook, streak rules, malformed JSON recovery), `/progress` dashboard with reset control, and `/practice` Practice Arena with 3 topic quizzes, instant feedback, explanations, and incorrect-answer review. |
-| **Phase 7** | Security, SEO & Performance | Completed | Configured CSP & security headers in `next.config.ts`, `src/lib/security/url.ts`, `sitemap.ts` (drafts excluded), `robots.ts`, canonical/OG metadata, `SECURITY.md`, `PERFORMANCE.md`, and `npm audit` (0 vulnerabilities). |
-| **Phase 8** | Full QA & Release | Completed | Fixed mobile `320px`/`375px` grid overflow on lesson cards/navigation, verified `tsc`, `eslint`, `vitest`, `next build`, and multi-viewport Playwright E2E; created `README.md`, `PROJECT_INSTRUCTIONS.md`, and `.github/workflows/ci.yml`. |
+All five sections of SQL Topic 01 (`content/technologies/sql/topics/topic-01-sql-database-fundamentals/sections/*.mdx`) are now populated with complete, beginner-friendly, technically accurate educational content across all three coordinated learning modes (**Understand Completely**, **Revise for Exams**, and **Interview Preparation**).
+
+### Sections Populated
+1. **Section 01 — Introduction to SQL** (`01-introduction-to-sql.mdx`, 12 min)
+   - Mumbai college 5,000-student Excel chaos scenario + `CollegeChaosComparison`
+   - Definition & full form (`Structured Query Language`), 6 core SQL use cases, `SQL` vs `Database` vs `DBMS` distinction
+   - 5-stage SQL communication flow + line-by-line `SELECT * FROM students WHERE branch = 'IT';` walkthrough + `SqlIntroVisualizer` (`Show all students`, `Show IT students`, `Show CS students`, `Show students from Mumbai`, clause highlight, controlled simulation)
+   - Knowledge checkpoints, exam revision card, flashcards, 3 MCQs, and 5 interview Q&As (with follow-ups & common mistakes to avoid)
+2. **Section 02 — Understanding Data** (`02-understanding-data.mdx`, 12 min)
+   - Raw unlabelled values (`Rahul / 21 / IT / Mumbai / 87`) vs labeled table
+   - Definition of Data, data vs facts & accuracy caveat, Data vs Information (`72, 85, 90, 65, 88` average + UPI transactions total), Structured vs Semi-Structured (`JSON`) vs Unstructured data
+   - `UnderstandingDataVisualizer`: Student Data Context Builder + 7-item Data Detective classifier
+   - Knowledge checkpoints, exam revision card, flashcards, 3 MCQs, and 4 interview Q&As
+3. **Section 03 — Entity, Attribute and Data** (`03-entity-attribute-and-data.mdx`, 12 min)
+   - Definitions & Indian examples for Entity, Attribute, Entity Instance, and Attribute Value (`Student`, `Bike`, e-commerce `Product`), plus memory trick
+   - `EntityAttributeVisualizer`: Student & Bike Entity Builder with `Quiz Mode: Hide Values` + 5-item "Identify Entity, Attribute & Value" challenges (starting with Yamaha RX100)
+   - Knowledge checkpoints, exam revision card, flashcards, 3 MCQs, and 4 interview Q&As
+4. **Section 04 — Introduction to Database** (`04-introduction-to-database.mdx`, 12 min)
+   - Railway reservation opening scenario, standard database definition, 8 reasons databases are needed, 6 real-world examples (Banking, Railway, College, E-commerce, Hospital, Food delivery), Database vs Spreadsheet, Database vs DBMS
+   - `DatabaseExplorerVisualizer`: Scattered vs Organized Data toggle + Digital College Database Organizer (`Students`, `Courses`, `Faculty`, `Attendance`)
+   - Knowledge checkpoints, exam revision card, flashcards, 3 MCQs, and 5 interview Q&As
+5. **Section 05 — CRUD Operations** (`05-crud-operations.mdx`, 16 min)
+   - College student lifecycle scenario, CRUD acronym & memory trick, Oracle-compatible `INSERT`, `SELECT`, `UPDATE`, `DELETE` walkthroughs with before/after tables, `WHERE` safety lessons, and `DELETE` vs `DROP`
+   - `CrudSimulatorVisualizer`: working client-side Student CRUD Simulator (CREATE with duplicate-ID & input validation, READ with all/branch/ID filter, UPDATE, two-step confirmed DELETE, Before/After diff, Reset Dataset), `WHERE` Clause Danger Visualizer (`UPDATE` & `DELETE`), and 5 Predict the Result challenges
+   - Knowledge checkpoints, exam revision card, flashcards, 4 MCQs, and 5 interview Q&As
 
 ---
 
-## Latest Verification Results (Executed After Final Edit)
+## 2. Files Created or Modified in This Milestone
+
+- **Created Visualizers:**
+  - `src/components/visualizers/SqlIntroVisualizer.tsx` (`CollegeChaosComparison`, `SqlIntroVisualizer`)
+  - `src/components/visualizers/UnderstandingDataVisualizer.tsx`
+  - `src/components/visualizers/EntityAttributeVisualizer.tsx`
+  - `src/components/visualizers/DatabaseExplorerVisualizer.tsx`
+  - `src/components/visualizers/CrudSimulatorVisualizer.tsx`
+- **Modified Components & Content:**
+  - `src/components/mdx/TopicStudyBlocks.tsx` (added `Beginner` category and `commonMistakeToAvoid` support in `InterviewQA`)
+  - `src/components/visualizers/LazyVisualizers.tsx`, `src/components/mdx/MdxContent.tsx` (registered all Topic 01 visualizers with `next/dynamic(..., { ssr: false })`)
+  - `content/technologies/sql/topics/topic-01-sql-database-fundamentals/sections/01-introduction-to-sql.mdx`
+  - `content/technologies/sql/topics/topic-01-sql-database-fundamentals/sections/02-understanding-data.mdx`
+  - `content/technologies/sql/topics/topic-01-sql-database-fundamentals/sections/03-entity-attribute-and-data.mdx`
+  - `content/technologies/sql/topics/topic-01-sql-database-fundamentals/sections/04-introduction-to-database.mdx`
+  - `content/technologies/sql/topics/topic-01-sql-database-fundamentals/sections/05-crud-operations.mdx`
+  - `tests/unit/components.test.tsx`, `tests/e2e/medhas-full.spec.ts`
+
+---
+
+## 3. Verification Results (Executed After Final Code Edit)
 
 - `npm run typecheck` (`tsc --noEmit`): **Passed** (0 errors)
 - `npm run lint` (`eslint .`): **Passed** (0 errors, 0 warnings)
-- `npm test` (`vitest run`): **Passed** — 6 test files, 18 tests passed (`url-security`, `search`, `storage`, `content-discovery`, `brand-footer`, `components`)
-- `npm audit`: **Passed** — 0 vulnerabilities
-- `npm run build` (`next build`): **Passed** — 33 static/SSG routes + dynamic `/search`
-- `npm run test:e2e` (`playwright test`): **Passed** — 16/16 Playwright tests passed across `320px`, `360px`, `375px`, `390px`, `430px`, `768px`, `1024px`, `1280px`, `1440px` (zero horizontal overflow, zero console errors, draft exclusion verified, persistence across reload verified, security headers verified, Practice Arena verified).
+- `npm test` (`vitest run`): **Passed** — 6 test files, 26 tests passed (`url-security`, `search`, `storage`, `content-discovery`, `brand-footer`, `components`)
+- `npm run build` (`next build`): **Passed** — 61/61 static/SSG routes + dynamic `/search`
+- `$env:PLAYWRIGHT_PORT="3100"; npm run test:e2e`: **Passed** — 18/18 Playwright E2E tests passed across `320px`, `360px`, `375px`, `390px`, `430px`, `768px`, `1024px`, `1280px`, and `1440px` (zero horizontal overflow, zero console errors, all 5 Topic 01 sections, 3 modes, interactive visualizers, CRUD simulator, bookmarks, and completion persistence verified).
 
 ---
 
-## Security & Architecture Notes
+## 4. Remaining Limitations
 
-- Initial release intentionally uses no backend, database, or user authentication.
-- `ProgressRepository` abstraction allows a future cloud sync repository without modifying UI components.
-- `blockJS: true` is active on MDX compilation; structured props in MDX use JSON-stringified attributes.
+1. **Topics 02–05 Content Pending:** Topics 02 through 05 retain structural placeholders; only Topic 01 (`SQL & Database Fundamentals`) was populated in this phase as requested.
+2. **Controlled Client-Side Simulations:** `SqlIntroVisualizer`, `DatabaseExplorerVisualizer`, and `CrudSimulatorVisualizer` execute deterministic React-state simulations on sample data with no live database backend.
+3. **Local Port 3000 Occupied:** An existing `next dev` process (`PID 9856`) held port `3000` locally, so Playwright E2E ran cleanly on port `3100` (`PLAYWRIGHT_PORT=3100`).

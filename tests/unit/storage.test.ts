@@ -92,4 +92,28 @@ describe("LocalStorageProgressRepository & resilient parsing", () => {
     const cleared = repo.clearAll();
     expect(cleared).toEqual(createEmptyLearnerStore());
   });
+
+  it("tracks viewed and completed sections separately without auto-completing on view", () => {
+    const repo = new LocalStorageProgressRepository();
+
+    repo.recordSectionViewed("sql/introduction-to-sql", "understanding-data");
+    let loaded = repo.load();
+    expect(loaded.sectionProgress["sql/introduction-to-sql"]?.viewedSectionIds).toEqual([
+      "understanding-data",
+    ]);
+    expect(loaded.sectionProgress["sql/introduction-to-sql"]?.completedSectionIds).toEqual([]);
+
+    repo.toggleSectionCompleted("sql/introduction-to-sql", "understanding-data", true, "2026-12-12");
+    loaded = repo.load();
+    expect(loaded.sectionProgress["sql/introduction-to-sql"]?.completedSectionIds).toEqual([
+      "understanding-data",
+    ]);
+
+    repo.toggleSectionCompleted("sql/introduction-to-sql", "understanding-data", false, "2026-12-12");
+    loaded = repo.load();
+    expect(loaded.sectionProgress["sql/introduction-to-sql"]?.completedSectionIds).toEqual([]);
+    expect(loaded.sectionProgress["sql/introduction-to-sql"]?.viewedSectionIds).toEqual([
+      "understanding-data",
+    ]);
+  });
 });

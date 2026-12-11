@@ -225,4 +225,180 @@ Body.
     );
     expect(() => discoverContent({ rootDir: repoBadVideo })).toThrow(ContentValidationError);
   });
+
+  it("validates explicit ordered sections, rejects duplicate section IDs, and falls back to h2 headings", () => {
+    const repo = createTempRepo();
+    writeLessonFile(
+      repo,
+      "sql",
+      "topic-with-sections.mdx",
+      `---
+title: "Topic With Sections"
+description: "Verifies ordered section metadata."
+slug: "topic-with-sections"
+technology: "sql"
+category: "Foundations"
+difficulty: "beginner"
+duration: 10
+publishedAt: "2026-12-01"
+order: 1
+status: "published"
+tags: ["sql"]
+sections:
+  - id: "second-sec"
+    title: "Second Section"
+    order: 2
+  - id: "first-sec"
+    title: "First Section"
+    order: 1
+---
+
+Placeholder body.
+`,
+    );
+    writeLessonFile(
+      repo,
+      "python",
+      "fallback-headings.mdx",
+      `---
+title: "Fallback Headings"
+description: "Verifies h2 fallback when sections omitted."
+slug: "fallback-headings"
+technology: "python"
+category: "Basics"
+difficulty: "beginner"
+duration: 10
+publishedAt: "2026-12-01"
+order: 1
+status: "published"
+tags: ["python"]
+---
+
+## Alpha Heading
+
+Body A.
+
+## Beta Heading
+
+Body B.
+`,
+    );
+
+    const snapshot = discoverContent({ rootDir: repo });
+    const sqlLesson = snapshot.lessonMap.get("sql/topic-with-sections");
+    const pyLesson = snapshot.lessonMap.get("python/fallback-headings");
+
+    expect(sqlLesson?.sections.map((s) => s.id)).toEqual(["first-sec", "second-sec"]);
+    expect(pyLesson?.sections.map((s) => s.id)).toEqual(["alpha-heading", "beta-heading"]);
+
+    const dupRepo = createTempRepo();
+    writeLessonFile(
+      dupRepo,
+      "sql",
+      "dup-sections.mdx",
+      `---
+title: "Dup Sections"
+description: "Duplicate section id check."
+slug: "dup-sections"
+technology: "sql"
+category: "Foundations"
+difficulty: "beginner"
+duration: 10
+publishedAt: "2026-12-01"
+order: 1
+status: "published"
+tags: ["sql"]
+sections:
+  - id: "same-id"
+    title: "One"
+    order: 1
+  - id: "same-id"
+    title: "Two"
+    order: 2
+---
+
+Body.
+`,
+    );
+    expect(() => discoverContent({ rootDir: dupRepo })).toThrow(/Duplicate section id/);
+  });
+
+  it("discovers structured topics and sections from content/ and excludes drafts", () => {
+    const repo = createTempRepo();
+    const topicDir = path.join(
+      repo,
+      "content",
+      "technologies",
+      "sql",
+      "topics",
+      "topic-01-sample",
+      "sections",
+    );
+    fs.mkdirSync(topicDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(repo, "content", "technologies", "sql", "topics", "topic-01-sample", "topic.json"),
+      JSON.stringify({
+        id: "sql-topic-sample",
+        slug: "topic-01-sample",
+        topicNumber: "01",
+        title: "Sample Topic",
+        description: "Sample topic overview description.",
+        technology: "sql",
+        category: "Foundations",
+        difficulty: "beginner",
+        order: 1,
+        status: "published",
+        learningObjectives: ["Learn sample objective"],
+        tags: ["sql"],
+      }),
+      "utf8",
+    );
+    fs.writeFileSync(
+      path.join(topicDir, "01-alpha.mdx"),
+      `---
+id: "sample-s01"
+slug: "alpha"
+title: "Alpha Section"
+sectionNumber: "01"
+order: 1
+description: "First section."
+duration: 5
+status: "published"
+---
+
+Body 1.
+`,
+      "utf8",
+    );
+    fs.writeFileSync(
+      path.join(topicDir, "02-draft.mdx"),
+      `---
+id: "sample-s02"
+slug: "draft-sec"
+title: "Draft Section"
+sectionNumber: "02"
+order: 2
+description: "Draft section."
+duration: 4
+status: "draft"
+---
+
+Draft body.
+`,
+      "utf8",
+    );
+
+    const tempSnapshot = discoverContent({ rootDir: repo });
+    expect(tempSnapshot.publishedTopics).toHaveLength(1);
+    expect(tempSnapshot.publishedSections).toHaveLength(1);
+    expect(tempSnapshot.publishedTopics[0]?.duration).toBe(5);
+    expect(tempSnapshot.searchIndex.some((e) => e.id === "section:sample-s02")).toBe(false);
+
+    // Verify actual repository SQL Topic & Section architecture (5 topics, 24 sections)
+    const prodSnapshot = discoverContent();
+    const sqlTech = prodSnapshot.technologyMap.get("sql");
+    expect(sqlTech?.topics).toHaveLength(5);
+    expect(sqlTech?.sectionCount).toBe(24);
+    expect(sqlTech?.topics.map((t) => t.topicNumber)).toEqual(["01", "02", "03", "04", "05"]);
+  });
 });
