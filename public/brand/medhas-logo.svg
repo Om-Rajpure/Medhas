@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 112" fill="none" role="img" aria-label="MEDHAS logo">
+  <defs>
+    <linearGradient id="medhasLogoOrange" x1="12" y1="100" x2="54" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F57C1F" />
+      <stop offset="100%" stop-color="#C65D25" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M14 78L27 22C29.5 11.5 39 6 48 11.5L60 19L72 11.5C81 6 91 11.5 93 22L103 68C105 77 98 84 89 84C82 84 76 79 75 72L68 88C64 96 55 98 49 91L34 73L14 78Z"
+    fill="#202020"
+  />
+  <path
+    d="M34 59C34 45 41 34 54 34C60 34 64 36 70 36C79 36 85 42 84 52C83 63 73 74 63 75C54 76 47 67 39 67C35 67 34 63 34 59Z"
+    fill="#FAF8F5"
+  />
+  <path
+    d="M8 99C11 84 22 72 39 67C35 76 31 87 22 95C16 100 10 101 8 99Z"
+    fill="url(#medhasLogoOrange)"
+  />
+  <path
+    d="M52 46L43 53.5L52 61"
+    stroke="#D9651E"
+    stroke-width="5.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M66 46L75 53.5L66 61"
+    stroke="#D9651E"
+    stroke-width="5.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <text x="124" y="72" font-family="Manrope, system-ui, -apple-system, sans-serif" font-weight="800" font-size="56" letter-spacing="-1.5">
+    <tspan fill="#202020">Medha</tspan><tspan fill="#C65D25">s</tspan>
+  </text>
+</svg>
