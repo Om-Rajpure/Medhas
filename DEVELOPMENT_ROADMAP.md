@@ -1,0 +1,15 @@
+# MEDHAS — Development Roadmap
+
+Phased implementation plan derived from `MEDHAS_Master_Development_Prompt.docx`, `PRD.docx`, `TRD.docx`, and `DESIGN_SYSTEM_UX.docx`.
+
+| Phase | Scope | Exit Criteria |
+|---|---|---|
+| **Phase 0** | Repository audit & planning | `PROJECT_AUDIT.md`, `DEVELOPMENT_ROADMAP.md`, `DEVELOPMENT_STATUS.md` created; assets and requirements verified. |
+| **Phase 1** | Foundation & brand system | Next.js App Router + strict TypeScript + Tailwind CSS + Manrope & JetBrains Mono + MEDHAS brand assets (`public/brand/`) + mobile-first app shell, collapsible desktop sidebar, mobile navigation drawer, OS7 footer, initial home brand presentation, error/not-found routes, Vitest + ESLint + build + viewport tests (`320px`–`1440px`). |
+| **Phase 2** | Content engine | `src/config/technologies.ts`, `content/technologies/<tech>/`, Zod frontmatter & metadata validation, single discovery/registry pipeline, collision & reference validation, draft exclusion, dynamic routes, initial SQL and Python lessons, automated content engine unit/integration tests. |
+| **Phase 3** | Home & technology explorer | Full Home dashboard (welcome, global search, continue learning, genuine local progress stats, technology discovery, recent lessons, roadmaps, bookmarks), `/technologies` directory, `/technologies/[slug]` detail pages with category grouping, difficulty/status filters, and `/search` + `/roadmaps` views. |
+| **Phase 4** | Complete lesson experience | Full `/technologies/[tech]/[lesson]` experience: breadcrumbs, `Understand Completely` vs `Revise for Exams` mode toggle, server-side Shiki syntax highlighting with copy button, KaTeX math & Mermaid diagrams, bookmark & completion toggles, knowledge checkpoints, interview questions, related lessons, and previous/next navigation. |
+| **Phase 5** | Interactive learning components | Reusable educational MDX components (`DefinitionPanel`, `ExamTip`, `RealWorldExample`, `CommonMistake`, `TechnicalNote`, `ComparisonGrid`, `KnowledgeCheck`, `FlashcardDeck`, `PracticeChallenge`) plus interactive visualizers (`SQLJoinVisualizer`, `PythonLoopVisualizer`, `PandasDataFrameExplorer`, `NumPyArrayVisualizer`, `LinearRegressionVisualizer`, `DecisionTreeVisualizer`) with full keyboard & mobile responsiveness. |
+| **Phase 6** | Progress & practice arena | Versioned `ProgressRepository` & `LocalStorageProgressRepository`, real progress/bookmarks/quiz-results/streak rules, `/progress` dashboard with export/reset controls, `/practice` Practice Arena with topic/technology quizzes, immediate feedback, explanations, retry, and incorrect-answer review, plus malformed-storage tests. |
+| **Phase 7** | Security, SEO & performance | `SECURITY.md`, `PERFORMANCE.md`, URL/MDX/storage security audit, `next.config.ts` CSP & security headers, canonical/OG metadata, `sitemap.ts`, `robots.ts`, bundle/lazy-load optimization, and WCAG 2.2 AA accessibility audit. |
+| **Phase 8** | Full QA & release | Full TypeScript, ESLint, Vitest, Playwright multi-viewport (`320px`–`1440px`) E2E suite, production build & route verification, `README.md` & `PROJECT_INSTRUCTIONS.md`, and final release readiness check. |
