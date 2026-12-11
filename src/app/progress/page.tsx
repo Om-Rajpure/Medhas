@@ -22,6 +22,22 @@ export default function ProgressPage() {
     };
   }
 
+  for (const section of snapshot.publishedSections) {
+    const tech = snapshot.technologyMap.get(section.technology);
+    const topic = snapshot.topicMap.get(section.parentTopicId);
+    lessonLookup[section.id] = {
+      id: section.id,
+      title: topic
+        ? `Topic ${topic.topicNumber} · ${section.sectionNumber}. ${section.title}`
+        : section.title,
+      href: `/technologies/${section.technology}/${section.parentTopicSlug}/${section.slug}`,
+      technologyName: tech?.name ?? section.technology,
+      duration: section.duration,
+    };
+  }
+
+  const totalUnits = snapshot.publishedLessons.length + snapshot.publishedSections.length;
+
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-6 max-w-2xl">
@@ -36,7 +52,7 @@ export default function ProgressPage() {
       </div>
 
       <ProgressDashboardClient
-        totalPublishedLessons={snapshot.publishedLessons.length}
+        totalPublishedLessons={totalUnits}
         lessonLookup={lessonLookup}
       />
     </div>

@@ -10,7 +10,7 @@ export const TECHNOLOGY_REGISTRY: TechnologyDefinition[] = [
     category: "Databases & Querying",
     accent: "blue",
     order: 1,
-    recommendedStartSlug: "introduction-to-sql",
+    recommendedStartSlug: "topic-01-sql-database-fundamentals",
     roadmapNote: "Start here for data querying, analytics, and backend fundamentals.",
   },
   {

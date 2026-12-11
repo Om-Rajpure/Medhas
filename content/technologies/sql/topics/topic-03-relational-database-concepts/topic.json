@@ -1,0 +1,24 @@
+{
+  "id": "sql-topic-03",
+  "slug": "topic-03-relational-database-concepts",
+  "topicNumber": "03",
+  "title": "Relational Database Concepts",
+  "description": "Understand the relational model, table structures, metadata, atomic values and data integrity fundamentals.",
+  "technology": "sql",
+  "category": "Relational Model",
+  "difficulty": "beginner",
+  "order": 3,
+  "status": "published",
+  "learningObjectives": [
+    "Understand E. F. Codd's relational model and relational terminology.",
+    "Identify tables, rows, columns, and individual cells accurately.",
+    "Explain atomic values, multiple tables, metadata, data types, and constraints."
+  ],
+  "tags": [
+    "relational-model",
+    "codd",
+    "tables",
+    "metadata",
+    "constraints"
+  ]
+}

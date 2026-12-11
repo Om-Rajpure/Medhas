@@ -85,6 +85,19 @@ export function useLearnerProgress() {
     emitStoreChange(next);
   }, []);
 
+  const recordSectionViewed = useCallback((lessonId: string, sectionId: string) => {
+    const next = progressRepository.recordSectionViewed(lessonId, sectionId);
+    emitStoreChange(next);
+  }, []);
+
+  const toggleSectionCompleted = useCallback(
+    (lessonId: string, sectionId: string, completed: boolean) => {
+      const next = progressRepository.toggleSectionCompleted(lessonId, sectionId, completed);
+      emitStoreChange(next);
+    },
+    [],
+  );
+
   const clearProgress = useCallback(() => {
     const next = progressRepository.clearAll();
     emitStoreChange(next);
@@ -95,6 +108,8 @@ export function useLearnerProgress() {
     markCompleted,
     toggleBookmark,
     recordVisit,
+    recordSectionViewed,
+    toggleSectionCompleted,
     saveQuizResult,
     setDefaultMode,
     clearProgress,

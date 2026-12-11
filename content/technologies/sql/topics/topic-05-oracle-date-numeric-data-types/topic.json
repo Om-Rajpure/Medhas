@@ -1,0 +1,24 @@
+{
+  "id": "sql-topic-05",
+  "slug": "topic-05-oracle-date-numeric-data-types",
+  "topicNumber": "05",
+  "title": "Oracle Date & Numeric Data Types",
+  "description": "Understand date storage, date formatting, numeric precision and scale in Oracle SQL.",
+  "technology": "sql",
+  "category": "Oracle Data Types",
+  "difficulty": "beginner",
+  "order": 5,
+  "status": "published",
+  "learningObjectives": [
+    "Understand how Oracle SQL stores calendar dates and times in DATE.",
+    "Read and apply standard Oracle date format masks.",
+    "Configure NUMBER columns accurately using precision and scale."
+  ],
+  "tags": [
+    "oracle",
+    "date",
+    "number",
+    "precision",
+    "scale"
+  ]
+}

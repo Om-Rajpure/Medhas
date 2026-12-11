@@ -25,10 +25,16 @@ export function ModeSection({
   children: ReactNode;
 }) {
   const { mode } = useLearningMode();
-  if (mode !== targetMode) {
-    return null;
-  }
-  return <div>{children}</div>;
+  const isActive = mode === targetMode;
+  return (
+    <div
+      data-mode-section={targetMode}
+      aria-hidden={!isActive}
+      className={isActive ? "space-y-4" : "hidden"}
+    >
+      {children}
+    </div>
+  );
 }
 
 export function DefinitionPanel({

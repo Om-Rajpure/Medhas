@@ -20,7 +20,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  // Only published lessons are included; drafts are strictly excluded.
+  // Only published lessons, topics, and sections are included; drafts are strictly excluded.
+  const topicRoutes: MetadataRoute.Sitemap = snapshot.publishedTopics.map((topic) => ({
+    url: `${baseUrl}/technologies/${topic.technology}/${topic.slug}`,
+    changeFrequency: "weekly",
+    priority: 0.85,
+  }));
+
+  const sectionRoutes: MetadataRoute.Sitemap = snapshot.publishedSections.map((section) => ({
+    url: `${baseUrl}/technologies/${section.technology}/${section.parentTopicSlug}/${section.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
   const lessonRoutes: MetadataRoute.Sitemap = snapshot.publishedLessons.map((lesson) => ({
     url: `${baseUrl}/technologies/${lesson.frontmatter.technology}/${lesson.frontmatter.slug}`,
     lastModified: lesson.frontmatter.updatedAt ?? lesson.frontmatter.publishedAt,
@@ -28,5 +40,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  return [...staticRoutes, ...technologyRoutes, ...lessonRoutes];
+  return [...staticRoutes, ...technologyRoutes, ...topicRoutes, ...sectionRoutes, ...lessonRoutes];
 }

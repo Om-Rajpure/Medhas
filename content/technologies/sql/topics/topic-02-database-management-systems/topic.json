@@ -1,0 +1,24 @@
+{
+  "id": "sql-topic-02",
+  "slug": "topic-02-database-management-systems",
+  "topicNumber": "02",
+  "title": "Database Management Systems",
+  "description": "Understand DBMS, its responsibilities, different database management models and relational database management systems.",
+  "technology": "sql",
+  "category": "DBMS Architecture",
+  "difficulty": "beginner",
+  "order": 2,
+  "status": "published",
+  "learningObjectives": [
+    "Define a Database Management System (DBMS) and its core responsibilities.",
+    "Compare Hierarchical, Network, Relational, and Object-Oriented DBMS models.",
+    "Understand what distinguishes an RDBMS from general DBMS software."
+  ],
+  "tags": [
+    "dbms",
+    "rdbms",
+    "hierarchical",
+    "network",
+    "object-oriented"
+  ]
+}

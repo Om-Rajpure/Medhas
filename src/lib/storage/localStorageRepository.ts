@@ -29,6 +29,13 @@ const quizAttemptSchema = z.object({
   incorrectQuestionIds: z.array(z.string()),
 });
 
+const lessonSectionProgressSchema = z.object({
+  viewedSectionIds: z.array(z.string().min(1)),
+  completedSectionIds: z.array(z.string().min(1)),
+  lastSectionId: z.string().min(1).optional(),
+  updatedAt: z.string().min(1),
+});
+
 const learnerStoreV1Schema = z.object({
   version: z.literal(1),
   completedLessons: z.record(z.string(), completedLessonSchema),
@@ -44,7 +51,7 @@ const learnerStoreV1Schema = z.object({
     })
     .nullable(),
   preferences: z.object({
-    defaultLearningMode: z.enum(["understand", "revise"]),
+    defaultLearningMode: z.enum(["understand", "revise", "interview"]),
   }),
   streak: z.object({
     currentStreak: z.number().int().nonnegative(),
@@ -52,6 +59,7 @@ const learnerStoreV1Schema = z.object({
     activeDates: z.array(z.string()),
     lastActiveDate: z.string().nullable(),
   }),
+  sectionProgress: z.record(z.string(), lessonSectionProgressSchema).optional().default({}),
 });
 
 export function createEmptyLearnerStore(): LearnerStoreV1 {
@@ -70,6 +78,7 @@ export function createEmptyLearnerStore(): LearnerStoreV1 {
       activeDates: [],
       lastActiveDate: null,
     },
+    sectionProgress: {},
   };
 }
 
@@ -246,6 +255,74 @@ export class LocalStorageProgressRepository implements ProgressRepository {
         ...store.preferences,
         defaultLearningMode: mode,
       },
+    });
+  }
+
+  recordSectionViewed(lessonId: string, sectionId: string): LearnerStoreV1 {
+    const store = this.readStorage(toLocalDateKey());
+    const existing = store.sectionProgress[lessonId] ?? {
+      viewedSectionIds: [],
+      completedSectionIds: [],
+      updatedAt: new Date().toISOString(),
+    };
+    const nextViewed = existing.viewedSectionIds.includes(sectionId)
+      ? existing.viewedSectionIds
+      : [...existing.viewedSectionIds, sectionId];
+
+    if (
+      nextViewed === existing.viewedSectionIds &&
+      existing.lastSectionId === sectionId
+    ) {
+      return store;
+    }
+
+    return this.writeStorage({
+      ...store,
+      sectionProgress: {
+        ...store.sectionProgress,
+        [lessonId]: {
+          ...existing,
+          viewedSectionIds: nextViewed,
+          lastSectionId: sectionId,
+          updatedAt: new Date().toISOString(),
+        },
+      },
+    });
+  }
+
+  toggleSectionCompleted(
+    lessonId: string,
+    sectionId: string,
+    completed: boolean,
+    today: string = toLocalDateKey(),
+  ): LearnerStoreV1 {
+    const store = this.readStorage(today);
+    const existing = store.sectionProgress[lessonId] ?? {
+      viewedSectionIds: [],
+      completedSectionIds: [],
+      updatedAt: new Date().toISOString(),
+    };
+    const nextCompleted = completed
+      ? Array.from(new Set([...existing.completedSectionIds, sectionId]))
+      : existing.completedSectionIds.filter((id) => id !== sectionId);
+    const nextViewed = completed
+      ? Array.from(new Set([...existing.viewedSectionIds, sectionId]))
+      : existing.viewedSectionIds;
+
+    return this.writeStorage({
+      ...store,
+      sectionProgress: {
+        ...store.sectionProgress,
+        [lessonId]: {
+          viewedSectionIds: nextViewed,
+          completedSectionIds: nextCompleted,
+          lastSectionId: existing.lastSectionId ?? sectionId,
+          updatedAt: new Date().toISOString(),
+        },
+      },
+      streak: completed
+        ? calculateStreakState([...store.streak.activeDates, today], today)
+        : store.streak,
     });
   }
 

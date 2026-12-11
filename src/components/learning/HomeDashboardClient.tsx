@@ -21,9 +21,14 @@ export function HomeDashboardClient({
 }) {
   const { store } = useLearnerProgress();
 
-  const completedCount = Object.keys(store.completedLessons).filter(
-    (id) => Boolean(lessonLookup[id]),
-  ).length;
+  const completedSectionIds = Object.values(store.sectionProgress).flatMap(
+    (entry) => entry.completedSectionIds,
+  );
+  const allCompletedIds = new Set([
+    ...Object.keys(store.completedLessons),
+    ...completedSectionIds,
+  ]);
+  const completedCount = Array.from(allCompletedIds).filter((id) => Boolean(lessonLookup[id])).length;
   const bookmarkItems = Object.keys(store.bookmarks)
     .map((id) => lessonLookup[id])
     .filter((item): item is LessonSummaryCard => Boolean(item));
@@ -68,10 +73,10 @@ export function HomeDashboardClient({
               <p className="text-sm text-ink-muted">
                 No lessons started in this browser yet. Begin with{" "}
                 <Link
-                  href="/technologies/sql/introduction-to-sql"
+                  href="/technologies/sql/topic-01-sql-database-fundamentals"
                   className="font-semibold text-brand-orange underline underline-offset-4"
                 >
-                  Introduction to SQL
+                  SQL Topic 01
                 </Link>{" "}
                 or{" "}
                 <Link

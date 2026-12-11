@@ -1,0 +1,24 @@
+{
+  "id": "sql-topic-01",
+  "slug": "topic-01-sql-database-fundamentals",
+  "topicNumber": "01",
+  "title": "SQL & Database Fundamentals",
+  "description": "Understand what SQL is, what data represents, how entities and attributes work, and why databases and CRUD operations are needed.",
+  "technology": "sql",
+  "category": "Foundations",
+  "difficulty": "beginner",
+  "order": 1,
+  "status": "published",
+  "learningObjectives": [
+    "Explain the role of SQL in querying and managing structured data.",
+    "Distinguish raw data from organized entities and attributes.",
+    "Understand why databases are needed and describe core CRUD operations."
+  ],
+  "tags": [
+    "sql",
+    "data",
+    "entity",
+    "database",
+    "crud"
+  ]
+}

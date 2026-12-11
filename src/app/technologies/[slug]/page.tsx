@@ -41,10 +41,20 @@ export default async function TechnologyDetailPage({
     notFound();
   }
 
+  const starterTopic = tech.topics[0] ?? null;
   const starterLesson =
     (tech.recommendedStartSlug
       ? tech.lessons.find((l) => l.frontmatter.slug === tech.recommendedStartSlug)
       : null) ?? tech.lessons[0] ?? null;
+
+  const starterHref = starterTopic
+    ? `/technologies/${tech.slug}/${starterTopic.slug}`
+    : starterLesson
+      ? `/technologies/${tech.slug}/${starterLesson.frontmatter.slug}`
+      : null;
+  const starterTitle = starterTopic
+    ? `Topic ${starterTopic.topicNumber}: ${starterTopic.title}`
+    : starterLesson?.frontmatter.title ?? null;
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
@@ -61,12 +71,22 @@ export default async function TechnologyDetailPage({
           <span className="rounded-lg border border-border-warm bg-canvas px-2.5 py-1 font-mono text-xs font-semibold text-ink-muted">
             {tech.category}
           </span>
-          <span className="inline-flex items-center gap-1 rounded-lg border border-border-warm bg-canvas px-2.5 py-1 font-mono text-xs font-semibold text-ink">
-            <BookOpen className="h-3.5 w-3.5 text-brand-orange" aria-hidden="true" />
-            <span>
-              {tech.lessonCount} {tech.lessonCount === 1 ? "lesson" : "lessons"}
+          {tech.topicCount > 0 && (
+            <span className="inline-flex items-center gap-1 rounded-lg border border-brand-orange/30 bg-brand-orange-tint px-2.5 py-1 font-mono text-xs font-semibold text-brand-orange">
+              <span>
+                {tech.topicCount} {tech.topicCount === 1 ? "topic" : "topics"} · {tech.sectionCount}{" "}
+                {tech.sectionCount === 1 ? "section" : "sections"}
+              </span>
             </span>
-          </span>
+          )}
+          {tech.lessonCount > 0 && (
+            <span className="inline-flex items-center gap-1 rounded-lg border border-border-warm bg-canvas px-2.5 py-1 font-mono text-xs font-semibold text-ink">
+              <BookOpen className="h-3.5 w-3.5 text-brand-orange" aria-hidden="true" />
+              <span>
+                {tech.lessonCount} {tech.lessonCount === 1 ? "lesson" : "lessons"}
+              </span>
+            </span>
+          )}
           <span className="inline-flex items-center gap-1 rounded-lg border border-border-warm bg-canvas px-2.5 py-1 font-mono text-xs text-ink-muted">
             <Clock className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{tech.totalDurationMinutes} min</span>
@@ -78,13 +98,13 @@ export default async function TechnologyDetailPage({
           {tech.description}
         </p>
 
-        {starterLesson && (
+        {starterHref && starterTitle && (
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <Link
-              href={`/technologies/${tech.slug}/${starterLesson.frontmatter.slug}`}
+              href={starterHref}
               className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand-orange px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-orange-hover"
             >
-              <span>Start with: {starterLesson.frontmatter.title}</span>
+              <span>Start with: {starterTitle}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -93,6 +113,17 @@ export default async function TechnologyDetailPage({
 
       <TechnologyDetailClient
         techSlug={tech.slug}
+        topics={tech.topics.map((topic) => ({
+          id: topic.id,
+          slug: topic.slug,
+          topicNumber: topic.topicNumber,
+          title: topic.title,
+          description: topic.description,
+          category: topic.category,
+          difficulty: topic.difficulty,
+          duration: topic.duration,
+          sectionIds: topic.sections.map((s) => s.id),
+        }))}
         lessons={tech.lessons.map((lesson) => ({
           id: lesson.id,
           slug: lesson.frontmatter.slug,

@@ -1,0 +1,25 @@
+{
+  "id": "sql-topic-04",
+  "slug": "topic-04-oracle-character-large-object-data-types",
+  "topicNumber": "04",
+  "title": "Oracle Character & Large Object Data Types",
+  "description": "Learn how Oracle SQL stores character strings and large text or binary objects.",
+  "technology": "sql",
+  "category": "Oracle Data Types",
+  "difficulty": "beginner",
+  "order": 4,
+  "status": "published",
+  "learningObjectives": [
+    "Understand how Oracle SQL classifies character string data types.",
+    "Compare fixed-length CHAR and variable-length VARCHAR2 storage behavior.",
+    "Distinguish VARCHAR vs VARCHAR2 in Oracle and know when to use CLOB and BLOB."
+  ],
+  "tags": [
+    "oracle",
+    "char",
+    "varchar2",
+    "varchar",
+    "clob",
+    "blob"
+  ]
+}

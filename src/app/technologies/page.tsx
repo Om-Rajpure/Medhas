@@ -19,8 +19,9 @@ export default function TechnologiesPage() {
         </p>
         <h1 className="mt-1 text-3xl font-extrabold text-ink">Explore Learning Tracks</h1>
         <p className="mt-2 text-base text-ink-muted">
-          {snapshot.technologies.length} structured technology tracks and{" "}
-          {snapshot.publishedLessons.length} published interactive lessons.
+          {snapshot.technologies.length} structured technology tracks,{" "}
+          {snapshot.publishedTopics.length} topics ({snapshot.publishedSections.length} sections),
+          and {snapshot.publishedLessons.length} standalone interactive lessons.
         </p>
       </div>
 
@@ -37,7 +38,9 @@ export default function TechnologiesPage() {
                   {tech.category}
                 </span>
                 <span className="font-mono text-xs font-bold text-ink">
-                  {tech.lessonCount} {tech.lessonCount === 1 ? "lesson" : "lessons"}
+                  {tech.topicCount > 0
+                    ? `${tech.topicCount} topics · ${tech.sectionCount} sections`
+                    : `${tech.lessonCount} ${tech.lessonCount === 1 ? "lesson" : "lessons"}`}
                 </span>
               </div>
               <h2 className="mt-3 text-xl font-bold text-ink group-hover:text-brand-orange">

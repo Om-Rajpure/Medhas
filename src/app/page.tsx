@@ -59,6 +59,23 @@ export default function HomePage() {
     };
   }
 
+  for (const section of snapshot.publishedSections) {
+    const tech = snapshot.technologyMap.get(section.technology);
+    const topic = snapshot.topicMap.get(section.parentTopicId);
+    lessonLookup[section.id] = {
+      id: section.id,
+      title: topic
+        ? `Topic ${topic.topicNumber} · ${section.sectionNumber}. ${section.title}`
+        : section.title,
+      href: `/technologies/${section.technology}/${section.parentTopicSlug}/${section.slug}`,
+      technologyName: tech?.name ?? section.technology,
+      duration: section.duration,
+    };
+  }
+
+  const totalPublishedUnits =
+    snapshot.publishedLessons.length + snapshot.publishedSections.length;
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
       {/* Editorial Hero */}
@@ -73,7 +90,9 @@ export default function HomePage() {
             <span aria-hidden="true" className="text-border-warm">
               ·
             </span>
-            <span>{snapshot.publishedLessons.length} Interactive Lessons Live</span>
+            <span>
+              {snapshot.publishedTopics.length} Topics · {totalPublishedUnits} Interactive Units
+            </span>
           </div>
 
           <h1
@@ -148,7 +167,7 @@ export default function HomePage() {
 
       {/* Genuine Local Progress, Continue Learning & Bookmarks */}
       <HomeDashboardClient
-        totalPublishedLessons={snapshot.publishedLessons.length}
+        totalPublishedLessons={totalPublishedUnits}
         lessonLookup={lessonLookup}
       />
 
@@ -310,7 +329,9 @@ export default function HomePage() {
                       {tech.shortLabel}
                     </span>
                     <span className="font-mono text-xs font-medium text-ink-muted">
-                      {tech.lessonCount} {tech.lessonCount === 1 ? "lesson" : "lessons"}
+                      {tech.topicCount > 0
+                        ? `${tech.topicCount} topics · ${tech.sectionCount} sections`
+                        : `${tech.lessonCount} ${tech.lessonCount === 1 ? "lesson" : "lessons"}`}
                     </span>
                   </div>
                   <h3 className="mt-3 text-lg font-bold text-ink transition-colors group-hover:text-brand-orange">

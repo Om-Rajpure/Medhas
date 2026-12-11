@@ -1,4 +1,4 @@
-export type LearningMode = "understand" | "revise";
+export type LearningMode = "understand" | "revise" | "interview";
 
 export interface CompletedLessonEntry {
   lessonId: string; // "<technology>/<slug>"
@@ -30,6 +30,13 @@ export interface StreakState {
   lastActiveDate: string | null;
 }
 
+export interface LessonSectionProgress {
+  viewedSectionIds: string[];
+  completedSectionIds: string[];
+  lastSectionId?: string;
+  updatedAt: string;
+}
+
 export interface LearnerStoreV1 {
   version: 1;
   completedLessons: Record<string, CompletedLessonEntry>;
@@ -44,6 +51,7 @@ export interface LearnerStoreV1 {
   } | null;
   preferences: LearnerPreferences;
   streak: StreakState;
+  sectionProgress: Record<string, LessonSectionProgress>;
 }
 
 export interface ProgressRepository {
@@ -56,6 +64,13 @@ export interface ProgressRepository {
     title: string;
     technologyName: string;
   }, today?: string): LearnerStoreV1;
+  recordSectionViewed(lessonId: string, sectionId: string): LearnerStoreV1;
+  toggleSectionCompleted(
+    lessonId: string,
+    sectionId: string,
+    completed: boolean,
+    today?: string,
+  ): LearnerStoreV1;
   saveQuizResult(result: Omit<QuizAttemptResult, "attemptedAt">, today?: string): LearnerStoreV1;
   setDefaultLearningMode(mode: LearningMode): LearnerStoreV1;
   clearAll(): LearnerStoreV1;

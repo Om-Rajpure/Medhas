@@ -1,23 +1,34 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
   Bookmark,
   BookOpenCheck,
+  Briefcase,
   CheckCircle2,
+  ChevronRight,
   Circle,
   Clock,
   Zap,
 } from "lucide-react";
 import { DifficultyBadge } from "@/components/learning/DifficultyBadge";
+import {
+  SectionNavigationProvider,
+  type TopicNavSummary,
+} from "@/components/learning/SectionNavigationContext";
+import {
+  DesktopSectionNav,
+  MobileSectionNav,
+} from "@/components/learning/SectionNavigationPanels";
 import { LearningModeProvider, useLearningMode } from "@/components/mdx/LearningModeContext";
 import { useLearnerProgress } from "@/hooks/useLearnerProgress";
 import type { LessonHeading } from "@/lib/content/headings";
+import type { LearningMode } from "@/lib/storage/types";
 import { cn } from "@/lib/utils";
-import type { Difficulty } from "@/types/content";
+import type { Difficulty, LessonSectionMeta } from "@/types/content";
 
 export interface LessonNavLink {
   id: string;
@@ -30,6 +41,7 @@ export interface LessonNavLink {
 interface LessonMetaProps {
   lessonId: string;
   href: string;
+  topicNumber: string;
   title: string;
   description: string;
   technologySlug: string;
@@ -39,12 +51,45 @@ interface LessonMetaProps {
   duration: number;
   tags: string[];
   headings: LessonHeading[];
+  sections: LessonSectionMeta[];
+  availableTopics: TopicNavSummary[];
   examTakeaways?: string[];
+  trackLessonIds: string[];
   prerequisites: LessonNavLink[];
   relatedLessons: LessonNavLink[];
   previousLesson: LessonNavLink | null;
   nextLesson: LessonNavLink | null;
 }
+
+const MODE_OPTIONS: Array<{
+  id: LearningMode;
+  label: string;
+  shortLabel: string;
+  icon: typeof BookOpenCheck;
+  activeClass: string;
+}> = [
+  {
+    id: "understand",
+    label: "Understand Completely",
+    shortLabel: "Understand",
+    icon: BookOpenCheck,
+    activeClass: "bg-brand-orange text-white shadow-2xs",
+  },
+  {
+    id: "revise",
+    label: "Revise for Exams",
+    shortLabel: "Revise",
+    icon: Zap,
+    activeClass: "bg-ink text-white shadow-2xs",
+  },
+  {
+    id: "interview",
+    label: "Interview Preparation",
+    shortLabel: "Interview",
+    icon: Briefcase,
+    activeClass: "bg-accent-blue text-white shadow-2xs",
+  },
+];
 
 function LessonInteractiveShell({
   meta,
@@ -55,9 +100,16 @@ function LessonInteractiveShell({
 }) {
   const { mode, setMode } = useLearningMode();
   const { store, markCompleted, toggleBookmark, recordVisit } = useLearnerProgress();
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const [navCollapsed, setNavCollapsed] = useState(false);
 
   const isCompleted = Boolean(store.completedLessons[meta.lessonId]);
   const isBookmarked = Boolean(store.bookmarks[meta.lessonId]);
+  const trackTotal = meta.trackLessonIds.length;
+  const trackCompletedCount = meta.trackLessonIds.filter((id) =>
+    Boolean(store.completedLessons[id]),
+  ).length;
+  const trackPct = trackTotal > 0 ? Math.round((trackCompletedCount / trackTotal) * 100) : 0;
 
   useEffect(() => {
     recordVisit({
@@ -68,42 +120,79 @@ function LessonInteractiveShell({
     });
   }, [meta.lessonId, meta.href, meta.title, meta.technologyName, recordVisit]);
 
+  const handleModeKeyDown = (event: KeyboardEvent<HTMLButtonElement>, currentIdx: number) => {
+    let nextIdx: number | null = null;
+    if (event.key === "ArrowRight") {
+      nextIdx = (currentIdx + 1) % MODE_OPTIONS.length;
+    } else if (event.key === "ArrowLeft") {
+      nextIdx = (currentIdx - 1 + MODE_OPTIONS.length) % MODE_OPTIONS.length;
+    } else if (event.key === "Home") {
+      nextIdx = 0;
+    } else if (event.key === "End") {
+      nextIdx = MODE_OPTIONS.length - 1;
+    }
+    if (nextIdx !== null) {
+      event.preventDefault();
+      const target = MODE_OPTIONS[nextIdx];
+      if (target) {
+        setMode(target.id);
+        tabRefs.current[nextIdx]?.focus();
+      }
+    }
+  };
+
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       {/* Breadcrumbs */}
       <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-ink-muted">
-        <Link href="/" className="hover:text-brand-orange">
-          Home
-        </Link>
-        <span aria-hidden="true">/</span>
         <Link href="/technologies" className="hover:text-brand-orange">
           Technologies
         </Link>
-        <span aria-hidden="true">/</span>
+        <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <Link href={`/technologies/${meta.technologySlug}`} className="hover:text-brand-orange">
           {meta.technologyName}
         </Link>
-        <span aria-hidden="true">/</span>
-        <span className="font-semibold text-ink">{meta.title}</span>
+        <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <span className="font-semibold text-ink">Topic {meta.topicNumber}</span>
       </nav>
 
       <div className="grid grid-cols-1 gap-8 xl:grid-cols-12">
         {/* Main Reading Column */}
-        <article className="min-w-0 max-w-full xl:col-span-9">
+        <article
+          className={cn(
+            "min-w-0 max-w-full",
+            navCollapsed ? "xl:col-span-11" : "xl:col-span-9",
+          )}
+        >
           {/* Lesson Header Card */}
           <header className="rounded-2xl border border-border-warm bg-surface p-5 shadow-2xs sm:p-7">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-lg border border-border-warm bg-canvas px-2.5 py-1 font-mono text-xs font-bold text-ink">
-                {meta.technologyName}
-              </span>
-              <span className="rounded-lg border border-border-warm bg-canvas px-2.5 py-1 text-xs font-medium text-ink-muted">
-                {meta.category}
-              </span>
-              <DifficultyBadge difficulty={meta.difficulty} />
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-ink-muted">
-                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{meta.duration} min</span>
-              </span>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-lg border border-brand-orange/30 bg-brand-orange-tint px-2.5 py-1 font-mono text-xs font-bold text-brand-orange">
+                  Topic {meta.topicNumber}
+                </span>
+                <span className="rounded-lg border border-border-warm bg-canvas px-2.5 py-1 font-mono text-xs font-bold text-ink">
+                  {meta.technologyName}
+                </span>
+                <span className="rounded-lg border border-border-warm bg-canvas px-2.5 py-1 text-xs font-medium text-ink-muted">
+                  {meta.category}
+                </span>
+                <DifficultyBadge difficulty={meta.difficulty} />
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-ink-muted">
+                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{meta.duration} min</span>
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2 text-xs text-ink-muted">
+                <span className="font-semibold text-ink">
+                  {isCompleted ? "Lesson completed" : "In progress"}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span className="font-mono">
+                  {meta.technologyName} {trackCompletedCount}/{trackTotal} ({trackPct}%)
+                </span>
+              </div>
             </div>
 
             <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl lg:text-4xl">
@@ -111,43 +200,46 @@ function LessonInteractiveShell({
             </h1>
             <p className="mt-2.5 text-base leading-relaxed text-ink-muted">{meta.description}</p>
 
+            {/* Real Track Progress Bar */}
+            <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-surface-subtle" aria-hidden="true">
+              <div
+                className="h-full rounded-full bg-accent-green transition-all duration-300"
+                style={{ width: `${trackPct}%` }}
+              />
+            </div>
+
             {/* Action Toolbar: Learning Modes + Bookmark + Mark Complete */}
-            <div className="mt-5 flex flex-col gap-3 border-t border-border-warm pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-5 flex flex-col gap-3 border-t border-border-warm pt-4 lg:flex-row lg:items-center lg:justify-between">
               <div
                 role="tablist"
                 aria-label="Lesson learning mode"
-                className="inline-flex max-w-full flex-wrap rounded-xl border border-border-warm bg-canvas p-1"
+                className="grid w-full grid-cols-1 gap-1 rounded-xl border border-border-warm bg-canvas p-1 sm:inline-flex sm:w-auto sm:flex-wrap"
               >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === "understand"}
-                  onClick={() => setMode("understand")}
-                  className={cn(
-                    "inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors",
-                    mode === "understand"
-                      ? "bg-brand-orange text-white shadow-2xs"
-                      : "text-ink-muted hover:text-ink",
-                  )}
-                >
-                  <BookOpenCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Understand Completely</span>
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === "revise"}
-                  onClick={() => setMode("revise")}
-                  className={cn(
-                    "inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors",
-                    mode === "revise"
-                      ? "bg-ink text-white shadow-2xs"
-                      : "text-ink-muted hover:text-ink",
-                  )}
-                >
-                  <Zap className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Revise for Exams</span>
-                </button>
+                {MODE_OPTIONS.map((opt, idx) => {
+                  const Icon = opt.icon;
+                  const selected = mode === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      ref={(el) => {
+                        tabRefs.current[idx] = el;
+                      }}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      tabIndex={selected ? 0 : -1}
+                      onClick={() => setMode(opt.id)}
+                      onKeyDown={(e) => handleModeKeyDown(e, idx)}
+                      className={cn(
+                        "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold transition-colors sm:justify-start",
+                        selected ? opt.activeClass : "text-ink-muted hover:text-ink",
+                      )}
+                    >
+                      <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>{opt.label}</span>
+                    </button>
+                  );
+                })}
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
@@ -227,10 +319,51 @@ function LessonInteractiveShell({
             </section>
           )}
 
+          {/* Mobile & Tablet Expandable Section Navigation */}
+          <div className="mt-5">
+            <MobileSectionNav />
+          </div>
+
           {/* Server-rendered MDX Lesson Content */}
-          <div className="mt-6 min-w-0 max-w-full overflow-hidden rounded-2xl border border-border-warm bg-surface p-4 shadow-2xs sm:p-8">
+          <div className="mt-4 min-w-0 max-w-full overflow-hidden rounded-2xl border border-border-warm bg-surface p-4 shadow-2xs sm:p-8">
             {children}
           </div>
+
+          {/* End-of-Lesson Completion Bar */}
+          <section
+            aria-label="Lesson completion"
+            className="mt-6 flex flex-col justify-between gap-3 rounded-2xl border border-border-warm bg-surface p-4 sm:flex-row sm:items-center sm:p-5"
+          >
+            <div>
+              <p className="text-sm font-extrabold text-ink">
+                {isCompleted
+                  ? `Topic ${meta.topicNumber} marked as completed`
+                  : `Finished studying Topic ${meta.topicNumber}?`}
+              </p>
+              <p className="mt-0.5 text-xs text-ink-muted">
+                Completion is saved locally in your browser and updates your {meta.technologyName}{" "}
+                track progress ({trackCompletedCount} of {trackTotal}).
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => markCompleted(meta.lessonId, !isCompleted)}
+              aria-pressed={isCompleted}
+              className={cn(
+                "inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border px-4 py-2 text-xs font-bold transition-colors",
+                isCompleted
+                  ? "border-accent-green bg-accent-green text-white"
+                  : "border-brand-orange bg-brand-orange text-white hover:bg-brand-orange-hover",
+              )}
+            >
+              {isCompleted ? (
+                <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Circle className="h-4 w-4" aria-hidden="true" />
+              )}
+              <span>{isCompleted ? "Completed" : "Mark as Completed"}</span>
+            </button>
+          </section>
 
           {/* Tags */}
           <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -330,43 +463,32 @@ function LessonInteractiveShell({
         </article>
 
         {/* Desktop Supporting Rail */}
-        <aside className="hidden xl:col-span-3 xl:block">
-          <div className="sticky top-24 space-y-4">
-            {meta.headings.length > 0 && (
-              <nav
-                aria-label="On this page"
-                className="rounded-2xl border border-border-warm bg-surface p-4"
-              >
-                <p className="text-xs font-bold tracking-wider text-ink-muted uppercase">
-                  Lesson Outline
-                </p>
-                <ul className="mt-3 space-y-1.5 text-xs">
-                  {meta.headings.map((h) => (
-                    <li key={h.id} className={h.depth === 3 ? "pl-3" : undefined}>
-                      <a
-                        href={`#${h.id}`}
-                        className="block rounded-md py-1 text-ink-muted transition-colors hover:text-brand-orange"
-                      >
-                        {h.text}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            )}
+        <aside
+          className={cn(
+            "hidden xl:block",
+            navCollapsed ? "xl:col-span-1" : "xl:col-span-3",
+          )}
+        >
+          <div className="sticky top-20 space-y-4">
+            <DesktopSectionNav
+              collapsed={navCollapsed}
+              onToggleCollapse={() => setNavCollapsed((v) => !v)}
+            />
 
-            <div className="rounded-2xl border border-border-warm bg-surface p-4">
-              <p className="text-xs font-bold text-ink">Need Practice?</p>
-              <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                Reinforce concepts with instant-feedback quizzes in the Practice Arena.
-              </p>
-              <Link
-                href="/practice"
-                className="mt-3 inline-flex min-h-10 w-full items-center justify-center rounded-xl bg-brand-orange px-3 py-2 text-xs font-bold text-white hover:bg-brand-orange-hover"
-              >
-                Open Practice Arena
-              </Link>
-            </div>
+            {!navCollapsed && (
+              <div className="rounded-2xl border border-border-warm bg-surface p-4">
+                <p className="text-xs font-bold text-ink">Need Practice?</p>
+                <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+                  Reinforce concepts with instant-feedback quizzes in the Practice Arena.
+                </p>
+                <Link
+                  href="/practice"
+                  className="mt-3 inline-flex min-h-10 w-full items-center justify-center rounded-xl bg-brand-orange px-3 py-2 text-xs font-bold text-white hover:bg-brand-orange-hover"
+                >
+                  Open Practice Arena
+                </Link>
+              </div>
+            )}
           </div>
         </aside>
       </div>
@@ -383,7 +505,17 @@ export function LessonExperienceClient({
 }) {
   return (
     <LearningModeProvider>
-      <LessonInteractiveShell meta={meta}>{children}</LessonInteractiveShell>
+      <SectionNavigationProvider
+        lessonId={meta.lessonId}
+        topicNumber={meta.topicNumber}
+        topicTitle={meta.title}
+        technologySlug={meta.technologySlug}
+        technologyName={meta.technologyName}
+        sections={meta.sections}
+        availableTopics={meta.availableTopics}
+      >
+        <LessonInteractiveShell meta={meta}>{children}</LessonInteractiveShell>
+      </SectionNavigationProvider>
     </LearningModeProvider>
   );
 }

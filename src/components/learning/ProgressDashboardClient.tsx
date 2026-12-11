@@ -16,7 +16,13 @@ export function ProgressDashboardClient({
   const { store, clearProgress, setDefaultMode } = useLearnerProgress();
   const [confirmClear, setConfirmClear] = useState(false);
 
-  const completedItems = Object.keys(store.completedLessons)
+  const completedSectionIds = Object.values(store.sectionProgress).flatMap(
+    (entry) => entry.completedSectionIds,
+  );
+  const uniqueCompletedIds = Array.from(
+    new Set([...Object.keys(store.completedLessons), ...completedSectionIds]),
+  );
+  const completedItems = uniqueCompletedIds
     .map((id) => lessonLookup[id])
     .filter((item): item is LessonSummaryCard => Boolean(item));
 
@@ -150,16 +156,23 @@ export function ProgressDashboardClient({
             Preferred mode:{" "}
             <button
               type="button"
-              onClick={() =>
-                setDefaultMode(
-                  store.preferences.defaultLearningMode === "understand" ? "revise" : "understand",
-                )
-              }
+              onClick={() => {
+                const current = store.preferences.defaultLearningMode;
+                const next =
+                  current === "understand"
+                    ? "revise"
+                    : current === "revise"
+                      ? "interview"
+                      : "understand";
+                setDefaultMode(next);
+              }}
               className="font-bold text-brand-orange underline underline-offset-4"
             >
               {store.preferences.defaultLearningMode === "understand"
                 ? "Understand Completely"
-                : "Revise for Exams"}
+                : store.preferences.defaultLearningMode === "revise"
+                  ? "Revise for Exams"
+                  : "Interview Preparation"}
             </button>
           </p>
         </div>
