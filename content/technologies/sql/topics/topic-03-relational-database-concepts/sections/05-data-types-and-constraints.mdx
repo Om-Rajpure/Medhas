@@ -13,24 +13,424 @@ completable: true
 
 <ModeSection mode="understand">
 
-## Overview
+## Why Data Types Are the First Line of Defense
 
-Structural placeholder for **Topic 03 · Section 05: Data Types and Constraints**. Detailed educational explanations, examples, diagrams, and interactive components will be populated in the next content phase.
+Imagine a `STUDENT` table with five columns:
+
+- `SID`
+- `SNAME`
+- `AGE`
+- `EMAIL`
+- `JOIN_DATE`
+
+Suppose a rushed user accidentally types `'twenty'` into `AGE`, or enters an email address inside `JOIN_DATE`. If the database accepted anything into any column, calculations (`AVG(AGE)`), sorting (`ORDER BY JOIN_DATE`), and comparisons would break instantly.
+
+<DefinitionPanel title="Standard Definition — Data Type">
+A **datatype** specifies the kind of values a column can store (for example, numbers, characters, dates, or binary objects) and governs valid operations, storage representation, and range/format limits.
+</DefinitionPanel>
+
+Common high-level data categories include:
+- **Numeric data:** Whole numbers or decimals (`SID`, `AGE`, marks, fees).
+- **Character / text data:** Names, codes, emails (`SNAME`, `EMAIL`, `BRANCH_NAME`).
+- **Date and time data:** Calendar dates and timestamps (`JOIN_DATE`, `DOB`).
+- **Binary / Large data:** Uploaded photos, PDFs, long essays.
+
+---
+
+## Sample `STUDENT` Columns (Oracle-Oriented Illustrative Syntax)
+
+| Column | Example Datatype *(Oracle-Oriented)* | Example Value |
+|---|---|---|
+| `SID` | `NUMBER` | `101` |
+| `SNAME` | `VARCHAR2` | `Dinga` |
+| `AGE` | `NUMBER` | `26` |
+| `EMAIL` | `VARCHAR2` | `dinga@example.com` |
+| `JOIN_DATE` | `DATE` | A valid calendar date |
+
+<TechnicalNote title="SQL Dialect Accuracy: VARCHAR2 Is Not Universal SQL">
+The column types above use **Oracle SQL** illustrative names (`NUMBER`, `VARCHAR2`, `DATE`). **Datatype names and behaviors vary across DBMS products:** Oracle uses `VARCHAR2` and `NUMBER`; PostgreSQL uses `VARCHAR` / `TEXT` and `INTEGER` / `NUMERIC`; MySQL uses `VARCHAR` and `INT` / `DECIMAL`. Never assume `VARCHAR2` works across non-Oracle databases!
+</TechnicalNote>
+
+### Overview of Oracle Datatype Families (Preview for Topics 04 & 05)
+
+Oracle SQL organizes column types into key families:
+- **Character types:** `CHAR`, `VARCHAR2`
+- **Numeric types:** `NUMBER`
+- **Date and time types:** `DATE`
+- **Large object & Binary types:** `CLOB` (character large object), `BLOB` (binary large object)
+
+*(Detailed rules—like fixed vs. variable allocation in `CHAR` vs `VARCHAR2`, `CHAR`/`BYTE` semantics, `CLOB`/`BLOB` handling, `DATE` formatting, and `NUMBER(p, s)` precision/scale—are reserved for **Topic 04** and **Topic 05** so nothing gets crammed or duplicated!)*
+
+---
+
+## What Are Constraints?
+
+A datatype tells the DBMS *what kind* of value is allowed (`NUMBER`), yet `AGE = -5` or a blank `SNAME` are still valid types! That is where **constraints** step in.
+
+<DefinitionPanel title="Standard Definition — Constraint" tone="orange">
+A **constraint** is an integrity rule enforced on a column or table to restrict which specific values are permitted—protecting accuracy, uniqueness, completeness, and cross-table relationships.
+</DefinitionPanel>
+
+### Six Essential Relational Constraints
+
+1. **`NOT NULL`:** Forbids empty/missing (`NULL`) values in a column (e.g., `SNAME` cannot be skipped).
+2. **`UNIQUE`:** Prevents duplicate values in the constrained column(s) across rows (e.g., two students cannot share the same `EMAIL`). *Unlike `PRIMARY KEY`, a `UNIQUE` column may still allow `NULL` depending on the DBMS and rules.*
+3. **`PRIMARY KEY`:** Uniquely identifies every row in the table (`SID`) and **does not allow `NULL`** key values. (A table has at most one Primary Key, chosen from its candidate keys.)
+4. **`FOREIGN KEY`:** Maintains **referential integrity** by ensuring non-null values reference an existing candidate/primary key value in a related table (`STUDENT.BRANCH_ID` &rarr; `BRANCH.BRANCH_ID`).
+5. **`CHECK`:** Requires column values to satisfy a Boolean condition—for example, `CHECK (AGE >= 18)` blocks underage entries like `16` even though `16` is a valid `NUMBER`.
+6. **`DEFAULT`:** Supplies a fallback value automatically when an `INSERT` omits that column (subject to DBMS rules).
+
+---
+
+## Datatype vs. Constraint — Working Together
+
+<ComparisonGrid
+  caption="How Datatypes and Constraints Complement Each Other"
+  headers='["Datatype", "Constraint"]'
+  rows='[
+    ["Defines the permitted kind/category of value", "Defines a rule that values must satisfy"],
+    ["Examples: NUMBER, VARCHAR2, DATE", "Examples: NOT NULL, UNIQUE, PRIMARY KEY, CHECK, FOREIGN KEY"],
+    ["Controls storage representation & type operations", "Enforces business validity & relational integrity"]
+  ]'
+/>
+
+---
+
+## Interactive Data Validation Lab
+
+Test the six scenarios below—or type your own values into `SID`, `SNAME`, `AGE`, and `EMAIL`—to see **which rule runs first** (Datatype vs. Constraint) and which column catches bad data! *(Local client simulation; not connected to a live DBMS.)*
+
+<DataValidationLabVisualizer />
+
+---
+
+## Six Classic Beginner Mistakes to Avoid
+
+<CommonMistake title="Watch Out for These Six Validation Pitfalls">
+1. **Confusing datatype with constraint:** `NUMBER` is a datatype; `CHECK (AGE >= 18)` is a constraint.
+2. **Assuming `VARCHAR2` is universal SQL:** `VARCHAR2` is Oracle-specific syntax; PostgreSQL, MySQL, and SQL Server use `VARCHAR` (and other dialect names).
+3. **Thinking every database handles datatypes identically:** Precision, date defaults, and storage semantics vary across vendors.
+4. **Treating `UNIQUE` and `PRIMARY KEY` as 100% identical:** A table can have multiple `UNIQUE` rules (and `UNIQUE` typically permits `NULL`), whereas a table has one `PRIMARY KEY` which never permits `NULL`.
+5. **Confusing `NULL`, numeric `0`, and empty string `''`:**
+   - `0` is a known numeric quantity (zero).
+   - `NULL` represents missing, unknown, or inapplicable data (`0 != NULL`).
+   - Standard SQL treats `''` as an empty zero-length text string distinct from `NULL`—**however, Oracle SQL famously treats empty string `''` inside `CHAR`/`VARCHAR2` as `NULL`!** Always state both the conceptual distinction and dialect nuance.
+6. **Assuming a Foreign Key must point to a column named `ID`:** A Foreign Key can reference any appropriately typed Candidate/Primary Key regardless of column name (for instance, `STUDENT.DEPT_CODE` referencing `BRANCH.BRANCH_ID`).
+</CommonMistake>
+
+---
+
+## Knowledge Checkpoint
+
+<KnowledgeCheck
+  question="A developer enters AGE = 15 into an AGE column defined as NUMBER CHECK (AGE >= 18). Which check rejects it?"
+  options='[
+    "The NUMBER datatype rejects 15 because 15 is text",
+    "The CHECK constraint rejects 15 even though 15 satisfies the NUMBER datatype",
+    "PRIMARY KEY rejects 15",
+    "Metadata rejects 15 because of filename length"
+  ]'
+  correctIndex="1"
+  explanation="15 is a valid NUMBER, so its datatype passes, but the CHECK (AGE >= 18) constraint blocks the row."
+/>
+
+<KnowledgeCheck
+  question="Which constraint rejects duplicate values AND forbids NULL keys, serving as the single chosen row identifier for a table?"
+  options='[
+    "NOT NULL alone",
+    "DEFAULT",
+    "PRIMARY KEY",
+    "CHECK"
+  ]'
+  correctIndex="2"
+  explanation="PRIMARY KEY uniquely identifies every row in a table (no duplicates and no NULL values)."
+/>
+
+<KnowledgeCheck
+  question="Which statement about VARCHAR2 is technically accurate?"
+  options='[
+    "VARCHAR2 is the universal SQL keyword required by PostgreSQL, MySQL, and SQLite",
+    "VARCHAR2 is Oracle-oriented datatype syntax; datatype names differ across database systems",
+    "VARCHAR2 is a constraint equivalent to NOT NULL",
+    "VARCHAR2 stores only calendar dates"
+  ]'
+  correctIndex="1"
+  explanation="VARCHAR2 is specific to Oracle SQL; other RDBMSs commonly use VARCHAR or TEXT."
+/>
+
+<KnowledgeCheck
+  question="What is the conceptual difference between NULL and numeric 0?"
+  options='[
+    "They are identical values in every SQL calculation",
+    "0 is a known numeric value (zero), while NULL represents a missing/unknown/not-applicable value",
+    "NULL means zero only in EMAIL columns",
+    "0 violates atomic value rules"
+  ]'
+  correctIndex="1"
+  explanation="0 is an actual numeric value, whereas NULL indicates absence of a known value (note also that Oracle uniquely treats empty string \u0027\u0027 as NULL)."
+/>
+
+<KnowledgeCheck
+  question="Can a Foreign Key column named STUDENT.DEPT_CODE reference a Primary Key named BRANCH.BRANCH_ID?"
+  options='[
+    "No—Foreign Key columns must always be named strictly ID",
+    "Yes—as long as datatypes/domains align and the referenced column is a Candidate/Primary Key",
+    "Only if both tables are stored as JPG files",
+    "Only when NOT NULL is disabled everywhere"
+  ]'
+  correctIndex="1"
+  explanation="Foreign Keys match values across tables by compatible type and key constraint—the two columns do not need identical names or the literal name \u0027ID\u0027."
+/>
+
+<KnowledgeCheck
+  question="Why do relational tables need BOTH datatypes and constraints?"
+  options='[
+    "Datatypes control the allowed value category (e.g., NUMBER vs. character), while constraints enforce business and relational rules (e.g., NOT NULL, UNIQUE, CHECK, FK)",
+    "Constraints store binary photos while datatypes store SQL files",
+    "Datatypes automatically enforce CHECK (AGE >= 18) without writing a rule",
+    "They replace Primary Keys completely"
+  ]'
+  correctIndex="0"
+  explanation="Datatypes ensure values match the right kind/representation, while constraints enforce domain, uniqueness, and referential rules."
+/>
 
 </ModeSection>
 
 <ModeSection mode="revise">
 
-## Exam Revision Placeholder
+## Exam Revision — Section 05: Data Types & Constraints
 
-Concise definitions, key facts, and revision notes for **Data Types and Constraints** will be added here in the next content phase.
+<ExamConceptCard
+  concept="Datatypes vs. Constraints"
+  keywords='["NUMBER","VARCHAR2","DATE","NOT NULL","UNIQUE","PRIMARY KEY","FOREIGN KEY","CHECK","DEFAULT"]'
+  definition="A Datatype defines the kind/category of values a column stores (numeric, character, date, binary). A Constraint enforces integrity rules controlling which specific values are permitted (NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK, DEFAULT)."
+  oneLiner="Datatype = value category (`NUMBER`, `VARCHAR2`) · Constraint = integrity rule (`NOT NULL`, `CHECK`, `PK`, `FK`)."
+  facts='[
+    "Oracle illustrative datatype families: Character (CHAR, VARCHAR2), Numeric (NUMBER), Date (DATE), Large/Binary (CLOB, BLOB).",
+    "VARCHAR2 is Oracle-oriented—not universal SQL.",
+    "UNIQUE prevents duplicates (may permit NULL); PRIMARY KEY uniquely identifies rows and disallows NULL.",
+    "NULL represents missing/unknown (not 0; note Oracle treats empty string \u0027\u0027 as NULL in character columns)."
+  ]'
+  commonMistake="Mixing up datatypes with constraints, calling VARCHAR2 universal SQL, or equating NULL with 0."
+  likelyQuestions='[
+    "Differentiate Datatype and Constraint with examples.",
+    "List and explain 5 important SQL constraints.",
+    "Explain the difference between UNIQUE and PRIMARY KEY."
+  ]'
+/>
+
+<ComparisonGrid
+  caption="Quick Contrast: Datatype vs. Constraint"
+  headers='["Aspect", "Datatype", "Constraint"]'
+  rows='[
+    ["Purpose", "Restricts kind/category of data", "Enforces business & relational rules"],
+    ["Examples", "NUMBER, VARCHAR2, DATE, CLOB, BLOB (Oracle)", "NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK, DEFAULT"],
+    ["Failure Example", "Typing \u0027twenty\u0027 into NUMBER column", "Typing 15 into AGE CHECK (AGE >= 18)"]
+  ]'
+/>
+
+<FlashcardDeck
+  cards='[
+    {"front":"How do UNIQUE and PRIMARY KEY differ?","back":"A table has at most one PRIMARY KEY (unique + never NULL); a table can have multiple UNIQUE keys (which generally permit NULL)."},
+    {"front":"Is VARCHAR2 a universal datatype across PostgreSQL and MySQL?","back":"No—VARCHAR2 is Oracle-oriented syntax; other RDBMS engines typically use VARCHAR or TEXT."},
+    {"front":"Does NULL equal 0 or \u0027\u0027?","back":"No: 0 is numeric zero and NULL means unknown/missing. Standard SQL treats \u0027\u0027 as an empty string, though Oracle treats \u0027\u0027 as NULL in VARCHAR2/CHAR."},
+    {"front":"Which constraint validates a logical rule like AGE >= 18?","back":"The CHECK constraint."}
+  ]'
+/>
+
+<MCQPractice
+  title="Section 05 Exam MCQ Practice"
+  questions='[
+    {
+      "id": "t03-s05-mcq1",
+      "question": "Which constraint prevents duplicate email addresses while still allowing optional NULL values?",
+      "options": ["NOT NULL", "UNIQUE", "CHECK", "DEFAULT"],
+      "correctIndex": 1,
+      "explanation": "UNIQUE guarantees uniqueness across non-null entries, unlike PRIMARY KEY which also forbids NULL."
+    },
+    {
+      "id": "t03-s05-mcq2",
+      "question": "Entering \u0027twenty\u0027 fails AGE NUMBER, while entering 16 fails AGE CHECK (AGE >= 18). Which statement matches both errors?",
+      "options": [
+        "Both are datatype errors",
+        "\u0027twenty\u0027 violates the Datatype; 16 violates the CHECK Constraint",
+        "16 violates the Datatype; \u0027twenty\u0027 violates NOT NULL",
+        "Both are Foreign Key errors"
+      ],
+      "correctIndex": 1,
+      "explanation": "Non-numeric text fails the NUMBER datatype; numeric 16 passes NUMBER but violates CHECK (AGE >= 18)."
+    },
+    {
+      "id": "t03-s05-mcq3",
+      "question": "Which Oracle-oriented datatype family stores large character text blocks (covered deeply in Topic 04)?",
+      "options": ["NUMBER", "DATE", "CLOB", "CHECK"],
+      "correctIndex": 2,
+      "explanation": "CLOB stands for Character Large Object in Oracle SQL."
+    }
+  ]'
+/>
 
 </ModeSection>
 
 <ModeSection mode="interview">
 
-## Interview Preparation Placeholder
+## Interview Preparation — Section 05: Data Types & Constraints
 
-Targeted interview questions, model answers, and follow-ups for **Data Types and Constraints** will be added here in the next content phase.
+<InterviewQA
+  items='[
+    {
+      "id": "t03-s05-int1",
+      "category": "Definition-Based",
+      "question": "What is the difference between a Datatype and a Constraint?",
+      "modelAnswer": "A Datatype restricts the kind and representation of data stored in a column (such as numeric, character, or date), whereas a Constraint enforces business or relational integrity rules (such as NOT NULL, UNIQUE, PRIMARY KEY, CHECK, and FOREIGN KEY).",
+      "detailedExplanation": "Datatypes answer \u0027Is this value a number, text, or date?\u0027 Constraints answer \u0027Is this number >= 18, non-empty, unique, and present in BRANCH?\u0027 Both layers cooperate to safeguard table integrity.",
+      "example": "AGE NUMBER CHECK (AGE >= 18): NUMBER is the datatype; CHECK (AGE >= 18) is the constraint.",
+      "followUp": "Why do datatype names like VARCHAR2 differ between Oracle and PostgreSQL?",
+      "interviewerExpects": "Clear separation of structural type vs. validation rule with concrete column examples."
+    },
+    {
+      "id": "t03-s05-int2",
+      "category": "Conceptual",
+      "question": "Compare UNIQUE and PRIMARY KEY constraints carefully.",
+      "modelAnswer": "Both prevent duplicate non-null values in a key column, but a table can have only one PRIMARY KEY which strictly disallows NULL values, whereas a table can have multiple UNIQUE constraints and UNIQUE columns typically allow NULL.",
+      "detailedExplanation": "A Primary Key is chosen as the table\u0027s canonical row identifier (e.g., SID) and cannot be NULL. Additional candidate identifiers like EMAIL or PAN can carry UNIQUE constraints without becoming the Primary Key.",
+      "example": "STUDENT can use SID as PRIMARY KEY and EMAIL as UNIQUE.",
+      "commonMistakeToAvoid": "Saying UNIQUE and PRIMARY KEY are identical or that PRIMARY KEY allows a single NULL row.",
+      "followUp": "What does a Candidate Key have to do with choosing a Primary Key?",
+      "interviewerExpects": "Uniqueness + NULL behavior + one-PK-per-table vs multiple-UNIQUE rule."
+    },
+    {
+      "id": "t03-s05-int3",
+      "category": "Tricky",
+      "question": "Is NULL the same as zero (0) or an empty string (\u0027\u0027)?",
+      "modelAnswer": "No. Zero (0) is a known numeric value, whereas NULL means missing, unknown, or inapplicable. In standard SQL, an empty string (\u0027\u0027) is a known zero-length string distinct from NULL—though Oracle SQL notably treats empty strings in VARCHAR2/CHAR as NULL.",
+      "detailedExplanation": "Mixing up 0 and NULL corrupts averages, counts, and missing-data filters. Mentioning Oracle\u0027s empty-string quirk alongside standard SQL shows strong dialect awareness.",
+      "example": "Marks = 0 means scored zero; Marks = NULL means exam result not recorded yet.",
+      "commonMistakeToAvoid": "Claiming NULL equals 0 in arithmetic or ignores dialect differences in empty strings.",
+      "followUp": "What constraint explicitly rejects NULL values in a mandatory column like SNAME?",
+      "interviewerExpects": "Precision on NULL vs 0 vs \u0027\u0027 and dialect awareness."
+    },
+    {
+      "id": "t03-s05-int4",
+      "category": "Scenario-Based",
+      "question": "Your STUDENT table uses SID (NUMBER, PRIMARY KEY), SNAME (VARCHAR2, NOT NULL), AGE (NUMBER, CHECK AGE >= 18), and EMAIL (VARCHAR2, UNIQUE). Trace what happens if someone tries inserting (101, \u0027\u0027, 17, \u0027dinga@example.com\u0027).",
+      "modelAnswer": "Multiple validation rules catch errors: if 101 already exists, PRIMARY KEY fails; an empty/null SNAME violates NOT NULL; AGE = 17 passes NUMBER datatype but fails CHECK (AGE >= 18); and an existing email fails UNIQUE.",
+      "detailedExplanation": "Database validation guarantees bad inputs are rejected atomically before dirty partial records ever enter storage—demonstrating why datatypes and constraints act together.",
+      "example": "Only an insertion satisfying all column datatypes and table constraints commits cleanly.",
+      "followUp": "If we want to explore how Oracle allocates memory for CHAR vs VARCHAR2 or stores large objects like CLOB and BLOB, where does that fit?",
+      "interviewerExpects": "Systematic column-by-column rule tracing."
+    }
+  ]'
+/>
 
 </ModeSection>
+
+---
+
+## End-of-Topic Summary: Relational Database Concepts
+
+### Quick Recap of All Five Sections
+1. **Relational Model & E. F. Codd:** Data is modeled mathematically using relations, tuples, attributes, domains, schemas, and instances; Codd introduced the Relational Model (1970) and Rule 0 + 12 rules, while four classroom design principles introduce single values, multiple tables, metadata, and validation.
+2. **Tables, Rows, Columns & Cells:** A table visually renders a relation; rows (`records`/`tuples`) hold entity instances, columns (`attributes`) hold vertical properties, and cells display `row ∩ column` values.
+3. **Atomic Values & Multiple Tables:** Multi-valued cells like `'201, 202'` break querying and updates (1NF requires atomic values), while separating entities (`STUDENT` &harr; `BRANCH`) via Primary Keys and Foreign Keys prevents Update, Insertion, and Deletion anomalies.
+4. **Metadata:** Data about data—describing photo files (`mypic.jpg`, size, format, resolution) and RDBMS schemas inside vendor-specific system catalogs / data dictionaries.
+5. **Data Types & Constraints:** Datatypes validate value categories (`NUMBER`, `VARCHAR2`, `DATE`, `CHAR`, `CLOB`, `BLOB` in Oracle-oriented examples) while constraints (`NOT NULL`, `UNIQUE`, `PRIMARY KEY`, `FOREIGN KEY`, `CHECK`, `DEFAULT`) guard table integrity.
+
+### Visual Concept Map (Sections 01–05)
+
+<Topic03ConceptMap />
+
+### Important Keywords to Master
+`Relational Model` · `E. F. Codd` · `Relation` · `Tuple` · `Attribute` · `Domain` · `Schema` · `Atomic Value` · `First Normal Form` · `Primary Key` · `Foreign Key` · `Metadata` · `Data Dictionary` · `Datatype` · `Constraint` · `Referential Integrity`
+
+### Final Topic Assessment
+
+<MCQPractice
+  title="Topic 03 Final Assessment (10 Mixed Questions)"
+  questions='[
+    {
+      "id": "t03-final-q1",
+      "question": "[Concept ID] Who proposed the mathematical Relational Model in 1970 using relations, tuples, and attributes?",
+      "options": ["Dr. Edgar F. Codd", "Tim Berners-Lee", "James Gosling", "Guido van Rossum"],
+      "correctIndex": 0,
+      "explanation": "Dr. E. F. Codd introduced the relational model in 1970 (and later published Rule 0 + 12 rules)."
+    },
+    {
+      "id": "t03-final-q2",
+      "question": "[Table Anatomy] In STUDENT(SID, SNAME, BRANCH) with row (2, \u0027B\u0027, \u0027IT\u0027), what is the formal relational term for (2, \u0027B\u0027, \u0027IT\u0027)?",
+      "options": ["Domain", "Attribute", "Tuple", "System Catalog"],
+      "correctIndex": 2,
+      "explanation": "A complete row representing one student instance is formally called a Tuple (or Record/Row)."
+    },
+    {
+      "id": "t03-final-q3",
+      "question": "[Table Interpretation] In Row (3, \u0027C\u0027, \u0027ME\u0027), the individual box showing \u0027ME\u0027 at Row 3 ∩ Column BRANCH is visually called a:",
+      "options": ["Relation Schema", "Cell", "Candidate Key", "Constraint"],
+      "correctIndex": 1,
+      "explanation": "The intersection of one row and one column in a table display is a Cell (attribute value in relational math)."
+    },
+    {
+      "id": "t03-final-q4",
+      "question": "[Scenario] Storing \u0027201, 202\u0027 inside one PH_NO cell violates which core relational design concept?",
+      "options": ["Metadata encryption", "Atomic cell values / First Normal Form (1NF)", "Database backup", "Network pointer linking"],
+      "correctIndex": 1,
+      "explanation": "Atomic values (one value per cell) form the core of First Normal Form (1NF)."
+    },
+    {
+      "id": "t03-final-q5",
+      "question": "[Scenario] Merging STUDENT and BRANCH into one table forces deleting the last ME student to erase the ME branch completely. What is this?",
+      "options": ["Insertion Anomaly", "Update Anomaly", "Deletion Anomaly", "Domain Anomaly"],
+      "correctIndex": 2,
+      "explanation": "Accidentally destroying independent entity information when deleting a row is a Deletion Anomaly."
+    },
+    {
+      "id": "t03-final-q6",
+      "question": "[Keys] In STUDENT(SID, SNAME, BRANCH_ID) -> BRANCH(BRANCH_ID, BRANCH_NAME), which column acts as a Foreign Key?",
+      "options": ["BRANCH.BRANCH_NAME", "STUDENT.BRANCH_ID", "STUDENT.SNAME", "BRANCH.BRANCH_ID"],
+      "correctIndex": 1,
+      "explanation": "STUDENT.BRANCH_ID references BRANCH.BRANCH_ID (Primary Key) to maintain referential integrity."
+    },
+    {
+      "id": "t03-final-q7",
+      "question": "[Metadata] For student photo \u0027mypic.jpg\u0027 (2 KB, JPG, 400x600), what do 2 KB and 400x600 represent?",
+      "options": ["Metadata (data about data)", "Foreign Keys", "CHECK constraints", "Primary Keys"],
+      "correctIndex": 0,
+      "explanation": "File name, file size, format, and pixel dimensions are descriptive metadata about the photo."
+    },
+    {
+      "id": "t03-final-q8",
+      "question": "[Database Internals] Where do RDBMS products maintain structural metadata like table names, columns, datatypes, and constraints?",
+      "options": ["Inside student emails", "System Catalog / Data Dictionary", "JPG image headers", "Inside AGE CHECK constraints"],
+      "correctIndex": 1,
+      "explanation": "An RDBMS tracks its own schemas and rules in its internal System Catalog / Data Dictionary."
+    },
+    {
+      "id": "t03-final-q9",
+      "question": "[Datatype vs. Constraint] Entering \u0027twenty\u0027 fails AGE NUMBER, while entering 16 fails AGE CHECK (AGE >= 18). Which statement matches both errors?",
+      "options": [
+        "Both are datatype errors",
+        "Both are Foreign Key errors",
+        "\u0027twenty\u0027 violates the Datatype; 16 violates the CHECK Constraint",
+        "16 violates the Datatype; \u0027twenty\u0027 violates NOT NULL"
+      ],
+      "correctIndex": 2,
+      "explanation": "Non-numeric text fails the NUMBER datatype; numeric 16 passes NUMBER but violates CHECK (AGE >= 18)."
+    },
+    {
+      "id": "t03-final-q10",
+      "question": "[Nuance] Which statement accurately contrasts NULL, 0, and empty string \u0027\u0027?",
+      "options": [
+        "NULL equals 0 in SQL",
+        "0 is a numeric value while NULL means missing/unknown; Oracle also uniquely treats \u0027\u0027 as NULL in VARCHAR2/CHAR",
+        "Empty string \u0027\u0027 always triggers an automatic numeric 0",
+        "NULL is forbidden in every column of an RDBMS"
+      ],
+      "correctIndex": 1,
+      "explanation": "0 is a real number whereas NULL represents missing/unknown; standard SQL distinguishes \u0027\u0027 from NULL, while Oracle treats \u0027\u0027 as NULL in character types."
+    }
+  ]'
+/>
+
+### Next Topic Preview
+
+Up next in [Topic 04: Oracle Character & Large Object Data Types](/technologies/sql/topic-04-oracle-character-large-object-data-types), you will examine **Oracle-specific** character and large-object datatypes in depth—comparing fixed-length `CHAR`, variable-length `VARCHAR2`, Oracle `VARCHAR` nuances, and `CLOB` / `BLOB` storage.

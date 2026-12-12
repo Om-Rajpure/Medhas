@@ -23,8 +23,10 @@ import {
 } from "@/components/mdx/TopicStudyBlocks";
 import { TopicSection } from "@/components/mdx/TopicSection";
 import {
+  LazyAtomicAndMultiTableVisualizer,
   LazyCollegeChaosComparison,
   LazyCrudSimulatorVisualizer,
+  LazyDataValidationLabVisualizer,
   LazyDatabaseExplorerVisualizer,
   LazyDbmsIntroVisualizer,
   LazyDbmsResponsibilitiesVisualizer,
@@ -33,13 +35,17 @@ import {
   LazyEntityAttributeVisualizer,
   LazyLinearRegressionVisualizer,
   LazyMermaidDiagram,
+  LazyMetadataInspectorVisualizer,
   LazyNumPyArrayVisualizer,
   LazyPandasDataFrameExplorer,
   LazyPythonLoopVisualizer,
   LazyRdbmsFoundationsVisualizer,
+  LazyRelationalModelVisualizer,
   LazySQLFoundationsExplorer,
   LazySQLJoinVisualizer,
   LazySqlIntroVisualizer,
+  LazyTableAnatomyVisualizer,
+  LazyTopic03ConceptMap,
   LazyUnderstandingDataVisualizer,
 } from "@/components/visualizers/LazyVisualizers";
 import { slugifyHeading } from "@/lib/content/headings";
@@ -213,6 +219,12 @@ const APPROVED_MDX_COMPONENTS = {
   DbmsResponsibilitiesVisualizer: LazyDbmsResponsibilitiesVisualizer,
   DbmsTypesVisualizer: LazyDbmsTypesVisualizer,
   RdbmsFoundationsVisualizer: LazyRdbmsFoundationsVisualizer,
+  RelationalModelVisualizer: LazyRelationalModelVisualizer,
+  Topic03ConceptMap: LazyTopic03ConceptMap,
+  TableAnatomyVisualizer: LazyTableAnatomyVisualizer,
+  AtomicAndMultiTableVisualizer: LazyAtomicAndMultiTableVisualizer,
+  MetadataInspectorVisualizer: LazyMetadataInspectorVisualizer,
+  DataValidationLabVisualizer: LazyDataValidationLabVisualizer,
   PythonLoopVisualizer: LazyPythonLoopVisualizer,
   NumPyArrayVisualizer: LazyNumPyArrayVisualizer,
   PandasDataFrameExplorer: LazyPandasDataFrameExplorer,

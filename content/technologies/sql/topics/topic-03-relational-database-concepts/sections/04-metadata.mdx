@@ -13,24 +13,267 @@ completable: true
 
 <ModeSection mode="understand">
 
-## Overview
+## Data About Data: What Is Metadata?
 
-Structural placeholder for **Topic 03 · Section 04: Metadata**. Detailed educational explanations, examples, diagrams, and interactive components will be populated in the next content phase.
+Suppose a college portal uploads your passport-size photograph for a student ID card. Two completely different things get stored:
+
+- **Actual Data (Content):** The photograph itself—your face pixels.
+- **Metadata (Descriptive Information):**
+  - Photo name: `mypic.jpg`
+  - Size: `2 KB` *(illustrative sample)*
+  - Format: `JPG`
+  - Resolution: `400 × 600 pixels` *(illustrative sample)*
+
+Without opening every single pixel of the photo, software immediately knows its filename, file size, encoding format, and width-by-height dimensions from its **metadata**.
+
+<DefinitionPanel title="Standard Definition — Metadata">
+**Metadata** means **data about data**—structured descriptive information that explains the identity, format, structure, size, rules, or relationships of underlying stored data.
+</DefinitionPanel>
+
+---
+
+## Metadata Inside Relational Databases
+
+Just as photo storage tracks image attributes, a relational database must track **the blueprint of its own tables**. Database metadata commonly describes:
+
+- **Database names** (`COLLEGE_DB`)
+- **Table names** (`STUDENT`, `BRANCH`)
+- **Column names** (`SID`, `SNAME`, `AGE`, `BRANCH_ID`)
+- **Datatypes** (`NUMBER`, `VARCHAR2`)
+- **Constraints** (`PRIMARY KEY`, `NOT NULL`, `CHECK`, `FOREIGN KEY`)
+- **Index definitions** (lookup structures speeding queries)
+- **Relationships** (`STUDENT.BRANCH_ID` &rarr; `BRANCH.BRANCH_ID`)
+- **Other schema information** (views, owners, privileges)
+
+### Data Dictionary, System Catalog & Database Schema
+
+- **Database Schema:** The *logical design / structural blueprint* itself (the tables, columns, datatypes, constraints, and relationships defined for a database).
+- **System Catalog / Data Dictionary:** The internal collection of metadata tables or views maintained automatically by the DBMS to **record and query that schema metadata**.
+
+<TechnicalNote title="Schema vs. Metadata (Related, Not Identical)">
+A **database schema** is the *structure/architecture* (`STUDENT(SID, SNAME, AGE)`). **Metadata** is the *descriptive facts* stored inside the DBMS's **system catalog / data dictionary** describing those schemas, types, constraints, and privileges. Different RDBMS vendors expose this metadata differently—for example, `USER_TAB_COLUMNS` in Oracle, or `information_schema` / `pg_catalog` in PostgreSQL and MySQL.
+</TechnicalNote>
+
+---
+
+## Student Data vs. Illustrative Student Metadata
+
+Look at the clear difference between **rows saved for the application** and **metadata describing the table**:
+
+**`STUDENT` Data (Business / Application Rows):**
+
+| `SID` | `SNAME` | `AGE` |
+|---:|---|---:|
+| `1` | `Dinga` | `26` |
+| `2` | `Dingi` | `26` |
+
+**`STUDENT` Metadata (Illustrative Structural Description):**
+
+| `COLUMN_NAME` | `DATA_TYPE` | `DESCRIPTION` |
+|---|---|---|
+| `SID` | `NUMBER` | Student identifier |
+| `SNAME` | `VARCHAR2` | Student name |
+| `AGE` | `NUMBER` | Student age |
+
+*(Note: This is an illustrative example—exact catalog view columns and names vary across Oracle, PostgreSQL, MySQL, and SQL Server.)*
+
+---
+
+## Why Is Metadata So Important?
+
+1. **Understanding Database Structure:** New developers discover which tables and columns already exist before writing a single query.
+2. **Schema Management:** Tracks structural additions, column renames, and dependency links safely.
+3. **Validation:** Before inserting `(1, 'Dinga', 26)`, the DBMS reads its metadata to verify column datatypes and constraints.
+4. **Documentation:** Column descriptions and constraints serve as living structural documentation.
+5. **Query Development:** Query editors provide autocomplete and catch misspelled column names using catalog metadata.
+6. **Database Administration:** DBAs inspect storage usage, indexes, keys, and object privileges through the data dictionary.
+
+---
+
+## Interactive Lab: Photo Metadata & Simulated Catalog Inspector
+
+Inspect the **Student Photograph Explorer** on top, then browse the **Simulated Database Metadata Inspector** (`COLLEGE_DB` &rarr; `STUDENT` / `BRANCH` &rarr; columns) below.
+
+<MetadataInspectorVisualizer />
+
+---
+
+## Knowledge Checkpoint
+
+<KnowledgeCheck
+  question="If a student uploads \u0027mypic.jpg\u0027 (400 x 600 px, 2 KB, JPG), which item is the ACTUAL DATA rather than metadata?"
+  options='[
+    "The filename \u0027mypic.jpg\u0027",
+    "The file format \u0027JPG\u0027",
+    "The student\u0027s photograph image itself",
+    "The resolution 400 x 600 pixels"
+  ]'
+  correctIndex="2"
+  explanation="The image content itself is the actual data; filename, size, format, and pixel dimensions are descriptive metadata about that image."
+/>
+
+<KnowledgeCheck
+  question="Where does a relational DBMS store structural metadata such as table names, column names, datatypes, and constraints?"
+  options='[
+    "Inside a student\u0027s SNAME cell",
+    "In an internal System Catalog / Data Dictionary",
+    "Only inside comments typed in application JavaScript",
+    "Relational DBMSs do not track table structures"
+  ]'
+  correctIndex="1"
+  explanation="An RDBMS maintains structural metadata inside its System Catalog / Data Dictionary (for example, Oracle dictionary views or SQL information_schema)."
+/>
+
+<KnowledgeCheck
+  question="In the illustrative STUDENT table containing (1, Dinga, 26), which statement describes METADATA rather than row data?"
+  options='[
+    "SNAME = \u0027Dinga\u0027",
+    "AGE = 26",
+    "COLUMN_NAME = \u0027SID\u0027, DATA_TYPE = \u0027NUMBER\u0027, DESCRIPTION = \u0027Student identifier\u0027",
+    "SID = 2"
+  ]'
+  correctIndex="2"
+  explanation="The name, datatype, and role description of column SID are metadata describing the table structure, not a student\u0027s personal value."
+/>
+
+<KnowledgeCheck
+  question="How do Database Schema and Metadata differ?"
+  options='[
+    "Schema is the logical blueprint/organization of tables and rules; Metadata is the descriptive information recorded about those schemas and objects",
+    "Schema means JPG resolution only; Metadata means PNG size only",
+    "Schema stores student marks; Metadata stores student fees",
+    "They cannot exist in the same RDBMS"
+  ]'
+  correctIndex="0"
+  explanation="The schema is the structural design itself, while metadata records descriptive facts about schemas, tables, columns, and constraints."
+/>
+
+<KnowledgeCheck
+  question="Which statement about SQL system catalogs across RDBMS products is accurate?"
+  options='[
+    "Every RDBMS brand exposes metadata through one identical proprietary table name",
+    "DBMS engines expose metadata via system catalogs or information_schema views whose exact table/view structures depend on the product",
+    "Metadata is visible only for image files, never for database tables",
+    "Metadata replaces the need for datatypes"
+  ]'
+  correctIndex="1"
+  explanation="While the concept is universal (Codd\u0027s online catalog principle), Oracle, PostgreSQL, MySQL, and SQL Server differ in exact catalog view names."
+/>
 
 </ModeSection>
 
 <ModeSection mode="revise">
 
-## Exam Revision Placeholder
+## Exam Revision — Section 04: Metadata
 
-Concise definitions, key facts, and revision notes for **Metadata** will be added here in the next content phase.
+<ExamConceptCard
+  concept="Metadata, Data Dictionary & System Catalog"
+  keywords='["Data About Data","File Metadata","Data Dictionary","System Catalog","Database Schema"]'
+  definition="Metadata is data about data. In files, it describes filename, size, format, and resolution; in relational databases, it records database names, table names, columns, datatypes, constraints, indexes, and relationships inside a system catalog / data dictionary."
+  oneLiner="Metadata = descriptive facts about data & schema structures (stored in the DBMS system catalog)."
+  facts='[
+    "Photo data = pixels; Photo metadata = mypic.jpg, 2 KB, JPG, 400 x 600 px (illustrative).",
+    "STUDENT data = (1, Dinga, 26); STUDENT metadata = SID (NUMBER), SNAME (VARCHAR2), AGE (NUMBER).",
+    "Schema = structural design; Metadata = descriptive data about that design exposed via vendor catalogs / information_schema."
+  ]'
+  commonMistake="Treating actual business row values (like \u0027Dinga\u0027) as metadata, or claiming all DBMS products share identical catalog table names."
+  likelyQuestions='[
+    "Define metadata with a real-world photograph example and a STUDENT table example.",
+    "What is a Data Dictionary / System Catalog, and why is metadata important?"
+  ]'
+/>
+
+<FlashcardDeck
+  cards='[
+    {"front":"Give the 2-word shortcut definition of Metadata.","back":"Data about data."},
+    {"front":"Name 4 metadata attributes of student photo \u0027mypic.jpg\u0027.","back":"File name, file size, file format, and resolution."},
+    {"front":"What holds structural metadata inside an RDBMS?","back":"A System Catalog / Data Dictionary (exact view names vary by DBMS product)."},
+    {"front":"In (1, Dinga, 26), is \u0027Dinga\u0027 data or metadata? What about SNAME -> VARCHAR2?","back":"\u0027Dinga\u0027 is business data; SNAME -> VARCHAR2 is structural metadata."}
+  ]'
+/>
+
+<MCQPractice
+  title="Section 04 Exam MCQ Practice"
+  questions='[
+    {
+      "id": "t03-s04-mcq1",
+      "question": "Which set consists entirely of METADATA for a student photograph file?",
+      "options": [
+        "Eye color, smile, uniform pixels",
+        "mypic.jpg, 2 KB, JPG, 400x600",
+        "Student SID = 1, SNAME = Dinga",
+        "Check constraint AGE >= 18"
+      ],
+      "correctIndex": 1,
+      "explanation": "Filename, size, encoding format, and pixel dimensions describe the photo file rather than representing the face image itself."
+    },
+    {
+      "id": "t03-s04-mcq2",
+      "question": "Why does an RDBMS read its data dictionary before executing a query?",
+      "options": [
+        "To guess random student names",
+        "To verify table/column existence, datatypes, constraints, and indexes",
+        "To resize uploaded student photos",
+        "To delete metadata automatically"
+      ],
+      "correctIndex": 1,
+      "explanation": "The query parser and validator inspect system catalog metadata to verify column names, types, and rules."
+    },
+    {
+      "id": "t03-s04-mcq3",
+      "question": "How is a Database Schema related to Metadata?",
+      "options": [
+        "Schema is the structural blueprint of tables and rules; Metadata is the catalog data describing that schema",
+        "Schema applies only to Excel; Metadata applies only to SQL",
+        "Metadata deletes the schema on every SELECT",
+        "They are strictly unrelated terms"
+      ],
+      "correctIndex": 0,
+      "explanation": "A schema defines how objects are structured, and metadata records descriptive facts about those objects."
+    }
+  ]'
+/>
 
 </ModeSection>
 
 <ModeSection mode="interview">
 
-## Interview Preparation Placeholder
+## Interview Preparation — Section 04: Metadata
 
-Targeted interview questions, model answers, and follow-ups for **Metadata** will be added here in the next content phase.
+<InterviewQA
+  items='[
+    {
+      "id": "t03-s04-int1",
+      "category": "Definition-Based",
+      "question": "What is metadata, and how does it apply both to files and relational databases?",
+      "modelAnswer": "Metadata means data about data. For a student photo file, metadata includes filename, file size, JPG format, and resolution; for an RDBMS, metadata describes table names, column names, datatypes, constraints, indexes, and relationships stored inside the system catalog / data dictionary.",
+      "detailedExplanation": "Understanding metadata across both everyday files and RDBMS internals clarifies why systems can validate queries, generate documentation, and enforce rules before reading actual table rows.",
+      "example": "Photo: mypic.jpg (400x600 px, 2 KB) vs. pixels. Table: SID NUMBER PRIMARY KEY vs. value 101.",
+      "commonMistakeToAvoid": "Giving only file examples without mentioning DBMS data dictionaries, or claiming every database stores metadata in one identical table.",
+      "followUp": "How is a Data Dictionary related to a Database Schema?",
+      "interviewerExpects": "Clear separation between actual payload data and descriptive metadata in both contexts."
+    },
+    {
+      "id": "t03-s04-int2",
+      "category": "Conceptual",
+      "question": "What is the difference between a Database Schema and Metadata?",
+      "modelAnswer": "A Database Schema is the logical design/architecture defining how tables, columns, relationships, and rules are structured, whereas Metadata is the actual stored descriptive information inside the DBMS catalog describing those structures.",
+      "detailedExplanation": "When a DBA runs CREATE TABLE STUDENT (...), they define a schema; the RDBMS immediately records entries in its data dictionary (column names, datatypes, constraints) as metadata.",
+      "example": "Schema: STUDENT(SID, SNAME, AGE). Metadata entry: {table: \u0027STUDENT\u0027, column: \u0027AGE\u0027, type: \u0027NUMBER\u0027}.",
+      "followUp": "Why do query editors and DBAs query system catalogs or information_schema views?",
+      "interviewerExpects": "Recognition that schema (structure) and metadata (stored catalog descriptions) are closely related yet distinct."
+    },
+    {
+      "id": "t03-s04-int3",
+      "category": "Scenario-Based",
+      "question": "Imagine a developer inherits a 120-table college ERP database with no external Word document explaining it. How can RDBMS metadata save them?",
+      "modelAnswer": "By querying the DBMS data dictionary / system catalog views (or information_schema), they can inspect every table name, column name, datatype, NOT NULL / CHECK rule, index, and Foreign Key relationship directly from the database itself.",
+      "detailedExplanation": "Because the RDBMS maintains active structural metadata continuously as schemas change, the system catalog acts as an authoritative live reference for query writing, validation checks, and administration.",
+      "example": "Checking column metadata confirms SNAME is VARCHAR2 and SID is PRIMARY KEY before writing inserts.",
+      "followUp": "Would the exact SQL query for inspecting metadata be identical across Oracle, PostgreSQL, and SQL Server?",
+      "interviewerExpects": "Practical appreciation of self-describing catalog metadata and vendor view differences."
+    }
+  ]'
+/>
 
 </ModeSection>

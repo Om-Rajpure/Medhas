@@ -14,13 +14,18 @@ import {
   MobileSectionNav,
 } from "@/components/learning/SectionNavigationPanels";
 import { TopicSection } from "@/components/mdx/TopicSection";
+import { AtomicAndMultiTableVisualizer } from "@/components/visualizers/AtomicAndMultiTableVisualizer";
 import { CrudSimulatorVisualizer } from "@/components/visualizers/CrudSimulatorVisualizer";
+import { DataValidationLabVisualizer } from "@/components/visualizers/DataValidationLabVisualizer";
 import { DatabaseExplorerVisualizer } from "@/components/visualizers/DatabaseExplorerVisualizer";
 import { DbmsIntroVisualizer } from "@/components/visualizers/DbmsIntroVisualizer";
 import { DbmsResponsibilitiesVisualizer } from "@/components/visualizers/DbmsResponsibilitiesVisualizer";
 import { DbmsTypesVisualizer } from "@/components/visualizers/DbmsTypesVisualizer";
 import { EntityAttributeVisualizer } from "@/components/visualizers/EntityAttributeVisualizer";
+import { MetadataInspectorVisualizer } from "@/components/visualizers/MetadataInspectorVisualizer";
 import { RdbmsFoundationsVisualizer } from "@/components/visualizers/RdbmsFoundationsVisualizer";
+import { RelationalModelVisualizer } from "@/components/visualizers/RelationalModelVisualizer";
+import { TableAnatomyVisualizer } from "@/components/visualizers/TableAnatomyVisualizer";
 import { SQLFoundationsExplorer } from "@/components/visualizers/SQLFoundationsExplorer";
 import { SQLJoinVisualizer } from "@/components/visualizers/SQLJoinVisualizer";
 import {
@@ -384,5 +389,59 @@ describe("Interactive learning components", () => {
     expect(
       screen.getByText(/Database Catalog \/ Data Dictionary Metadata \(Conceptual Sample\)/i),
     ).toBeInTheDocument();
+  });
+
+  it("Topic 03 visualizers render and respond accurately across Sections 01-05", () => {
+    render(
+      <>
+        <RelationalModelVisualizer />
+        <TableAnatomyVisualizer />
+        <AtomicAndMultiTableVisualizer />
+        <MetadataInspectorVisualizer />
+        <DataValidationLabVisualizer />
+      </>,
+    );
+
+    // Section 01: Relational Model & E. F. Codd scope
+    fireEvent.click(screen.getByRole("button", { name: "Relationship (Key Link)" }));
+    expect(screen.getByText(/STUDENT\.BRANCH_ID -> BRANCH\.BRANCH_ID/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: /Codd's 12 Rules/i }));
+    expect(screen.getByText(/Codd's 13 Rules \(Rule 0 \+ Rules 1 to 12\)/i)).toBeInTheDocument();
+
+    // Section 02: Table Anatomy Explorer
+    fireEvent.click(screen.getByRole("tab", { name: "Individual Cell" }));
+    fireEvent.click(screen.getByRole("button", { name: "Row 2 (SID=2)" }));
+    fireEvent.click(screen.getAllByRole("button", { name: "BRANCH" }).at(-1)!);
+    expect(screen.getByText(/Selected Cell/i)).toBeInTheDocument();
+
+    // Section 03: Atomic Transformation & Multi-Table Link + Anomalies
+    fireEvent.click(screen.getByRole("button", { name: "Transform" }));
+    expect(screen.getByText(/Transformed to Atomic Rows \(1NF Step\):/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Student SID 2 \(B\)/i }));
+    fireEvent.click(screen.getByRole("tab", { name: "Deletion Anomaly" }));
+    expect(screen.getByText(/Deleting student SID=2 removes the only stored fact/i)).toBeInTheDocument();
+
+    // Section 04: Photo Metadata & Simulated Catalog Inspector
+    fireEvent.click(screen.getByRole("button", { name: /Resolution/i }));
+    expect(screen.getByText(/width-by-height pixel dimensions/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: "BRANCH" }));
+    fireEvent.click(screen.getAllByRole("button", { name: /BRANCH_NAME/i }).at(-1)!);
+    expect(screen.getByText(/Department \/ branch short name/i)).toBeInTheDocument();
+
+    // Section 05: Interactive Data Validation Lab (valid + failures + reset)
+    fireEvent.click(screen.getByRole("button", { name: "Empty SNAME" }));
+    expect(screen.getByText(/Constraint: SNAME -> NOT NULL/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Text in AGE" }));
+    expect(screen.getByText(/Datatype: AGE -> NUMBER/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "AGE Below 18" }));
+    expect(screen.getByText(/Constraint: AGE -> CHECK \(AGE >= 18\)/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Duplicate SID" }));
+    expect(screen.getByText(/Constraint: SID -> PRIMARY KEY/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Duplicate EMAIL" }));
+    expect(screen.getByText(/Constraint: EMAIL -> UNIQUE/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Try Valid Student" }));
+    expect(screen.getByText(/Simulated `STUDENT` Table \(3 rows\)/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Reset Lab" }));
+    expect(screen.getByText(/Simulated `STUDENT` Table \(2 rows\)/i)).toBeInTheDocument();
   });
 });

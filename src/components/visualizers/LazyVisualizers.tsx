@@ -131,3 +131,49 @@ export const LazyRdbmsFoundationsVisualizer = dynamic(
     ),
   { ssr: false, loading: () => <VisualizerFallback label="RDBMS Foundations Explorer" /> },
 );
+
+export const LazyRelationalModelVisualizer = dynamic(
+  () =>
+    import("@/components/visualizers/RelationalModelVisualizer").then(
+      (m) => m.RelationalModelVisualizer,
+    ),
+  { ssr: false, loading: () => <VisualizerFallback label="Relational Model Diagram" /> },
+);
+
+export const LazyTopic03ConceptMap = dynamic(
+  () =>
+    import("@/components/visualizers/RelationalModelVisualizer").then((m) => m.Topic03ConceptMap),
+  { ssr: false, loading: () => <VisualizerFallback label="Topic 03 Concept Map" /> },
+);
+
+export const LazyTableAnatomyVisualizer = dynamic(
+  () =>
+    import("@/components/visualizers/TableAnatomyVisualizer").then(
+      (m) => m.TableAnatomyVisualizer,
+    ),
+  { ssr: false, loading: () => <VisualizerFallback label="Table Anatomy Explorer" /> },
+);
+
+export const LazyAtomicAndMultiTableVisualizer = dynamic(
+  () =>
+    import("@/components/visualizers/AtomicAndMultiTableVisualizer").then(
+      (m) => m.AtomicAndMultiTableVisualizer,
+    ),
+  { ssr: false, loading: () => <VisualizerFallback label="Atomic & Multi-Table Explorer" /> },
+);
+
+export const LazyMetadataInspectorVisualizer = dynamic(
+  () =>
+    import("@/components/visualizers/MetadataInspectorVisualizer").then(
+      (m) => m.MetadataInspectorVisualizer,
+    ),
+  { ssr: false, loading: () => <VisualizerFallback label="Metadata Inspector" /> },
+);
+
+export const LazyDataValidationLabVisualizer = dynamic(
+  () =>
+    import("@/components/visualizers/DataValidationLabVisualizer").then(
+      (m) => m.DataValidationLabVisualizer,
+    ),
+  { ssr: false, loading: () => <VisualizerFallback label="Data Validation Lab" /> },
+);

@@ -71,7 +71,7 @@ test("lesson pages with Python, NumPy, Pandas, and ML visualizers render with ze
 }) => {
   const consoleErrors: string[] = [];
   page.on("console", (msg) => {
-    if (msg.type() === "error") consoleErrors.push(msg.text());
+    if (msg.type() === "error") consoleErrors.push(`[${page.url()}] ${msg.text()}`);
   });
 
   const lessonRoutes = [
@@ -128,6 +128,12 @@ test("all target viewports have zero horizontal overflow on lesson and practice 
       "/technologies/sql/topic-02-database-management-systems/features-and-responsibilities-of-dbms",
       "/technologies/sql/topic-02-database-management-systems/types-of-dbms",
       "/technologies/sql/topic-02-database-management-systems/introduction-to-rdbms",
+      "/technologies/sql/topic-03-relational-database-concepts",
+      "/technologies/sql/topic-03-relational-database-concepts/relational-model-and-e-f-codd",
+      "/technologies/sql/topic-03-relational-database-concepts/tables-rows-columns-and-cells",
+      "/technologies/sql/topic-03-relational-database-concepts/atomic-values-and-multiple-tables",
+      "/technologies/sql/topic-03-relational-database-concepts/metadata",
+      "/technologies/sql/topic-03-relational-database-concepts/data-types-and-constraints",
       "/technologies/sql/topic-04-oracle-character-large-object-data-types/char-data-type",
       "/technologies/sql/sql-joins-explained",
       "/practice",
@@ -197,7 +203,7 @@ test("SQL 5-Topic & Section architecture: overview, dedicated section pages, 3 m
 }) => {
   const consoleErrors: string[] = [];
   page.on("console", (msg) => {
-    if (msg.type() === "error") consoleErrors.push(msg.text());
+    if (msg.type() === "error") consoleErrors.push(`[${page.url()}] ${msg.text()}`);
   });
 
   // 1. SQL Learning Path displays all 5 topics
@@ -356,9 +362,9 @@ test("Topic 02 DBMS & RDBMS sections, interactive visualizers, 3 modes, and Topi
 }) => {
   const consoleErrors: string[] = [];
   page.on("console", (msg) => {
-    if (msg.type() === "error") consoleErrors.push(msg.text());
+    if (msg.type() === "error") consoleErrors.push(`[${page.url()}] ${msg.text()}`);
   });
-  page.on("pageerror", (err) => consoleErrors.push(String(err)));
+  page.on("pageerror", (err) => consoleErrors.push(`[${page.url()}] ${String(err)}`));
 
   // 1. Topic 02 overview page shows 4 sections & navigates from/to Topic 01 and Section 01
   await page.setViewportSize({ width: 1280, height: 800 });
@@ -434,6 +440,105 @@ test("Topic 02 DBMS & RDBMS sections, interactive visualizers, 3 modes, and Topi
   await expect(nextTopicLink).toBeVisible();
   await nextTopicLink.click();
   await page.waitForURL(/\/technologies\/sql\/topic-03-relational-database-concepts$/);
+
+  expect(consoleErrors).toEqual([]);
+});
+
+test("Topic 03 Relational Database Concepts sections, visualizers, 3 modes, final assessment, and Topic 02/04 navigation work end-to-end", async ({
+  page,
+}) => {
+  const consoleErrors: string[] = [];
+  page.on("console", (msg) => {
+    if (msg.type() === "error") consoleErrors.push(`[${page.url()}] ${msg.text()}`);
+  });
+  page.on("pageerror", (err) => consoleErrors.push(`[${page.url()}] ${String(err)}`));
+
+  // 1. Topic 03 overview shows all 5 sections with 28m total duration
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/technologies/sql/topic-03-relational-database-concepts");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Relational Database Concepts",
+  );
+  await expect(
+    page.getByRole("link", { name: /Relational Model and E\. F\. Codd/i }).first(),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /Tables, Rows, Columns and Cells/i }).first(),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /Atomic Values and Multiple Tables/i }).first(),
+  ).toBeVisible();
+  const sec04Link = page
+    .locator("a[href='/technologies/sql/topic-03-relational-database-concepts/metadata']")
+    .first();
+  await expect(sec04Link).toBeVisible();
+  await expect(sec04Link).toContainText("Metadata");
+  await expect(
+    page.getByRole("link", { name: /Data Types and Constraints/i }).first(),
+  ).toBeVisible();
+
+  // 2. Section 01: Relational model diagram & 3 learning modes
+  await page.goto(
+    "/technologies/sql/topic-03-relational-database-concepts/relational-model-and-e-f-codd",
+  );
+  await page.getByRole("button", { name: "Relationship (Key Link)" }).click();
+  await expect(page.getByText(/STUDENT\.BRANCH_ID -> BRANCH\.BRANCH_ID/i).first()).toBeVisible();
+  await page.getByRole("tab", { name: "Revise for Exams" }).click();
+  await expect(page.getByText(/Exam Revision — Section 01: Relational Model/i)).toBeVisible();
+  await page.getByRole("tab", { name: "Interview Preparation" }).click();
+  await expect(
+    page.getByText(/Interview Preparation — Section 01: Relational Model/i),
+  ).toBeVisible();
+  await page.getByRole("tab", { name: "Understand Completely" }).click();
+
+  // 3. Section 02: Table Anatomy Explorer
+  await page.goto(
+    "/technologies/sql/topic-03-relational-database-concepts/tables-rows-columns-and-cells",
+  );
+  await page.getByRole("tab", { name: "Individual Cell" }).click();
+  await page.getByRole("button", { name: "Row 2 (SID=2)" }).click();
+  await expect(page.getByText(/Selected Cell/i)).toBeVisible();
+
+  // 4. Section 03: Atomic transformation & multi-table explorer
+  await page.goto(
+    "/technologies/sql/topic-03-relational-database-concepts/atomic-values-and-multiple-tables",
+  );
+  await page.getByRole("button", { name: "Transform" }).click();
+  await expect(page.getByText(/Transformed to Atomic Rows \(1NF Step\):/i)).toBeVisible();
+  await page.getByRole("button", { name: /Student SID 2 \(B\)/i }).click();
+  await page.getByRole("tab", { name: "Deletion Anomaly" }).click();
+  await expect(
+    page.getByText(/Deleting student SID=2 removes the only stored fact/i),
+  ).toBeVisible();
+
+  // 5. Section 04: Photo Metadata & Simulated Catalog Inspector
+  await page.goto("/technologies/sql/topic-03-relational-database-concepts/metadata");
+  await page.getByRole("button", { name: /Resolution/i }).click();
+  await expect(page.getByText(/width-by-height pixel dimensions/i)).toBeVisible();
+  await page.getByRole("tab", { name: "BRANCH" }).click();
+  await page.getByRole("button", { name: /BRANCH_NAME/i }).click();
+  await expect(page.getByText(/Department \/ branch short name/i)).toBeVisible();
+
+  // 6. Section 05: Data Validation Lab + 10-question assessment + Next Topic 04 link
+  await page.goto(
+    "/technologies/sql/topic-03-relational-database-concepts/data-types-and-constraints",
+  );
+  await page.getByRole("button", { name: "AGE Below 18" }).click();
+  await expect(page.getByText(/Constraint: AGE -> CHECK \(AGE >= 18\)/i)).toBeVisible();
+  await page.getByRole("button", { name: "Try Valid Student" }).click();
+  await expect(page.getByText(/Simulated `STUDENT` Table \(3 rows\)/i)).toBeVisible();
+  await page.getByRole("button", { name: "Reset Lab" }).click();
+  await expect(page.getByText(/Simulated `STUDENT` Table \(2 rows\)/i)).toBeVisible();
+  await expect(
+    page.getByText(/Topic 03 Final Assessment \(10 Mixed Questions\)/i),
+  ).toBeVisible();
+
+  const nextTopic04 = page.getByRole("link", { name: /Next Topic · Topic 04/i });
+  await expect(nextTopic04).toBeVisible();
+  await nextTopic04.click();
+  await page.waitForURL(
+    /\/technologies\/sql\/topic-04-oracle-character-large-object-data-types$/,
+  );
 
   expect(consoleErrors).toEqual([]);
 });

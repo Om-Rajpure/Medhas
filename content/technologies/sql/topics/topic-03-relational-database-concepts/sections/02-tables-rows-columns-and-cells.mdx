@@ -13,24 +13,274 @@ completable: true
 
 <ModeSection mode="understand">
 
-## Overview
+## Inside a Relational Table: Four Structural Building Blocks
 
-Structural placeholder for **Topic 03 · Section 02: Tables, Rows, Columns and Cells**. Detailed educational explanations, examples, diagrams, and interactive components will be populated in the next content phase.
+Suppose our college maintains this clean `STUDENT` grid:
+
+| `SID` | `SNAME` | `BRANCH` |
+|---:|---|---|
+| `1` | `A` | `CS` |
+| `2` | `B` | `IT` |
+| `3` | `C` | `ME` |
+
+At first glance it looks like a neat spreadsheet grid—but in a relational database, **every piece has a precise name, role, and formal counterpart**.
+
+---
+
+## 1. Table (Visual Representation of a Relation)
+
+<DefinitionPanel title="Standard Definition — Table">
+A **table** is a structured two-dimensional representation of related data organized into vertical **columns** and horizontal **rows**.
+</DefinitionPanel>
+
+- **Why tables work so well:** Everyone with the same entity type (`Student`) shares an identical set of columns (`SID`, `SNAME`, `BRANCH`), making sorting, searching, and rules predictable.
+- **Table vs. Relation:** In everyday SQL, we work with **tables**. In Dr. E. F. Codd's mathematical model, that structure corresponds to a **relation** (formally an unordered set of distinct tuples).
+
+---
+
+## 2. Rows (Records / Tuples)
+
+One horizontal line across the table captures **one complete student**:
+
+```text
+SID = 1  |  SNAME = A  |  BRANCH = CS
+```
+
+- **Row:** The everyday visual / SQL grid term.
+- **Record:** Common general database / file-processing terminology for one full entry.
+- **Tuple:** The **formal relational-model terminology** for an ordered list of attribute values describing one instance (`(1, 'A', 'CS')`).
+
+<TechnicalNote title="Record vs. Tuple Terminology">
+In interviews and classroom notes, people often write `Row = Record = Tuple`. Remember the nuance: **record** is popular across general DBMS discussions, whereas **tuple** is the precise mathematical word from relational theory.
+</TechnicalNote>
+
+---
+
+## 3. Columns (Attributes)
+
+Each vertical slice—`SID`, `SNAME`, `BRANCH`—represents an **attribute** of the stored entity:
+
+- `SID` answers: *What is each student's ID?* (`1, 2, 3`)
+- `SNAME` answers: *What is each student's name?* (`A, B, C`)
+- `BRANCH` answers: *Which academic branch does each student belong to?* (`CS, IT, ME`)
+
+Every value inside a single column comes from the **same domain** (for example, all `SID` cells hold numbers; all `BRANCH` cells hold branch text codes).
+
+---
+
+## 4. Cells (Individual Displayed Values)
+
+Look at the intersection of **Row 1 (`SID = 1`)** and **Column `SNAME`**:
+
+```text
+Row (SID = 1)  ∩  Column (SNAME)  ──▶  Cell value: 'A'
+```
+
+- **Important precision:** **Cell** is a *visual grid concept* describing one box inside a displayed table. Formal relational theory does not actually speak of "cells"—it describes a **tuple** containing an **attribute value** drawn from an attribute's domain.
+
+---
+
+## Interactive Table Anatomy Explorer
+
+Click **Entire Table**, **Individual Row**, **Individual Column**, or **Individual Cell** below—or click any header or cell right inside the table—to highlight its exact boundary and inspect how all four elements connect.
+
+<TableAnatomyVisualizer />
+
+---
+
+## Essential Relational Terminology Revision Table
+
+<ComparisonGrid
+  caption="Visual Table Vocabulary vs. Formal Relational Vocabulary"
+  headers='["Term", "Meaning"]'
+  rows='[
+    ["Table", "Structured two-dimensional representation of related data in rows and columns"],
+    ["Relation", "Mathematical relational structure (set of tuples sharing defined attributes)"],
+    ["Row", "Record / Tuple — one complete horizontal entity entry"],
+    ["Column", "Attribute — one vertical property across all records"],
+    ["Cell", "Individual displayed value at the intersection of one row and one column"],
+    ["Schema", "Structure or blueprint definition of a relation (name, attributes, domains, constraints)"],
+    ["Domain", "Set of permitted/valid values allowed for a specific attribute"]
+  ]'
+/>
+
+---
+
+## Knowledge Checkpoint
+
+<KnowledgeCheck
+  question="Inspect the table STUDENT(SID, SNAME, BRANCH) with Row 1 = (1, A, CS), Row 2 = (2, B, IT), Row 3 = (3, C, ME). Which item represents an entire ROW (tuple)?"
+  options='[
+    "Only the value \u0027IT\u0027",
+    "Only the header \u0027BRANCH\u0027",
+    "(2, B, IT) — all attributes together for student 2",
+    "The column values CS, IT, ME"
+  ]'
+  correctIndex="2"
+  explanation="A row (record/tuple) is one horizontal entry holding all attribute values for a single student instance: (2, B, IT)."
+/>
+
+<KnowledgeCheck
+  question="From the same STUDENT table, what is the CELL at Row 3 (SID = 3) and Column BRANCH?"
+  options='[
+    "3",
+    "ME",
+    "C",
+    "STUDENT"
+  ]'
+  correctIndex="1"
+  explanation="Row SID = 3 intersects Column BRANCH at the individual displayed value \u0027ME\u0027."
+/>
+
+<KnowledgeCheck
+  question="In formal relational-model terminology, which term corresponds most closely to a table Row?"
+  options='[
+    "Tuple",
+    "Domain",
+    "Cell",
+    "Schema"
+  ]'
+  correctIndex="0"
+  explanation="In relational theory, a horizontal row is formally called a Tuple (and Record in general DBMS usage)."
+/>
+
+<KnowledgeCheck
+  question="In the STUDENT table, what does the vertical collection (CS, IT, ME) belong to?"
+  options='[
+    "A single Tuple",
+    "The BRANCH Column / Attribute",
+    "A Foreign Key schema",
+    "A Metadata file header"
+  ]'
+  correctIndex="1"
+  explanation="CS, IT, and ME are values stored vertically inside the BRANCH column (attribute)."
+/>
+
+<KnowledgeCheck
+  question="Which statement about the word \u0027Cell\u0027 is technically accurate?"
+  options='[
+    "Cell is the formal mathematical term Dr. Codd coined instead of tuple",
+    "Cell is a visual table concept (row ∩ column), whereas formal relational theory describes attribute values inside tuples",
+    "A single table cell should always hold three unrelated attributes",
+    "Cell and Schema are synonyms"
+  ]'
+  correctIndex="1"
+  explanation="A cell is an intersection box in a rendered grid; relational theory formally refers to an attribute value within a tuple."
+/>
 
 </ModeSection>
 
 <ModeSection mode="revise">
 
-## Exam Revision Placeholder
+## Exam Revision — Section 02: Tables, Rows, Columns & Cells
 
-Concise definitions, key facts, and revision notes for **Tables, Rows, Columns and Cells** will be added here in the next content phase.
+<ExamConceptCard
+  concept="Table, Row (Tuple), Column (Attribute), and Cell"
+  keywords='["Table","Relation","Row","Record","Tuple","Column","Attribute","Cell"]'
+  definition="A Table visually displays a Relation in rows and columns. Each Row (Record / Tuple) represents one entity instance, each Column (Attribute) represents one property across entities, and each Cell displays one value at row ∩ column."
+  oneLiner="Table = Grid · Row/Record/Tuple = Horizontal instance · Column/Attribute = Vertical property · Cell = Row ∩ Column value."
+  facts='[
+    "Record = general database discussion term; Tuple = formal relational-model term.",
+    "Cell = visual table intersection; relational theory speaks of tuple + attribute value.",
+    "Domain = permitted value pool for an attribute; Schema = relation definition."
+  ]'
+  commonMistake="Mixing up Row and Column, or thinking formal relational theory defines \u0027cell\u0027 instead of attribute value."
+  likelyQuestions='[
+    "Explain Table, Row, Column, and Cell with a STUDENT example.",
+    "Differentiate between Record and Tuple, and between Table and Relation."
+  ]'
+/>
+
+<ComparisonGrid
+  caption="Quick Terminology Table"
+  headers='["Term", "Meaning"]'
+  rows='[
+    ["Table", "Structured grid representation of data"],
+    ["Relation", "Mathematical set-based relational structure"],
+    ["Row", "Horizontal entity entry (Record / Tuple)"],
+    ["Column", "Vertical property (Attribute)"],
+    ["Cell", "Displayed intersection of one row and one column"],
+    ["Schema", "Blueprint definition of a relation"],
+    ["Domain", "Permitted set of values for an attribute"]
+  ]'
+/>
+
+<FlashcardDeck
+  cards='[
+    {"front":"In STUDENT(SID=1, SNAME=A, BRANCH=CS), what is (1, A, CS)?","back":"One Row / Record / Tuple."},
+    {"front":"Which term is formal relational theory: Record or Tuple?","back":"Tuple (Record is the common general DBMS term)."},
+    {"front":"What sits at Row 2 ∩ Column BRANCH?","back":"The Cell value \u0027IT\u0027."},
+    {"front":"What defines the set of valid values a Column may hold?","back":"Its Domain."}
+  ]'
+/>
+
+<MCQPractice
+  title="Section 02 Exam MCQ Practice"
+  questions='[
+    {
+      "id": "t03-s02-mcq1",
+      "question": "In STUDENT(SID, SNAME, BRANCH), which term describes SNAME?",
+      "options": ["Tuple", "Column / Attribute", "Cell", "Relation Instance"],
+      "correctIndex": 1,
+      "explanation": "SNAME is a vertical column representing the name attribute of every student."
+    },
+    {
+      "id": "t03-s02-mcq2",
+      "question": "Row ∩ Column in a displayed database grid is called a:",
+      "options": ["Schema", "Cell", "Relation", "Domain"],
+      "correctIndex": 1,
+      "explanation": "The intersection of one row and one column in a table display is a cell."
+    },
+    {
+      "id": "t03-s02-mcq3",
+      "question": "All values allowed inside the BRANCH column make up its:",
+      "options": ["Tuple", "Domain", "Record", "File header"],
+      "correctIndex": 1,
+      "explanation": "A domain is the set of valid/permitted values for an attribute."
+    }
+  ]'
+/>
 
 </ModeSection>
 
 <ModeSection mode="interview">
 
-## Interview Preparation Placeholder
+## Interview Preparation — Section 02: Tables, Rows, Columns & Cells
 
-Targeted interview questions, model answers, and follow-ups for **Tables, Rows, Columns and Cells** will be added here in the next content phase.
+<InterviewQA
+  items='[
+    {
+      "id": "t03-s02-int1",
+      "category": "Definition-Based",
+      "question": "How are Row, Record, and Tuple related—and is there any nuance between them?",
+      "modelAnswer": "All three refer to one horizontal entry describing a single entity instance in a table, but Row is the visual/SQL term, Record is general DBMS/file terminology, and Tuple is the strict mathematical term from Codd\u0027s relational model.",
+      "detailedExplanation": "In a STUDENT(SID, SNAME, BRANCH) table, (1, \u0027A\u0027, \u0027CS\u0027) is visually a row, practically a student record, and formally a 3-tuple belonging to the STUDENT relation.",
+      "example": "SID=1, SNAME=\u0027A\u0027, BRANCH=\u0027CS\u0027 represents one complete student tuple.",
+      "followUp": "What distinguishes a formal Relation from a displayed SQL Table?",
+      "interviewerExpects": "Confidence using both everyday SQL words and formal relational terms with awareness of context."
+    },
+    {
+      "id": "t03-s02-int2",
+      "category": "Conceptual",
+      "question": "Explain Column, Attribute, and Domain in one connected example.",
+      "modelAnswer": "A Column (visually vertical) corresponds to an Attribute (logical property like AGE) whose values must belong to a specific Domain (permitted pool such as integers >= 18).",
+      "detailedExplanation": "Separating attribute name from its domain ensures uniform interpretation down the whole column—never mixing numeric ages and text labels in the same vertical attribute.",
+      "example": "In STUDENT, BRANCH is the attribute/column, and its domain might be valid branch codes {\u0027CS\u0027, \u0027IT\u0027, \u0027ME\u0027}.",
+      "commonMistakeToAvoid": "Confusing a single cell\u0027s value (\u0027CS\u0027) with the entire column/attribute definition (BRANCH).",
+      "followUp": "If someone stores \u0027201, 202\u0027 inside one PH_NO cell, which relational rule breaks?",
+      "interviewerExpects": "Clear hierarchy: Attribute (property) -> Column (display) -> Domain (allowed values)."
+    },
+    {
+      "id": "t03-s02-int3",
+      "category": "Scenario-Based",
+      "question": "If an interviewer draws a 3x3 STUDENT table on a whiteboard and points to \u0027IT\u0027 in row 2, how do you describe what that box is in both practical and formal terms?",
+      "modelAnswer": "Practically, it is the Cell at the intersection of Row 2 (SID = 2) and the BRANCH column. Formally in relational theory, it is the attribute value of BRANCH for that student tuple.",
+      "detailedExplanation": "Highlighting that \u0027cell\u0027 is a grid display word while relational math speaks in tuples and attribute values shows crisp fundamentals.",
+      "example": "Row (2, B, IT) ∩ Column BRANCH = cell value \u0027IT\u0027.",
+      "followUp": "Why shouldn\u0027t one cell contain two independent values like \u0027IT, CS\u0027?",
+      "interviewerExpects": "Accurate identification of cell vs. row vs. column and crisp practical-vs-formal explanation."
+    }
+  ]'
+/>
 
 </ModeSection>

@@ -13,24 +13,310 @@ completable: true
 
 <ModeSection mode="understand">
 
-## Overview
+## The Phone Number Trap: Why `201, 202` in One Cell Hurts
 
-Structural placeholder for **Topic 03 · Section 03: Atomic Values and Multiple Tables**. Detailed educational explanations, examples, diagrams, and interactive components will be populated in the next content phase.
+Suppose a student in Mumbai has **two contact phone numbers**: `201` (personal) and `202` (parent). A beginner designing a `STUDENT` table might be tempted to cram both numbers into the same `PH_NO` box:
+
+**Incorrect / Problematic Structure:**
+
+| `SID` | `SNAME` | `BRANCH` | `PH_NO` |
+|---:|---|---|---|
+| `1` | `A` | `CS` | `101` |
+| `2` | `B` | `IT` | `201, 202` |
+| `3` | `C` | `ME` | `301, 302` |
+
+Look harmless? Watch what breaks the moment an application touches it:
+- **Searching & Filtering:** `WHERE PH_NO = 202` fails to match `'201, 202'` cleanly without slow substring pattern scanning.
+- **Updating:** Changing `202` to `209` forces manual string surgery on `'201, 202'` instead of editing a single field value.
+- **Deleting:** Removing one deactivated number risks deleting the wrong half or leaving trailing commas (`201, `).
+- **Data Validation:** The database cannot enforce a numeric datatype or exact 10-digit phone check when one cell holds commas and spaces.
+- **Data Consistency:** One row might store `'201,202'` without a space while another stores `'301 / 302'`.
+
+<DefinitionPanel title="Standard Definition — Atomic Value">
+An **atomic value** is a single, indivisible value stored for an attribute within a given tuple according to the intended relational design—never a comma-separated list or repeating group stuffed into one cell.
+</DefinitionPanel>
+
+---
+
+## Step 1 Improvement: Splitting Multi-Valued Cells into Atomic Rows
+
+**Improved Atomic Structure:**
+
+| `SID` | `SNAME` | `BRANCH` | `PH_NO` |
+|---:|---|---|---|
+| `1` | `A` | `CS` | `101` |
+| `2` | `B` | `IT` | `201` |
+| `2` | `B` | `IT` | `202` |
+| `3` | `C` | `ME` | `301` |
+| `3` | `C` | `ME` | `302` |
+
+Now **every `PH_NO` cell holds one atomic phone number**! Rejoice—right? Not so fast. Notice the **trade-off**:
+- `2 | B | IT` and `3 | C | ME` now **repeat** across two rows! If student `B` switches from `IT` to `CS`, updating only one row leaves `B` listed in *both* `IT` and `CS`.
+- That exact redundancy problem is why clean relational designs do **two** things: keep values atomic (**First Normal Form / 1NF**) *and* split logically distinct data into **multiple related tables**!
+
+### First Normal Form (`1NF`) Introduction
+
+In relational design, eliminating repeating groups and requiring every attribute position to contain **atomic values** is a central requirement of **First Normal Form (`1NF`)**. *(Complete normalization—`1NF`, `2NF`, `3NF`, `BCNF`—and multi-table decomposition procedures are covered deeply in a dedicated normalization topic.)*
+
+---
+
+## Step 2: Why Do We Need Multiple Related Tables?
+
+Suppose 1,000 students belong to Branch `CS` and 1,000 belong to `IT`. Instead of repeating full department details in every student row—or merging unrelated entities together—we separate `STUDENT` and `BRANCH`:
+
+**`STUDENT` Table**
+
+| `SID` | `SNAME` | `BRANCH_ID` |
+|---:|---|---:|
+| `1` | `A` | `10` |
+| `2` | `B` | `20` |
+| `3` | `C` | `10` |
+
+**`BRANCH` Table**
+
+| `BRANCH_ID` | `BRANCH_NAME` |
+|---:|---|
+| `10` | `CS` |
+| `20` | `IT` |
+
+- **Student facts stay in `STUDENT`** (`SID`, `SNAME`, `BRANCH_ID`).
+- **Branch facts stay in `BRANCH`** (`BRANCH_ID`, `BRANCH_NAME`)—stored **once**, making updates effortless!
+
+### Introducing Primary Key & Foreign Key
+
+<DefinitionPanel title="Primary Key vs. Foreign Key (Introductory Keys)" tone="orange">
+- **Primary Key:** A candidate key (one column or combination of columns) chosen to **uniquely identify every row** in a table (no duplicates, no `NULL`). In `BRANCH`, `BRANCH_ID` is the Primary Key; in `STUDENT`, `SID` is the Primary Key.
+- **Foreign Key:** A column (or combination of columns) in one table that **references a candidate key—typically the Primary Key—in another table**, maintaining **referential integrity**. Here: `STUDENT.BRANCH_ID` &rarr; `BRANCH.BRANCH_ID`.
+</DefinitionPanel>
+
+*(Wait—a Foreign Key column doesn't even have to share the exact same name as the parent column! Deep coverage of Candidate, Super, Composite, and Alternate Keys belongs to a dedicated Keys topic.)*
+
+---
+
+## Data Redundancy and the Three Anomalies
+
+When separate concepts (`Student` + `Branch`) are crammed into one table, repeated data triggers three classic maintenance bugs:
+
+1. **Update Anomaly:** Changing `'CS'` to `'Comp Sci'` requires editing hundreds of student rows; missing one creates contradictions.
+2. **Insertion Anomaly:** You cannot cleanly insert a brand-new branch (`30, 'AI'`) until at least one student enrolls.
+3. **Deletion Anomaly:** Deleting the last student in branch `20` accidentally wipes out the only stored fact that branch `20` equals `'IT'`.
+
+Separating `STUDENT` and `BRANCH` eliminates these redundant repetitions cleanly!
+
+---
+
+## Interactive Lab: Atomic Transform, Multi-Table Link & Anomalies
+
+Experiment with both interactive tools below: click **Transform** to convert `201, 202` and `301, 302` into atomic rows, then select different students in `STUDENT` to trace how `BRANCH_ID` resolves to `BRANCH` and inspect Update, Insertion, and Deletion anomalies.
+
+<AtomicAndMultiTableVisualizer />
+
+---
+
+## Knowledge Checkpoint
+
+<KnowledgeCheck
+  question="Why is storing \u0027201, 202\u0027 inside a single PH_NO cell considered bad relational design?"
+  options='[
+    "Because phone numbers cannot exceed 100",
+    "Because non-atomic multi-valued cells break exact searching, individual updates/deletes, consistency, and datatype validation",
+    "Because tables can only hold 1 student row",
+    "Because SQL forbids numeric columns"
+  ]'
+  correctIndex="1"
+  explanation="Packing multiple independent phone numbers into one cell prevents clean equality filtering, safe single-number updates, and strict type validation."
+/>
+
+<KnowledgeCheck
+  question="Requiring each cell to contain a single atomic value without repeating groups is central to which concept?"
+  options='[
+    "First Normal Form (1NF)",
+    "Object Encapsulation",
+    "Hierarchical Root Ordering",
+    "Backup Recovery"
+  ]'
+  correctIndex="0"
+  explanation="Atomic attribute values (no multi-valued cells or repeating groups) are a foundational rule of First Normal Form (1NF)."
+/>
+
+<KnowledgeCheck
+  question="In STUDENT(SID, SNAME, BRANCH_ID) referencing BRANCH(BRANCH_ID, BRANCH_NAME), which statement is true?"
+  options='[
+    "BRANCH_ID is a Primary Key in STUDENT and Foreign Key in BRANCH",
+    "SID is Primary Key in STUDENT, BRANCH_ID is Primary Key in BRANCH, and STUDENT.BRANCH_ID is a Foreign Key referencing BRANCH.BRANCH_ID",
+    "Both tables must share the same SNAME column",
+    "A Foreign Key can only point to a column inside the exact same row"
+  ]'
+  correctIndex="1"
+  explanation="SID uniquely identifies each student in STUDENT; BRANCH_ID uniquely identifies each branch in BRANCH and is referenced by STUDENT.BRANCH_ID as a Foreign Key."
+/>
+
+<KnowledgeCheck
+  question="A college merges STUDENT and BRANCH into one table. When the final student in ME leaves and their row is deleted, the college loses its record of ME existing. What anomaly is this?"
+  options='[
+    "Insertion Anomaly",
+    "Update Anomaly",
+    "Deletion Anomaly",
+    "Formatting Anomaly"
+  ]'
+  correctIndex="2"
+  explanation="A Deletion Anomaly occurs when deleting one record inadvertently destroys unrelated facts stored in the same overloaded table."
+/>
+
+<KnowledgeCheck
+  question="If a college wants to add a brand-new branch \u002730 / Robotics\u0027 before any student enrolls, why does a separated BRANCH table solve the Insertion Anomaly?"
+  options='[
+    "Because BRANCH can store (30, Robotics) independently without needing dummy NULL student fields",
+    "Because separated tables allow duplicate Primary Keys",
+    "Because a single overloaded table never stores branches",
+    "Because STUDENT automatically deletes empty branches"
+  ]'
+  correctIndex="0"
+  explanation="Keeping BRANCH separate lets you insert new branches directly without inventing fake student rows."
+/>
+
+<KnowledgeCheck
+  question="After splitting \u0027201, 202\u0027 into two atomic rows for student B, why might designers eventually split phones into a dedicated STUDENT_PHONE table?"
+  options='[
+    "Because repeating SID, SNAME, and BRANCH across multiple phone rows introduces data redundancy",
+    "Because 1NF forbids more than 3 rows",
+    "Because atomic values are slower than comma-separated text",
+    "Because Foreign Keys cannot reference numbers"
+  ]'
+  correctIndex="0"
+  explanation="Repeating a student\u0027s SNAME and BRANCH across every phone row creates redundancy and potential update anomalies—solved cleanly by multiple related tables."
+/>
 
 </ModeSection>
 
 <ModeSection mode="revise">
 
-## Exam Revision Placeholder
+## Exam Revision — Section 03: Atomic Values & Multiple Tables
 
-Concise definitions, key facts, and revision notes for **Atomic Values and Multiple Tables** will be added here in the next content phase.
+<ExamConceptCard
+  concept="Atomic Values & First Normal Form (1NF)"
+  keywords='["Atomic Value","Single Value","1NF","PH_NO","Redundancy Trade-off"]'
+  definition="An atomic value is a single, indivisible value per cell for that attribute. First Normal Form (1NF) requires atomic values in every cell and disallows repeating groups or comma-separated multi-valued fields."
+  oneLiner="One cell = one single value (split \u0027201, 202\u0027 out; then separate tables remove row repetition)."
+  facts='[
+    "Non-atomic cells break equality searches (WHERE PH_NO = 202), single edits, deletes, and strict datatype checks.",
+    "Repeating student rows to make PH_NO atomic fixes 1NF cell atomicity but introduces row redundancy.",
+    "Separating entities into multiple related tables reduces redundancy and anomalies."
+  ]'
+  commonMistake="Stopping at row repetition without recognizing why multiple related tables are needed too."
+  likelyQuestions='[
+    "Why should multiple phone numbers not be stored in one cell? Show before and after tables.",
+    "Explain First Normal Form (1NF) briefly with an example."
+  ]'
+/>
+
+<ExamConceptCard
+  concept="Multiple Tables, Primary Key, Foreign Key & Anomalies"
+  keywords='["Primary Key","Foreign Key","Referential Integrity","Redundancy","Update/Insertion/Deletion Anomalies"]'
+  definition="A Primary Key is a candidate key chosen to uniquely identify each row in a table (no duplicates, no NULL). A Foreign Key references a candidate/primary key in another table to preserve referential integrity across separated entities."
+  oneLiner="Primary Key = unique row ID · Foreign Key = link to another table\u0027s key · Multiple tables = eliminate anomalies."
+  facts='[
+    "STUDENT.BRANCH_ID (FK) -> BRANCH.BRANCH_ID (PK) keeps branch names stored once.",
+    "Update Anomaly: partial updates cause inconsistent duplicates. Insertion Anomaly: cannot add a branch without a student. Deletion Anomaly: deleting last student deletes branch info."
+  ]'
+  commonMistake="Claiming a Foreign Key column must always have the same name (\u0027ID\u0027) as the Primary Key it references."
+  likelyQuestions='[
+    "Define Primary Key and Foreign Key with STUDENT and BRANCH tables.",
+    "Explain Update, Insertion, and Deletion anomalies with college examples."
+  ]'
+/>
+
+<FlashcardDeck
+  cards='[
+    {"front":"Why is PH_NO = \u0027201, 202\u0027 problematic in a relational table?","back":"It violates atomicity (1NF), breaking exact filtering, single-number updates/deletes, consistency, and numeric datatype validation."},
+    {"front":"What is a Primary Key?","back":"A candidate key selected to uniquely identify every row in a table (unique and non-null)."},
+    {"front":"What does a Foreign Key guarantee?","back":"Referential integrity—non-null values must match an existing candidate/primary key value in the referenced table."},
+    {"front":"Losing branch \u0027IT\u0027 when deleting the last IT student is which anomaly?","back":"Deletion Anomaly."}
+  ]'
+/>
+
+<MCQPractice
+  title="Section 03 Exam MCQ Practice"
+  questions='[
+    {
+      "id": "t03-s03-mcq1",
+      "question": "Which constraint/rule prevents STUDENT.BRANCH_ID from storing 999 when BRANCH only contains 10 and 20?",
+      "options": ["Atomicity", "Foreign Key Referential Integrity", "Metadata Catalog", "Column Domain Name"],
+      "correctIndex": 1,
+      "explanation": "A Foreign Key ensures referenced values exist in the target parent table\u0027s candidate/primary key."
+    },
+    {
+      "id": "t03-s03-mcq2",
+      "question": "Updating \u0027CS\u0027 in 40 out of 50 rows of an unseparated student table leaves 10 inconsistent rows. What is this?",
+      "options": ["Insertion Anomaly", "Deletion Anomaly", "Update Anomaly", "Syntax Anomaly"],
+      "correctIndex": 2,
+      "explanation": "Duplicate unnormalized copies that become inconsistent when modified are an Update Anomaly."
+    },
+    {
+      "id": "t03-s03-mcq3",
+      "question": "A Primary Key is best defined formally as:",
+      "options": [
+        "Any text column",
+        "A Candidate Key selected to uniquely identify each row and disallow NULL",
+        "A column storing comma-separated values",
+        "Any column shared between two tables"
+      ],
+      "correctIndex": 1,
+      "explanation": "A table may have multiple candidate keys; the designer picks one as the Primary Key."
+    }
+  ]'
+/>
 
 </ModeSection>
 
 <ModeSection mode="interview">
 
-## Interview Preparation Placeholder
+## Interview Preparation — Section 03: Atomic Values & Multiple Tables
 
-Targeted interview questions, model answers, and follow-ups for **Atomic Values and Multiple Tables** will be added here in the next content phase.
+<InterviewQA
+  items='[
+    {
+      "id": "t03-s03-int1",
+      "category": "Conceptual",
+      "question": "What are atomic values, and why does First Normal Form (1NF) forbid storing \u0027201, 202\u0027 in one PH_NO cell?",
+      "modelAnswer": "An atomic value is a single indivisible value per cell. First Normal Form requires atomic cell values because packed lists (\u0027201, 202\u0027) break exact equality queries, independent updates/deletions, formatting consistency, and numeric datatype enforcement.",
+      "detailedExplanation": "If one cell stores two numbers, the RDBMS treats the cell as a single opaque string rather than distinct phone facts. Expanding multi-valued cells into separate atomic rows restores clean row-level filtering—though further multi-table decomposition avoids repeating student info.",
+      "example": "Student B having \u0027201, 202\u0027 becomes separate atomic phone entries for 201 and 202.",
+      "followUp": "If expanding phone numbers into separate rows repeats SNAME and BRANCH, how do we eliminate that repetition too?",
+      "interviewerExpects": "Concrete engineering reasons (query, update, delete, type checks) connected to 1NF and multi-table design."
+    },
+    {
+      "id": "t03-s03-int2",
+      "category": "Definition-Based",
+      "question": "Explain Primary Key and Foreign Key cleanly, and clarify how Candidate Keys relate to Primary Keys.",
+      "modelAnswer": "A Candidate Key is any minimal column set capable of uniquely identifying every row; the Primary Key is the specific Candidate Key chosen as the table\u0027s main unique non-null identifier. A Foreign Key is a column referencing a Candidate Key (usually the Primary Key) in another table.",
+      "detailedExplanation": "For instance, a student table might have both SID and EMAIL as candidate keys; picking SID makes SID the Primary Key. In STUDENT(SID, SNAME, BRANCH_ID), BRANCH_ID acts as Foreign Key pointing to BRANCH(BRANCH_ID) to enforce referential integrity.",
+      "example": "STUDENT.BRANCH_ID -> BRANCH.BRANCH_ID.",
+      "commonMistakeToAvoid": "Assuming a Foreign Key must always be named exactly \u0027ID\u0027—column names can differ as long as datatypes/domains match.",
+      "followUp": "What happens if someone tries to insert BRANCH_ID = 99 into STUDENT when 99 does not exist in BRANCH?",
+      "interviewerExpects": "Understanding that PK comes from candidate keys and FK enforces referential integrity."
+    },
+    {
+      "id": "t03-s03-int3",
+      "category": "Scenario-Based",
+      "question": "A junior developer puts STUDENT and BRANCH together into one table (SID, SNAME, BRANCH_ID, BRANCH_NAME). Give concrete examples of Update, Insertion, and Deletion anomalies this creates.",
+      "modelAnswer": "Update anomaly: renaming CS requires editing every CS student row, risking mismatched names. Insertion anomaly: adding a brand-new branch with zero students requires NULL student fields. Deletion anomaly: deleting the last student in IT deletes the department\u0027s record completely.",
+      "detailedExplanation": "All three anomalies stem from storing two independent entities in one redundant table. Splitting into STUDENT and BRANCH lets each entity change independently.",
+      "example": "Deleting the only ME student (SID=3) wipes out (\u0027ME\u0027) from the database if BRANCH is not separate.",
+      "followUp": "How does separating STUDENT and BRANCH fix all three anomalies at once?",
+      "interviewerExpects": "Clear, concrete examples of all 3 anomalies using the student-branch scenario."
+    },
+    {
+      "id": "t03-s03-int4",
+      "category": "Conceptual",
+      "question": "What is Referential Integrity, and why does a relational database need it?",
+      "modelAnswer": "Referential Integrity is the rule ensuring every non-null Foreign Key value matches an existing row\u0027s referenced Primary/Candidate Key in the parent table, preventing orphan or dangling references.",
+      "detailedExplanation": "Without referential integrity, a student row could point to BRANCH_ID = 999 which belongs to no real department, breaking reports and joins silently.",
+      "example": "STUDENT.BRANCH_ID = 10 must match BRANCH.BRANCH_ID = 10 (\u0027CS\u0027).",
+      "followUp": "If a college needs to remove a branch that still has 50 enrolled students, what should referential integrity check first?",
+      "interviewerExpects": "Prevention of dangling Foreign Keys pointing to missing parent records."
+    }
+  ]'
+/>
 
 </ModeSection>

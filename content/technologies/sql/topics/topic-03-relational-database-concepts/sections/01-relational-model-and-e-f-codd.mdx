@@ -13,24 +13,290 @@ completable: true
 
 <ModeSection mode="understand">
 
-## Overview
+## From Scattered College Lists to a Clean Relational Design
 
-Structural placeholder for **Topic 03 · Section 01: Relational Model and E. F. Codd**. Detailed educational explanations, examples, diagrams, and interactive components will be populated in the next content phase.
+Imagine a college in Pune managing records for **thousands of students**. Every semester, the office must keep track of:
+
+- Student ID (`SID`)
+- Student Name (`SNAME`)
+- Age (`AGE`)
+- Branch (`BRANCH`)
+- Phone Number (`PH_NO`)
+- Email Address (`EMAIL`)
+
+In [Topic 02: Database Management Systems](/technologies/sql/topic-02-database-management-systems), you learned what a **DBMS** is and got a first glimpse of **RDBMS**. Now let us zoom in on the **engine's blueprint**: the **Relational Model**. Why does organizing facts into interconnected relations (displayed as clean tables) prevent messy duplication and broken lookups?
+
+---
+
+## What Is the Relational Model?
+
+<DefinitionPanel title="Standard Definition — Relational Model">
+The **Relational Model** is a mathematical data model—first proposed by Dr. Edgar F. Codd in 1970—that represents data logically as a collection of **relations**, where each relation consists of unordered **tuples** sharing named **attributes**, each drawing values from a defined **domain**.
+</DefinitionPanel>
+
+A **table** is simply the familiar two-dimensional visual way we *display* a relation on screen or paper. Think carefully about these six core relational terms:
+
+<ComparisonGrid
+  caption="Six Foundational Relational Model Terms"
+  headers='["Term", "Beginner Explanation", "Student Example"]'
+  rows='[
+    ["Relation", "A mathematical set of tuples representing one entity/relationship type—visually displayed as a table.", "STUDENT"],
+    ["Tuple", "One complete ordered entry (row) representing a single entity instance.", "(101, Rahul, 21, IT)"],
+    ["Attribute", "A named property (column) describing a characteristic of every tuple in the relation.", "SID, SNAME, AGE, BRANCH_ID"],
+    ["Domain", "The pool of valid/permitted values an attribute is allowed to draw from.", "AGE allowed only from positive numbers (e.g., >= 18)"],
+    ["Relation Schema", "The fixed blueprint/definition: relation name + its attribute names (and domains/constraints).", "STUDENT(SID, SNAME, BRANCH_ID)"],
+    ["Relation Instance", "The snapshot of actual tuples currently stored inside the relation at a given moment.", "Current 3 student rows saved right now"]
+  ]'
+/>
+
+<TechnicalNote title="Theory vs. Visual Display">
+In strict mathematical theory, a **relation** is an unordered *set* of unique tuples. In everyday database work, software renders a relation visually as a **table** with visible rows and ordered columns—which is why practical tools allow row ordering (`ORDER BY`) even though the logical relation itself has no inherent row order.
+</TechnicalNote>
+
+---
+
+## Meet Dr. Edgar F. Codd
+
+In 1970, while working at IBM, **Dr. Edgar F. Codd** published a landmark paper (*A Relational Model of Data for Large Shared Data Banks*). Before Codd, developers often wrote brittle code tied to physical disk pointer hierarchies or network chains. Codd separated **logical structure** from **physical storage**: you describe *what* data you want in logical relations, and the RDBMS figures out *how* to fetch it.
+
+Later (in 1985), Codd introduced **Codd's 12 Rules (numbered 1 to 12, plus Rule 0 — 13 criteria total)** to evaluate whether a DBMS product truly qualifies as a relational database system—covering rules on the Information Rule, Guaranteed Access, Systematic Nulls, Online System Catalog (Metadata), Data Sublanguage, and Physical/Logical Data Independence.
+
+<CommonMistake title="Do Not Confuse Classroom Design Principles with the Complete Official Codd Rules">
+Many lecture notes highlight **four foundational relational design principles** alongside Codd's name. Those four principles are genuinely central to good relational design, **but they are NOT the complete set of Codd's 12+0 official rules**! Always clarify that Codd defined Rule 0 + Rules 1–12, while the four principles below capture essential practical foundations for building clean tables.
+</CommonMistake>
+
+---
+
+## Four Foundational Relational Principles from Classroom Practice
+
+### Principle 1 — Single (Atomic) Values in Cells
+
+Each cell in a well-structured relational table should hold **one single value** from its domain rather than packing multiple independent values into one field.
+
+**Before (Problematic multi-valued `PH_NO`):**
+
+| `SID` | `SNAME` | `PH_NO` |
+|---:|---|---|
+| `1` | `A` | `101, 102` |
+| `2` | `B` | `201` |
+
+**Improved (Atomic `PH_NO` values — introducing First Normal Form / `1NF`):**
+
+| `SID` | `SNAME` | `PH_NO` |
+|---:|---|---|
+| `1` | `A` | `101` |
+| `1` | `A` | `102` |
+| `2` | `B` | `201` |
+
+### Principle 2 — Multiple Related Tables Instead of One Giant Table
+
+Distinct real-world concepts belong in separate tables connected logically via shared identifier columns:
+
+**`STUDENT` Table**
+
+| `SID` | `SNAME` | `BRANCH_ID` |
+|---:|---|---:|
+| `1` | `A` | `10` |
+| `2` | `B` | `20` |
+
+**`BRANCH` Table**
+
+| `BRANCH_ID` | `BRANCH_NAME` |
+|---:|---|
+| `10` | `CS` |
+| `20` | `IT` |
+
+### Principle 3 — Metadata Describes the Structure
+
+An RDBMS tracks **data about data**—storing table names, column names, datatypes, constraints, and table relationships in its structural catalog/data dictionary.
+
+### Principle 4 — Data Validation Through Datatypes & Constraints
+
+Every stored value must obey its declared **datatype** (e.g., numeric vs. text) and **constraints** (e.g., required `NOT NULL`, unique `PRIMARY KEY`, or valid `AGE` checks) so bad rows cannot silently corrupt the table.
+
+---
+
+## Interactive Explorer: Relational Model & Codd Scope
+
+Click **Database**, **Table**, **Attribute**, or **Relationship** in the tree below—and inspect how Codd's 1970 paper, his 12+0 rules, and our 4 design principles relate cleanly.
+
+<RelationalModelVisualizer />
+
+---
+
+## Knowledge Checkpoint
+
+<KnowledgeCheck
+  question="In the relational model, what is a Domain?"
+  options='[
+    "A website URL hosting a college portal",
+    "The set of permitted/valid values from which an attribute can draw its values",
+    "The number of tables inside an entire RDBMS server",
+    "A duplicate backup copy of a database"
+  ]'
+  correctIndex="1"
+  explanation="A domain specifies the pool of legal values for an attribute—for example, integers >= 18 for an adult student age column."
+/>
+
+<KnowledgeCheck
+  question="How do Relation Schema and Relation Instance differ?"
+  options='[
+    "Schema is the structural blueprint (name + columns/constraints), while Instance is the actual snapshot of rows currently stored",
+    "Schema holds only phone numbers, while Instance holds only table names",
+    "Both words mean identical things",
+    "Schema changes with every inserted student row"
+  ]'
+  correctIndex="0"
+  explanation="A relation schema defines the stable structure such as STUDENT(SID, SNAME, BRANCH_ID), whereas the relation instance is the current set of tuples inside it."
+/>
+
+<KnowledgeCheck
+  question="Which statement about Dr. E. F. Codd and the four classroom relational principles is MOST accurate?"
+  options='[
+    "The 4 principles (single values, multiple tables, metadata, validation) are the complete official list of Codd\u0027s rules",
+    "Dr. E. F. Codd proposed the mathematical Relational Model (1970) and Rule 0 + 12 rules; the 4 teaching principles summarize core relational design fundamentals",
+    "Codd invented Excel spreadsheets before databases existed",
+    "Codd required packing multiple phone numbers into a single cell"
+  ]'
+  correctIndex="1"
+  explanation="The four classroom principles capture core practical design rules, while Codd\u0027s full formal rules comprise Rule 0 plus Rules 1 through 12."
+/>
+
+<KnowledgeCheck
+  question="Why does Principle 1 rewrite PH_NO = \u0027101, 102\u0027 into separate single-value entries?"
+  options='[
+    "Because commas break computer keyboards",
+    "So each attribute position holds one atomic value from its domain, introducing First Normal Form (1NF)",
+    "To make queries slower",
+    "So students cannot have more than one phone number in real life"
+  ]'
+  correctIndex="1"
+  explanation="Storing one atomic value per cell makes searching, updating, and validating individual phone numbers reliable—an essential requirement of 1NF."
+/>
+
+<KnowledgeCheck
+  question="In STUDENT(SID, SNAME, BRANCH_ID) and BRANCH(BRANCH_ID, BRANCH_NAME), how are the two tables connected?"
+  options='[
+    "By physical memory pointers typed manually by the student",
+    "Logically through matching key values in BRANCH_ID",
+    "By concatenating BRANCH_NAME into every SNAME cell",
+    "They cannot be connected in a relational database"
+  ]'
+  correctIndex="1"
+  explanation="Relational databases link tables logically using shared attribute values (Foreign Key BRANCH_ID matching Primary Key BRANCH_ID)."
+/>
 
 </ModeSection>
 
 <ModeSection mode="revise">
 
-## Exam Revision Placeholder
+## Exam Revision — Section 01: Relational Model & E. F. Codd
 
-Concise definitions, key facts, and revision notes for **Relational Model and E. F. Codd** will be added here in the next content phase.
+<ExamConceptCard
+  concept="Relational Model"
+  keywords='["Relation","Tuple","Attribute","Domain","Relation Schema","Relation Instance"]'
+  definition="A mathematical data model introduced by Dr. E. F. Codd in 1970 that organizes data as logical relations (visually displayed as 2D tables) of tuples (rows) and attributes (columns) over defined domains."
+  oneLiner="Models data logically as sets of tuples (tables) linked by shared values rather than physical pointers."
+  facts='[
+    "Relation ≈ Table (visual display); Tuple ≈ Row/Record; Attribute ≈ Column.",
+    "Schema = blueprint definition STUDENT(SID, SNAME, BRANCH_ID); Instance = actual stored tuples at a moment.",
+    "Domain = permitted value set for an attribute."
+  ]'
+  commonMistake="Equating the 4 practical classroom principles with the entirety of Codd\u0027s official 12 (+ Rule 0) rules."
+  likelyQuestions='[
+    "Define Relation, Tuple, Attribute, Domain, Relation Schema, and Relation Instance with examples.",
+    "Who introduced the relational model, and how do Codd\u0027s rules relate to relational design?"
+  ]'
+/>
+
+<ComparisonGrid
+  caption="Four Foundational Design Principles (Classroom Summary)"
+  headers='["Principle", "Core Idea", "Quick Example"]'
+  rows='[
+    ["1. Atomic Cell Values", "One single value per cell (1NF basis)", "Separate 101 and 102 instead of \u0027101, 102\u0027"],
+    ["2. Multiple Related Tables", "Separate entities linked logically by keys", "STUDENT(SID, SNAME, BRANCH_ID) -> BRANCH(BRANCH_ID, BRANCH_NAME)"],
+    ["3. Metadata", "System tracks table/column/rule definitions", "Table names, datatypes, constraints"],
+    ["4. Data Validation", "Datatypes & constraints guard stored values", "AGE numeric + CHECK (AGE >= 18)"]
+  ]'
+/>
+
+<FlashcardDeck
+  cards='[
+    {"front":"Who proposed the Relational Model in 1970?","back":"Dr. Edgar F. Codd (IBM Research)."},
+    {"front":"How do Relation Schema and Relation Instance differ?","back":"Schema is the structure/blueprint; Instance is the current snapshot of rows."},
+    {"front":"What is a Domain in the relational model?","back":"The set of legal/permitted values an attribute may hold."},
+    {"front":"Are the 4 classroom principles the complete official Codd rules?","back":"No—Codd\u0027s official criteria consist of Rule 0 plus 12 numbered rules (13 rules total)."}
+  ]'
+/>
+
+<MCQPractice
+  title="Section 01 Exam MCQ Practice"
+  questions='[
+    {
+      "id": "t03-s01-mcq1",
+      "question": "Which formal term describes the snapshot of actual rows stored inside STUDENT right now?",
+      "options": ["Domain", "Relation Schema", "Relation Instance", "Metadata"],
+      "correctIndex": 2,
+      "explanation": "A relation instance is the current set of tuples stored in a relation at a specific point in time."
+    },
+    {
+      "id": "t03-s01-mcq2",
+      "question": "What does Principle 1 (atomic cell values) introduce?",
+      "options": ["Object Inheritance", "First Normal Form (1NF)", "Physical disk blocks", "Network pointers"],
+      "correctIndex": 1,
+      "explanation": "Requiring single atomic values per attribute position is a core part of First Normal Form (1NF)."
+    },
+    {
+      "id": "t03-s01-mcq3",
+      "question": "Which scientist published \u0027A Relational Model of Data for Large Shared Data Banks\u0027?",
+      "options": ["Edgar F. Codd", "Alan Turing", "Bjarne Stroustrup", "Larry Ellison"],
+      "correctIndex": 0,
+      "explanation": "Dr. E. F. Codd introduced the relational model in 1970."
+    }
+  ]'
+/>
 
 </ModeSection>
 
 <ModeSection mode="interview">
 
-## Interview Preparation Placeholder
+## Interview Preparation — Section 01: Relational Model & E. F. Codd
 
-Targeted interview questions, model answers, and follow-ups for **Relational Model and E. F. Codd** will be added here in the next content phase.
+<InterviewQA
+  items='[
+    {
+      "id": "t03-s01-int1",
+      "category": "Definition-Based",
+      "question": "What is the Relational Model, and what did Dr. E. F. Codd contribute to databases?",
+      "modelAnswer": "The Relational Model, proposed by Dr. E. F. Codd in 1970, organizes data logically into mathematical relations (displayed as tables) of tuples and attributes over defined domains, separating logical queries from physical storage pointers.",
+      "detailedExplanation": "Before Codd, databases forced developers to traverse brittle tree or network disk paths. Codd showed that storing facts as relations linked purely by matching key values lets users declare what data they want while the RDBMS optimizes how to retrieve it.",
+      "example": "Connecting STUDENT(SID, SNAME, BRANCH_ID) to BRANCH(BRANCH_ID, BRANCH_NAME) via matching BRANCH_ID = 10.",
+      "commonMistakeToAvoid": "Saying Codd invented SQL syntax itself—Codd proposed the theoretical Relational Model; SQL grew afterward at IBM to query relational systems.",
+      "followUp": "How many rules did Codd later publish to define a true relational system?",
+      "interviewerExpects": "Appreciation of logical-physical separation, E. F. Codd\u0027s 1970 model, and key-based relationships."
+    },
+    {
+      "id": "t03-s01-int2",
+      "category": "Conceptual",
+      "question": "Explain Relation Schema vs. Relation Instance vs. Domain with a college student example.",
+      "modelAnswer": "Relation Schema is the fixed structural blueprint (STUDENT(SID, SNAME, BRANCH_ID)), Domain is the permitted value pool for each column (e.g., positive integer SID), and Relation Instance is the actual rows currently saved in the table.",
+      "detailedExplanation": "Students enroll and graduate every semester, changing the relation instance constantly, whereas the relation schema stays stable unless an explicit structural change is applied.",
+      "example": "Schema: STUDENT(SID, SNAME, PH_NO). Instance: {(1, \u0027A\u0027, \u0027101\u0027), (2, \u0027B\u0027, \u0027201\u0027)}. Domain of SID: positive integers.",
+      "followUp": "Why does a relational table still require validation even after the schema is defined?",
+      "interviewerExpects": "Accurate distinction between static structure (schema), value pool (domain), and live data snapshot (instance)."
+    },
+    {
+      "id": "t03-s01-int3",
+      "category": "Tricky",
+      "question": "Someone says: \u0027Codd\u0027s 4 rules are single values, multiple tables, metadata, and validation.\u0027 Is that technically accurate?",
+      "modelAnswer": "Not completely. Those four points are helpful classroom design principles summarizing relational foundations, whereas Codd\u0027s actual formal rules consist of Rule 0 plus 12 numbered rules (13 rules total) covering access guarantees, systematic nulls, online catalog, and data independence.",
+      "detailedExplanation": "Understanding the distinction prevents embarrassing confusion in university exams and technical interviews when asked about Codd\u0027s 12 rules.",
+      "example": "Codd\u0027s Rule 4 (Dynamic Online Catalog based on the relational model) aligns with metadata, while cell atomicity aligns with First Normal Form (1NF).",
+      "commonMistakeToAvoid": "Calling classroom summary principles the complete list of Codd\u0027s official rules.",
+      "followUp": "Which principle aligns most closely with First Normal Form (1NF)?",
+      "interviewerExpects": "Honest technical precision separating formal Codd 12+0 rules from beginner design summaries."
+    }
+  ]'
+/>
 
 </ModeSection>
