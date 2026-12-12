@@ -10,15 +10,19 @@
   "order": 2,
   "status": "published",
   "learningObjectives": [
-    "Define a Database Management System (DBMS) and its core responsibilities.",
+    "Define a Database Management System (DBMS) and explain how it mediates between users/applications and stored data.",
+    "Explain core DBMS responsibilities: storage management, security, authentication, authorization, data integrity, concurrency control, backup/recovery, and data independence.",
     "Compare Hierarchical, Network, Relational, and Object-Oriented DBMS models.",
-    "Understand what distinguishes an RDBMS from general DBMS software."
+    "Understand the relationship between DBMS, E. F. Codd's Relational Model, and RDBMS.",
+    "Explain tables (relations), rows (tuples), columns (attributes), cells, atomic values (1NF intro), related tables, metadata, datatypes, and constraints, and differentiate DBMS from RDBMS."
   ],
   "tags": [
     "dbms",
     "rdbms",
     "hierarchical",
     "network",
-    "object-oriented"
+    "object-oriented",
+    "codd",
+    "metadata"
   ]
 }

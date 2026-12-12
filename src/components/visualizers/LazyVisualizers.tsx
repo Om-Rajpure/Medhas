@@ -103,3 +103,31 @@ export const LazyCrudSimulatorVisualizer = dynamic(
     ),
   { ssr: false, loading: () => <VisualizerFallback label="CRUD Simulator" /> },
 );
+
+export const LazyDbmsIntroVisualizer = dynamic(
+  () =>
+    import("@/components/visualizers/DbmsIntroVisualizer").then((m) => m.DbmsIntroVisualizer),
+  { ssr: false, loading: () => <VisualizerFallback label="DBMS Architecture Explorer" /> },
+);
+
+export const LazyDbmsResponsibilitiesVisualizer = dynamic(
+  () =>
+    import("@/components/visualizers/DbmsResponsibilitiesVisualizer").then(
+      (m) => m.DbmsResponsibilitiesVisualizer,
+    ),
+  { ssr: false, loading: () => <VisualizerFallback label="DBMS Responsibility Explorer" /> },
+);
+
+export const LazyDbmsTypesVisualizer = dynamic(
+  () =>
+    import("@/components/visualizers/DbmsTypesVisualizer").then((m) => m.DbmsTypesVisualizer),
+  { ssr: false, loading: () => <VisualizerFallback label="DBMS Models Explorer" /> },
+);
+
+export const LazyRdbmsFoundationsVisualizer = dynamic(
+  () =>
+    import("@/components/visualizers/RdbmsFoundationsVisualizer").then(
+      (m) => m.RdbmsFoundationsVisualizer,
+    ),
+  { ssr: false, loading: () => <VisualizerFallback label="RDBMS Foundations Explorer" /> },
+);
