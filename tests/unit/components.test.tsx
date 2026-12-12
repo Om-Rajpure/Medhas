@@ -16,7 +16,11 @@ import {
 import { TopicSection } from "@/components/mdx/TopicSection";
 import { CrudSimulatorVisualizer } from "@/components/visualizers/CrudSimulatorVisualizer";
 import { DatabaseExplorerVisualizer } from "@/components/visualizers/DatabaseExplorerVisualizer";
+import { DbmsIntroVisualizer } from "@/components/visualizers/DbmsIntroVisualizer";
+import { DbmsResponsibilitiesVisualizer } from "@/components/visualizers/DbmsResponsibilitiesVisualizer";
+import { DbmsTypesVisualizer } from "@/components/visualizers/DbmsTypesVisualizer";
 import { EntityAttributeVisualizer } from "@/components/visualizers/EntityAttributeVisualizer";
+import { RdbmsFoundationsVisualizer } from "@/components/visualizers/RdbmsFoundationsVisualizer";
 import { SQLFoundationsExplorer } from "@/components/visualizers/SQLFoundationsExplorer";
 import { SQLJoinVisualizer } from "@/components/visualizers/SQLJoinVisualizer";
 import {
@@ -337,5 +341,48 @@ describe("Interactive learning components", () => {
     // WHERE danger visualizer
     fireEvent.click(screen.getByRole("button", { name: /Danger: Missing WHERE/i }));
     expect(screen.getByText(/ALL 3 rows in the table/i)).toBeInTheDocument();
+  });
+
+  it("Topic 02 visualizers render and respond accurately across Sections 01-04", () => {
+    render(
+      <>
+        <DbmsIntroVisualizer />
+        <DbmsResponsibilitiesVisualizer />
+        <DbmsTypesVisualizer />
+        <RdbmsFoundationsVisualizer />
+      </>,
+    );
+
+    // Section 01: DBMS Architecture Explorer
+    fireEvent.click(screen.getByRole("button", { name: "Step Next" }));
+    expect(
+      screen.getByText(/Management Layer \(e\.g\., Oracle, PostgreSQL, MySQL\)/i),
+    ).toBeInTheDocument();
+
+    // Section 02: Authentication vs Authorization + Concurrency Control
+    fireEvent.click(screen.getByRole("tab", { name: "Student" }));
+    expect(screen.getByText(/rahul_101@college\.edu/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Wrong Password" }));
+    expect(screen.getByText(/Blocked at Authentication:/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: "With DBMS Concurrency Control" }));
+    expect(screen.getByText(/Final Balance Stored: ₹2,000/i)).toBeInTheDocument();
+
+    // Section 03: Hierarchical Tree, Network Graph, 4-Model Comparison
+    fireEvent.click(screen.getByRole("button", { name: "Employee C" }));
+    expect(screen.getByText(/Selected Node: Employee C/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Priya/i }));
+    expect(screen.getByText(/sql & networks/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: /Object-Oriented DBMS/i }));
+    expect(screen.getByText(/CAD\/CAM engineering designs/i)).toBeInTheDocument();
+
+    // Section 04: Relational Table, Atomic Values 1NF, Two-Table Link, Metadata
+    fireEvent.click(screen.getByRole("tab", { name: "After (Atomic / 1NF Intro)" }));
+    expect(screen.getByText(/every PH_NO cell holds a single atomic value/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "BRANCH_ID = 20" }));
+    expect(screen.getByText(/B \(SID 2\)/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: "Database Data Dictionary" }));
+    expect(
+      screen.getByText(/Database Catalog \/ Data Dictionary Metadata \(Conceptual Sample\)/i),
+    ).toBeInTheDocument();
   });
 });

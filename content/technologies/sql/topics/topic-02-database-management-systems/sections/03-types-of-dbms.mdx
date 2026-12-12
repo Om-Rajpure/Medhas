@@ -237,10 +237,10 @@ Do not assume one DBMS model is universally superior in every scenario. RDBMS is
 
 <ModeSection mode="revise">
 
-## Exam Revision: Types of DBMS
+## Exam Revision — Section 03: Types of DBMS
 
 <ExamConceptCard
-  term="Hierarchical DBMS"
+  concept="Hierarchical DBMS"
   keywords='["Tree Structure","Root Node","Parent-Child","1:N Relationship","Single Parent"]'
   definition="A DBMS model that organizes data in an inverted tree of parent and child records, where a parent can have many children but a child has only one parent."
   oneLiner="Tree-based DBMS ideal for strict 1:N hierarchies like org charts, but rigid for M:N links."
@@ -249,17 +249,15 @@ Do not assume one DBMS model is universally superior in every scenario. RDBMS is
     "Supports 1:1 and 1:N relationships naturally.",
     "M:N requires data duplication or structural workarounds."
   ]'
-  mistakes='[
-    "Saying a child node can have multiple parents in the classic hierarchical model."
-  ]'
-  examQuestions='[
+  commonMistake="Saying a child node can have multiple parents in the classic hierarchical model."
+  likelyQuestions='[
     "Define Hierarchical DBMS with a neat tree diagram.",
     "Mention two advantages and two limitations of the hierarchical model."
   ]'
 />
 
 <ExamConceptCard
-  term="Network DBMS"
+  concept="Network DBMS"
   keywords='["Graph Structure","Multiple Parents","M:N Relationship","Links / Sets"]'
   definition="A DBMS model that arranges records in a graph-like structure using links, allowing each record to have multiple parent and child records."
   oneLiner="Graph-based DBMS supporting M:N relationships like Students <-> Courses."
@@ -268,16 +266,14 @@ Do not assume one DBMS model is universally superior in every scenario. RDBMS is
     "Represents many-to-many (M:N) relationships using owner-member links.",
     "Navigation relies on pointer paths, increasing structural complexity."
   ]'
-  mistakes='[
-    "Confusing Network DBMS (graph data model) with computer networking / LAN."
-  ]'
-  examQuestions='[
+  commonMistake="Confusing Network DBMS (graph data model) with computer networking / LAN."
+  likelyQuestions='[
     "How does Network DBMS differ from Hierarchical DBMS?"
   ]'
 />
 
 <ExamConceptCard
-  term="Relational DBMS (RDBMS)"
+  concept="Relational DBMS (RDBMS)"
   keywords='["Tables / Relations","Rows / Tuples","Columns / Attributes","Cell","E. F. Codd"]'
   definition="A DBMS based on E. F. Codd\u0027s relational model in which data is logically stored in two-dimensional tables (relations) made of rows (tuples) and columns (attributes)."
   oneLiner="Table-based DBMS where relationships use shared keys rather than physical pointers."
@@ -286,16 +282,14 @@ Do not assume one DBMS model is universally superior in every scenario. RDBMS is
     "Formal relational theory distinguishes set-based relations from physical table ordering.",
     "Most widely used model for structured transactional systems."
   ]'
-  mistakes='[
-    "Treating Row, Column, and Cell as interchangeable terms."
-  ]'
-  examQuestions='[
+  commonMistake="Treating Row, Column, and Cell as interchangeable terms."
+  likelyQuestions='[
     "Explain Table, Tuple, Attribute, and Cell with a STUDENT table example."
   ]'
 />
 
 <ExamConceptCard
-  term="Object-Oriented DBMS (OODBMS)"
+  concept="Object-Oriented DBMS (OODBMS)"
   keywords='["Class","Object","Attributes","Methods","Encapsulation"]'
   definition="A DBMS that stores information as objects containing both attributes (data) and methods (operations), supporting OOP principles like encapsulation and inheritance."
   oneLiner="Stores complete OOP objects directly—suited to CAD, GIS, and complex nested structures."
@@ -303,10 +297,8 @@ Do not assume one DBMS model is universally superior in every scenario. RDBMS is
     "Student class encapsulates attributes (studentId, name, branch) and methods (updateDetails(), displayDetails()).",
     "Reduces mismatch between OOP application code and database storage."
   ]'
-  mistakes='[
-    "Saying OODBMS stores only methods and no data."
-  ]'
-  examQuestions='[
+  commonMistake="Saying OODBMS stores only methods and no data."
+  likelyQuestions='[
     "Compare RDBMS and Object-Oriented DBMS with a Student example."
   ]'
 />
@@ -341,24 +333,28 @@ Do not assume one DBMS model is universally superior in every scenario. RDBMS is
   title="Section 03 Revision Quiz"
   questions='[
     {
+      "id": "t02-s03-mcq1",
       "question": "Which data model uses a root node, parent nodes, and child nodes where each child has only one parent?",
       "options": ["Network DBMS", "Hierarchical DBMS", "Relational DBMS", "Object-Oriented DBMS"],
       "correctIndex": 1,
       "explanation": "Hierarchical DBMS models data as a single-parent tree descending from a root node."
     },
     {
+      "id": "t02-s03-mcq2",
       "question": "A university wants to model Students enrolling in multiple Courses, where each Course has multiple Students. Which early pre-relational model explicitly used graph links for this M:N pattern?",
       "options": ["Hierarchical DBMS", "Network DBMS", "Flat text file", "Single-cell spreadsheet"],
       "correctIndex": 1,
       "explanation": "Network DBMS introduced graph-like links supporting multiple parent/owner relationships for M:N data."
     },
     {
+      "id": "t02-s03-mcq3",
       "question": "In the STUDENT table (SID=1, SNAME=\u0027A\u0027, BRANCH=\u0027CS\u0027), \u0027BRANCH\u0027 is an example of a(n):",
       "options": ["Tuple", "Attribute / Column", "Method", "Root node"],
       "correctIndex": 1,
       "explanation": "BRANCH is a vertical column representing an attribute (property) of every student record."
     },
     {
+      "id": "t02-s03-mcq4",
       "question": "Which statement about DBMS models is most technically accurate?",
       "options": [
         "RDBMS is universally best for every single workload on Earth",
@@ -376,48 +372,53 @@ Do not assume one DBMS model is universally superior in every scenario. RDBMS is
 
 <ModeSection mode="interview">
 
-## Interview Preparation: Types of DBMS
+## Interview Preparation — Section 03: Types of DBMS
 
 <InterviewQA
-  category="Basic"
-  question="What are the four main types of DBMS models?"
-  conciseAnswer="The four classic DBMS models are Hierarchical DBMS (tree-based), Network DBMS (graph-based), Relational DBMS (table-based), and Object-Oriented DBMS (object/class-based)."
-  detailedExplanation="Hierarchical arranges records in a strict parent-child tree; Network connects records in a flexible graph allowing multiple parents; Relational stores data in logical tables of rows and columns introduced by E. F. Codd; Object-Oriented stores encapsulated objects containing both attributes and methods."
-  example="Company -> HR/IT -> Employees fits a Hierarchical tree; Students <-> Courses fits a Network graph; STUDENT(SID, SNAME, BRANCH) fits RDBMS; a Student class with updateDetails() fits OODBMS."
-  interviewerExpects="Clear contrast of structure (tree vs graph vs table vs object) rather than just reciting four names."
-  commonMistakeToAvoid="Confusing DBMS types (data models) with specific vendor products like MySQL or Oracle alone."
-  followUp="Why did Relational DBMS become much more popular for business apps than Hierarchical or Network DBMS?"
-/>
-
-<InterviewQA
-  category="Conceptual"
-  question="What is the exact difference between Hierarchical DBMS and Network DBMS?"
-  conciseAnswer="Hierarchical DBMS uses a tree structure where each child has only one parent (1:N), whereas Network DBMS uses a graph structure allowing a child record to link to multiple parents (M:N)."
-  detailedExplanation="Because Hierarchical trees allow only a single parent per child, representing many-to-many scenarios like students taking multiple courses forces data duplication or complex links. Network DBMS solves this with explicit graph pointers between owners and members, though pointer navigation makes queries harder to adapt than SQL."
-  example="Employee reporting to strictly one department = Hierarchical. Student enrolled in SQL, DSA, and OS simultaneously = Network."
-  interviewerExpects="Recognition of the 1:N vs M:N distinction and tree vs graph topology."
-  followUp="Can an RDBMS represent both 1:N and M:N relationships without hardcoded physical pointers?"
-/>
-
-<InterviewQA
-  category="Definition-Based"
-  question="Are the terms Table, Row, Column, Relation, Tuple, and Attribute completely identical?"
-  conciseAnswer="They correspond closely, but formal relational theory uses Relation, Tuple, and Attribute with strict mathematical properties, whereas SQL/practical RDBMS uses Table, Row, and Column."
-  detailedExplanation="In E. F. Codd\u0027s relational model, a Relation is a mathematical set of unique tuples with unordered rows and columns. In practical SQL tables, implementations may allow duplicate rows unless a key is defined and preserve column order. Saying \u0027roughly corresponds\u0027 is accurate; treating them as blindly identical misses formal nuance."
-  example="In STUDENT(SID, SNAME, BRANCH), STUDENT is a table/relation, (1, A, CS) is a row/record/tuple, SNAME is a column/attribute, and \u0027CS\u0027 is a cell value."
-  interviewerExpects="Awareness of both practical SQL names and formal relational vocabulary—plus precision on how they relate."
-  followUp="What happens if a table stores two values inside a single cell?"
-/>
-
-<InterviewQA
-  category="Scenario-Based"
-  question="If an engineering team builds a 3D CAD design tool with nested geometries and custom behaviors, why might they consider an Object-Oriented DBMS alongside—or instead of—plain relational tables?"
-  conciseAnswer="Because 3D CAD entities are deeply nested objects bundling attributes and domain methods, which require complex mapping to flatten into normalized relational tables."
-  detailedExplanation="In an RDBMS, a complex geometric assembly must be split across many tables and reassembled via joins every time it loads. An OODBMS persists objects, references, inheritance hierarchies, and behaviors directly, eliminating much of that object-relational impedance mismatch for specialized engineering workloads."
-  example="Storing a Student or CADPart object with embedded sub-parts and methods like calculateVolume() or displayDetails()."
-  interviewerExpects="Understanding that while RDBMS dominates general business/transactional software, no single model is universally optimal for every structure."
-  commonMistakeToAvoid="Claiming OODBMS has replaced RDBMS or that RDBMS should be forced for every workload without tradeoffs."
-  followUp="What disadvantages would an OODBMS face if a finance team later wanted ad-hoc SQL reporting?"
+  items='[
+    {
+      "id": "t02-s03-int1",
+      "category": "Basic",
+      "question": "What are the four main types of DBMS models?",
+      "modelAnswer": "The four classic DBMS models are Hierarchical DBMS (tree-based), Network DBMS (graph-based), Relational DBMS (table-based), and Object-Oriented DBMS (object/class-based).",
+      "detailedExplanation": "Hierarchical arranges records in a strict parent-child tree; Network connects records in a flexible graph allowing multiple parents; Relational stores data in logical tables of rows and columns introduced by E. F. Codd; Object-Oriented stores encapsulated objects containing both attributes and methods.",
+      "example": "Company -> HR/IT -> Employees fits a Hierarchical tree; Students <-> Courses fits a Network graph; STUDENT(SID, SNAME, BRANCH) fits RDBMS; a Student class with updateDetails() fits OODBMS.",
+      "interviewerExpects": "Clear contrast of structure (tree vs graph vs table vs object) rather than just reciting four names.",
+      "commonMistakeToAvoid": "Confusing DBMS types (data models) with specific vendor products like MySQL or Oracle alone.",
+      "followUp": "Why did Relational DBMS become much more popular for business apps than Hierarchical or Network DBMS?"
+    },
+    {
+      "id": "t02-s03-int2",
+      "category": "Conceptual",
+      "question": "What is the exact difference between Hierarchical DBMS and Network DBMS?",
+      "modelAnswer": "Hierarchical DBMS uses a tree structure where each child has only one parent (1:N), whereas Network DBMS uses a graph structure allowing a child record to link to multiple parents (M:N).",
+      "detailedExplanation": "Because Hierarchical trees allow only a single parent per child, representing many-to-many scenarios like students taking multiple courses forces data duplication or complex links. Network DBMS solves this with explicit graph pointers between owners and members, though pointer navigation makes queries harder to adapt than SQL.",
+      "example": "Employee reporting to strictly one department = Hierarchical. Student enrolled in SQL, DSA, and OS simultaneously = Network.",
+      "interviewerExpects": "Recognition of the 1:N vs M:N distinction and tree vs graph topology.",
+      "followUp": "Can an RDBMS represent both 1:N and M:N relationships without hardcoded physical pointers?"
+    },
+    {
+      "id": "t02-s03-int3",
+      "category": "Definition-Based",
+      "question": "Are the terms Table, Row, Column, Relation, Tuple, and Attribute completely identical?",
+      "modelAnswer": "They correspond closely, but formal relational theory uses Relation, Tuple, and Attribute with strict mathematical properties, whereas SQL/practical RDBMS uses Table, Row, and Column.",
+      "detailedExplanation": "In E. F. Codd\u0027s relational model, a Relation is a mathematical set of unique tuples with unordered rows and columns. In practical SQL tables, implementations may allow duplicate rows unless a key is defined and preserve column order. Saying \u0027roughly corresponds\u0027 is accurate; treating them as blindly identical misses formal nuance.",
+      "example": "In STUDENT(SID, SNAME, BRANCH), STUDENT is a table/relation, (1, A, CS) is a row/record/tuple, SNAME is a column/attribute, and \u0027CS\u0027 is a cell value.",
+      "interviewerExpects": "Awareness of both practical SQL names and formal relational vocabulary—plus precision on how they relate.",
+      "followUp": "What happens if a table stores two values inside a single cell?"
+    },
+    {
+      "id": "t02-s03-int4",
+      "category": "Scenario-Based",
+      "question": "If an engineering team builds a 3D CAD design tool with nested geometries and custom behaviors, why might they consider an Object-Oriented DBMS alongside—or instead of—plain relational tables?",
+      "modelAnswer": "Because 3D CAD entities are deeply nested objects bundling attributes and domain methods, which require complex mapping to flatten into normalized relational tables.",
+      "detailedExplanation": "In an RDBMS, a complex geometric assembly must be split across many tables and reassembled via joins every time it loads. An OODBMS persists objects, references, inheritance hierarchies, and behaviors directly, eliminating much of that object-relational impedance mismatch for specialized engineering workloads.",
+      "example": "Storing a Student or CADPart object with embedded sub-parts and methods like calculateVolume() or displayDetails().",
+      "interviewerExpects": "Understanding that while RDBMS dominates general business/transactional software, no single model is universally optimal for every structure.",
+      "commonMistakeToAvoid": "Claiming OODBMS has replaced RDBMS or that RDBMS should be forced for every workload without tradeoffs.",
+      "followUp": "What disadvantages would an OODBMS face if a finance team later wanted ad-hoc SQL reporting?"
+    }
+  ]'
 />
 
 </ModeSection>

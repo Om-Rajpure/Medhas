@@ -123,6 +123,11 @@ test("all target viewports have zero horizontal overflow on lesson and practice 
       "/technologies/sql/topic-01-sql-database-fundamentals/entity-attribute-and-data",
       "/technologies/sql/topic-01-sql-database-fundamentals/introduction-to-database",
       "/technologies/sql/topic-01-sql-database-fundamentals/crud-operations",
+      "/technologies/sql/topic-02-database-management-systems",
+      "/technologies/sql/topic-02-database-management-systems/introduction-to-dbms",
+      "/technologies/sql/topic-02-database-management-systems/features-and-responsibilities-of-dbms",
+      "/technologies/sql/topic-02-database-management-systems/types-of-dbms",
+      "/technologies/sql/topic-02-database-management-systems/introduction-to-rdbms",
       "/technologies/sql/topic-04-oracle-character-large-object-data-types/char-data-type",
       "/technologies/sql/sql-joins-explained",
       "/practice",
@@ -342,6 +347,93 @@ test("SQL 5-Topic & Section architecture: overview, dedicated section pages, 3 m
   await expect(page.getByText(/Current `students` Table \(3 rows\)/i)).toBeVisible();
   await page.getByRole("button", { name: "Reset Dataset" }).click();
   await expect(page.getByText(/Current `students` Table \(3 rows\)/i)).toBeVisible();
+
+  expect(consoleErrors).toEqual([]);
+});
+
+test("Topic 02 DBMS & RDBMS sections, interactive visualizers, 3 modes, and Topic 01/03 navigation work end-to-end", async ({
+  page,
+}) => {
+  const consoleErrors: string[] = [];
+  page.on("console", (msg) => {
+    if (msg.type() === "error") consoleErrors.push(msg.text());
+  });
+  page.on("pageerror", (err) => consoleErrors.push(String(err)));
+
+  // 1. Topic 02 overview page shows 4 sections & navigates from/to Topic 01 and Section 01
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/technologies/sql/topic-02-database-management-systems");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Database Management Systems",
+  );
+  await expect(page.getByRole("link", { name: /Introduction to DBMS/i }).first()).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /Features and Responsibilities of DBMS/i }).first(),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: /Types of DBMS/i }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /Introduction to RDBMS/i }).first()).toBeVisible();
+
+  // 2. Section 01: Architecture explorer + mode persistence + knowledge checkpoint
+  await page.goto(
+    "/technologies/sql/topic-02-database-management-systems/introduction-to-dbms",
+  );
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Introduction to DBMS");
+  await page.getByRole("button", { name: "Step Next" }).click();
+  await expect(
+    page.getByText(/Management Layer \(e\.g\., Oracle, PostgreSQL, MySQL\)/i),
+  ).toBeVisible();
+
+  await page.getByRole("tab", { name: "Revise for Exams" }).click();
+  await expect(page.getByText(/Exam Revision — Section 01: Introduction to DBMS/i)).toBeVisible();
+  await page.getByRole("tab", { name: "Interview Preparation" }).click();
+  await expect(
+    page.getByText(/Interview Preparation — Section 01: Introduction to DBMS/i),
+  ).toBeVisible();
+  await page.getByRole("tab", { name: "Understand Completely" }).click();
+
+  // 3. Section 02: Role simulator & concurrency demo
+  await page.goto(
+    "/technologies/sql/topic-02-database-management-systems/features-and-responsibilities-of-dbms",
+  );
+  await page.getByRole("tab", { name: "Student" }).click();
+  await expect(page.getByText(/rahul_101@college\.edu/)).toBeVisible();
+  await page.getByRole("tab", { name: "With DBMS Concurrency Control" }).click();
+  await expect(page.getByText(/Final Balance Stored: ₹2,000/i)).toBeVisible();
+
+  // 4. Section 03: Hierarchical, Network & 4-Model comparison
+  await page.goto("/technologies/sql/topic-02-database-management-systems/types-of-dbms");
+  await page.getByRole("button", { name: "Employee C" }).click();
+  await expect(page.getByText(/Selected Node: Employee C/i)).toBeVisible();
+  await page.getByRole("button", { name: /Priya/i }).click();
+  await expect(page.getByText(/sql & networks/i)).toBeVisible();
+  await page.getByRole("tab", { name: /Object-Oriented DBMS/i }).click();
+  await expect(page.getByText(/CAD\/CAM engineering designs/i)).toBeVisible();
+
+  // 5. Section 04: Table explorer, 1NF atomic rows, Two-table relationship, Metadata & Next Topic link
+  await page.goto(
+    "/technologies/sql/topic-02-database-management-systems/introduction-to-rdbms",
+  );
+  await page.getByRole("tab", { name: "After (Atomic / 1NF Intro)" }).click();
+  await expect(page.getByText(/every PH_NO cell holds a single atomic value/i)).toBeVisible();
+  await page.getByRole("button", { name: "BRANCH_ID = 20" }).click();
+  await expect(page.getByText(/B \(SID 2\)/i)).toBeVisible();
+  await page.getByRole("tab", { name: "Database Data Dictionary" }).click();
+  await expect(
+    page.getByText(/Database Catalog \/ Data Dictionary Metadata \(Conceptual Sample\)/i),
+  ).toBeVisible();
+
+  await page.getByRole("tab", { name: "Revise for Exams" }).click();
+  await expect(page.getByText(/Section 04 Revision Quiz/i)).toBeVisible();
+  await page.getByRole("tab", { name: "Interview Preparation" }).click();
+  await expect(page.getByText(/What is the difference between DBMS and RDBMS\?/i)).toBeVisible();
+  await page.getByRole("tab", { name: "Understand Completely" }).click();
+
+  const nextTopicLink = page.getByRole("link", {
+    name: /Next Topic · Topic 03/i,
+  });
+  await expect(nextTopicLink).toBeVisible();
+  await nextTopicLink.click();
+  await page.waitForURL(/\/technologies\/sql\/topic-03-relational-database-concepts$/);
 
   expect(consoleErrors).toEqual([]);
 });

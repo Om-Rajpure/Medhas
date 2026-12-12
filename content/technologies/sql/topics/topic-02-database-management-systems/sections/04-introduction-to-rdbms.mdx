@@ -273,10 +273,10 @@ To keep Topic 02 focused without cramming the whole SQL syllabus onto one page:
 
 <ModeSection mode="revise">
 
-## Exam Revision: Introduction to RDBMS
+## Exam Revision — Section 04: Introduction to RDBMS
 
 <ExamConceptCard
-  term="RDBMS (Relational Database Management System)"
+  concept="RDBMS (Relational Database Management System)"
   fullForm="Relational Database Management System"
   keywords='["E. F. Codd","Relations / Tables","Tuples","Attributes","SQL"]'
   definition="A DBMS based on Dr. E. F. Codd\u0027s relational model that organizes data logically into two-dimensional tables (relations) of rows and columns, interconnected by shared key values."
@@ -286,18 +286,15 @@ To keep Topic 02 focused without cramming the whole SQL syllabus onto one page:
     "Table ≈ Relation, Row ≈ Record/Tuple, Column ≈ Attribute, Cell = Individual value.",
     "Relationships between tables are logical (via keys), independent of physical storage."
   ]'
-  mistakes='[
-    "Calling atomicity the entirety of E. F. Codd\u0027s rules.",
-    "Confusing the theoretical Relational Model with RDBMS software."
-  ]'
-  examQuestions='[
+  commonMistake="Calling atomicity the entirety of E. F. Codd\u0027s rules, or confusing the theoretical Relational Model with RDBMS software."
+  likelyQuestions='[
     "Define RDBMS and explain its relationship with DBMS and E. F. Codd\u0027s relational model.",
     "Differentiate between DBMS and RDBMS in tabular form."
   ]'
 />
 
 <ExamConceptCard
-  term="Atomic Values & First Normal Form (1NF) Preview"
+  concept="Atomic Values & First Normal Form (1NF) Preview"
   keywords='["Atomic Value","Single Value per Cell","1NF","No Multi-valued Cells"]'
   definition="Atomicity in relational tables means every cell holds a single, indivisible value rather than comma-separated lists like \u0027201, 202\u0027."
   oneLiner="One cell = one value (never pack multiple phone numbers into one field)."
@@ -305,16 +302,14 @@ To keep Topic 02 focused without cramming the whole SQL syllabus onto one page:
     "Multi-valued cells break simple filtering, indexing, and updates.",
     "Atomic column values form a core requirement of First Normal Form (1NF)."
   ]'
-  mistakes='[
-    "Storing multiple values like \u0027CS, IT\u0027 or \u0027201, 202\u0027 inside one column cell."
-  ]'
-  examQuestions='[
+  commonMistake="Storing multiple values like \u0027CS, IT\u0027 or \u0027201, 202\u0027 inside one column cell."
+  likelyQuestions='[
     "Illustrate how non-atomic PH_NO values are converted into atomic rows."
   ]'
 />
 
 <ExamConceptCard
-  term="Metadata (Data About Data)"
+  concept="Metadata (Data About Data)"
   keywords='["Data About Data","File Metadata","System Catalog","Data Dictionary"]'
   definition="Metadata is descriptive information about data—such as file format/size/resolution for files, or table names, column names, data types, and constraints inside an RDBMS system catalog."
   oneLiner="Data describing the structure, rules, or properties of other data."
@@ -322,16 +317,14 @@ To keep Topic 02 focused without cramming the whole SQL syllabus onto one page:
     "Photo data = image pixels; Photo metadata = filename, size, format, resolution.",
     "RDBMS structural metadata lives in system catalogs / data dictionaries (names differ by vendor)."
   ]'
-  mistakes='[
-    "Thinking metadata applies only to files OR only to database tables—it applies to both."
-  ]'
-  examQuestions='[
+  commonMistake="Thinking metadata applies only to files OR only to database tables—it applies to both."
+  likelyQuestions='[
     "What is metadata? Give one file example and one RDBMS example."
   ]'
 />
 
 <ExamConceptCard
-  term="Data Validation: Data Types & Constraints"
+  concept="Data Validation: Data Types & Constraints"
   keywords='["Data Types","NOT NULL","UNIQUE","PRIMARY KEY","FOREIGN KEY"]'
   definition="RDBMS validates table entries using Data Types (kind of value: numeric, character, date) and Constraints (integrity rules such as NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY)."
   oneLiner="Data types check value format; constraints enforce business integrity rules."
@@ -339,10 +332,8 @@ To keep Topic 02 focused without cramming the whole SQL syllabus onto one page:
     "PRIMARY KEY ensures unique, non-null row identity.",
     "FOREIGN KEY links child rows to an existing parent row across tables."
   ]'
-  mistakes='[
-    "Assuming SQL data types work identically without checking the specific RDBMS dialect."
-  ]'
-  examQuestions='[
+  commonMistake="Assuming SQL data types work identically without checking the specific RDBMS dialect."
+  likelyQuestions='[
     "Explain how data types and constraints together protect RDBMS table integrity."
   ]'
 />
@@ -378,12 +369,14 @@ To keep Topic 02 focused without cramming the whole SQL syllabus onto one page:
   title="Section 04 Revision Quiz"
   questions='[
     {
+      "id": "t02-s04-mcq1",
       "question": "Which scientist formulated the Relational Model upon which RDBMS systems are built?",
       "options": ["James Gosling", "Dr. Edgar F. Codd", "Dennis Ritchie", "Donald Knuth"],
       "correctIndex": 1,
       "explanation": "Dr. E. F. Codd introduced the relational model and published Codd\u0027s 12 rules plus Rule 0."
     },
     {
+      "id": "t02-s04-mcq2",
       "question": "If a student photo is stored in a college system, which item represents METADATA?",
       "options": [
         "The image itself",
@@ -395,12 +388,14 @@ To keep Topic 02 focused without cramming the whole SQL syllabus onto one page:
       "explanation": "Metadata describes data—resolution, file size, format, and filename describe the photo without being the image content itself."
     },
     {
+      "id": "t02-s04-mcq3",
       "question": "Which constraint prevents two students from sharing the same email address while still allowing other attributes to vary?",
       "options": ["UNIQUE", "FOREIGN KEY", "Metadata", "Hierarchy"],
       "correctIndex": 0,
       "explanation": "UNIQUE ensures all non-null values in a column are distinct across rows."
     },
     {
+      "id": "t02-s04-mcq4",
       "question": "Splitting multi-valued \u0027201, 202\u0027 phone entries into atomic single values introduces which relational concept?",
       "options": ["Object encapsulation", "First Normal Form (1NF) atomicity", "Physical tree pointers", "Database recovery"],
       "correctIndex": 1,
@@ -413,47 +408,52 @@ To keep Topic 02 focused without cramming the whole SQL syllabus onto one page:
 
 <ModeSection mode="interview">
 
-## Interview Preparation: Introduction to RDBMS
+## Interview Preparation — Section 04: Introduction to RDBMS
 
 <InterviewQA
-  category="Definition-Based"
-  question="What is the difference between DBMS and RDBMS?"
-  conciseAnswer="A DBMS is general software for managing databases under any model (trees, graphs, documents, objects, or tables), whereas an RDBMS specifically implements E. F. Codd\u0027s relational model using logical tables connected by keys."
-  detailedExplanation="Every RDBMS is a DBMS, just as every Python list is a data structure—but not every DBMS is relational. General DBMS products differ widely in query languages, security, and backup mechanisms. RDBMS systems standardize around tabular relations, declarative integrity constraints (PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE), and typically SQL (with vendor-specific dialects)."
-  example="IBM IMS (Hierarchical DBMS) vs Oracle Database or PostgreSQL (RDBMS)."
-  interviewerExpects="Nuanced distinction without sweeping myths like \u0027DBMS has zero security/relationships and RDBMS does everything identically.\u0027"
-  commonMistakeToAvoid="Claiming DBMS stores data only in unlinked flat files or that every DBMS uses SQL."
-  followUp="Can a single RDBMS table be linked to another table without physical disk pointers?"
-/>
-
-<InterviewQA
-  category="Conceptual"
-  question="What are atomic values, and why does an RDBMS avoid storing multiple values like \u0027201, 202\u0027 in one cell?"
-  conciseAnswer="An atomic value is a single, indivisible value per cell. Storing \u0027201, 202\u0027 in one field breaks clean querying, indexing, type validation, and updates—violating First Normal Form (1NF)."
-  detailedExplanation="If PH_NO contains \u0027201, 202\u0027, checking if a phone number exists requires slow substring parsing, a numeric data type cannot be enforced, and deleting just \u0027202\u0027 requires rewriting part of a string. Separating values into atomic cells (and eventually into a linked phone table) preserves clean relational querying."
-  example="Converting row (2, B, IT, \u0027201, 202\u0027) into atomic phone entries for 201 and 202."
-  interviewerExpects="Practical pain points (querying, updating, validating) linked accurately to 1NF—not falsely claiming atomicity is all of Codd\u0027s 12 rules."
-  followUp="If we repeat SID=2, SNAME=\u0027B\u0027 across two phone rows, what new duplication issue appears and how do multiple tables solve it?"
-/>
-
-<InterviewQA
-  category="Conceptual"
-  question="What is metadata? Explain both a real-world file example and an RDBMS example."
-  conciseAnswer="Metadata is data about data. For a student photo file, metadata is its filename, size, format, and resolution; in an RDBMS, metadata is table definitions, column names, data types, and constraints stored in the system catalog."
-  detailedExplanation="Applications rely on metadata to interpret raw bytes correctly. An OS reads image resolution and JPEG headers to display a photo; similarly, an RDBMS consults its system catalog/data dictionary before executing SQL so it knows which columns exist, which types they accept, and which constraints must pass. Different RDBMS vendors expose this catalog via different system views."
-  example="Photo data vs {filename: \u0027rahul.jpg\u0027, size: \u0027145 KB\u0027, resolution: \u0027600x600\u0027}; STUDENT rows vs {table: \u0027STUDENT\u0027, column: \u0027SID\u0027, type: \u0027NUMBER\u0027, rule: \u0027PRIMARY KEY\u0027}."
-  interviewerExpects="Clear separation of actual payload data vs descriptive structural/file metadata, without assuming one universal catalog table name."
-  followUp="Which of Codd\u0027s rules requires an RDBMS to expose its metadata in relational form?"
-/>
-
-<InterviewQA
-  category="Tricky"
-  question="Suppose a candidate says: \u0027E. F. Codd created RDBMS, and Codd\u0027s rule just means every cell holds one value and every database uses identical SQL.\u0027 What three corrections would you give?"
-  conciseAnswer="First, Codd proposed the theoretical Relational Model (not one specific RDBMS product). Second, Codd defined 12 rules plus Rule 0 covering access, metadata, nulls, and independence—not merely cell atomicity (1NF). Third, SQL is widely used by RDBMSs, but dialects and features differ across vendors and non-relational DBMSs may not use SQL."
-  detailedExplanation="Separating theory (Relational Model) from implementation (RDBMS software), recognizing the scope of Codd\u0027s 13 rules vs 1NF atomicity, and understanding SQL dialect variation show genuine conceptual maturity rather than rote memorization."
-  example="Oracle uses VARCHAR2 and NUMBER, whereas PostgreSQL uses VARCHAR/TEXT and NUMERIC/INTEGER—same relational theory, different SQL dialects."
-  interviewerExpects="Precision on Codd\u0027s model vs RDBMS, Codd\u0027s 12+0 rules vs 1NF, and SQL dialect reality."
-  followUp="How do data types and constraints work together in an RDBMS before a row is saved?"
+  items='[
+    {
+      "id": "t02-s04-int1",
+      "category": "Definition-Based",
+      "question": "What is the difference between DBMS and RDBMS?",
+      "modelAnswer": "A DBMS is general software for managing databases under any model (trees, graphs, documents, objects, or tables), whereas an RDBMS specifically implements E. F. Codd\u0027s relational model using logical tables connected by keys.",
+      "detailedExplanation": "Every RDBMS is a DBMS, just as every Python list is a data structure—but not every DBMS is relational. General DBMS products differ widely in query languages, security, and backup mechanisms. RDBMS systems standardize around tabular relations, declarative integrity constraints (PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE), and typically SQL (with vendor-specific dialects).",
+      "example": "IBM IMS (Hierarchical DBMS) vs Oracle Database or PostgreSQL (RDBMS).",
+      "interviewerExpects": "Nuanced distinction without sweeping myths like \u0027DBMS has zero security/relationships and RDBMS does everything identically.\u0027",
+      "commonMistakeToAvoid": "Claiming DBMS stores data only in unlinked flat files or that every DBMS uses SQL.",
+      "followUp": "Can a single RDBMS table be linked to another table without physical disk pointers?"
+    },
+    {
+      "id": "t02-s04-int2",
+      "category": "Conceptual",
+      "question": "What are atomic values, and why does an RDBMS avoid storing multiple values like \u0027201, 202\u0027 in one cell?",
+      "modelAnswer": "An atomic value is a single, indivisible value per cell. Storing \u0027201, 202\u0027 in one field breaks clean querying, indexing, type validation, and updates—violating First Normal Form (1NF).",
+      "detailedExplanation": "If PH_NO contains \u0027201, 202\u0027, checking if a phone number exists requires slow substring parsing, a numeric data type cannot be enforced, and deleting just \u0027202\u0027 requires rewriting part of a string. Separating values into atomic cells (and eventually into a linked phone table) preserves clean relational querying.",
+      "example": "Converting row (2, B, IT, \u0027201, 202\u0027) into atomic phone entries for 201 and 202.",
+      "interviewerExpects": "Practical pain points (querying, updating, validating) linked accurately to 1NF—not falsely claiming atomicity is all of Codd\u0027s 12 rules.",
+      "followUp": "If we repeat SID=2, SNAME=\u0027B\u0027 across two phone rows, what new duplication issue appears and how do multiple tables solve it?"
+    },
+    {
+      "id": "t02-s04-int3",
+      "category": "Conceptual",
+      "question": "What is metadata? Explain both a real-world file example and an RDBMS example.",
+      "modelAnswer": "Metadata is data about data. For a student photo file, metadata is its filename, size, format, and resolution; in an RDBMS, metadata is table definitions, column names, data types, and constraints stored in the system catalog.",
+      "detailedExplanation": "Applications rely on metadata to interpret raw bytes correctly. An OS reads image resolution and JPEG headers to display a photo; similarly, an RDBMS consults its system catalog/data dictionary before executing SQL so it knows which columns exist, which types they accept, and which constraints must pass. Different RDBMS vendors expose this catalog via different system views.",
+      "example": "Photo data vs {filename: \u0027rahul.jpg\u0027, size: \u0027145 KB\u0027, resolution: \u0027600x600\u0027}; STUDENT rows vs {table: \u0027STUDENT\u0027, column: \u0027SID\u0027, type: \u0027NUMBER\u0027, rule: \u0027PRIMARY KEY\u0027}.",
+      "interviewerExpects": "Clear separation of actual payload data vs descriptive structural/file metadata, without assuming one universal catalog table name.",
+      "followUp": "Which of Codd\u0027s rules requires an RDBMS to expose its metadata in relational form?"
+    },
+    {
+      "id": "t02-s04-int4",
+      "category": "Tricky",
+      "question": "Suppose a candidate says: \u0027E. F. Codd created RDBMS, and Codd\u0027s rule just means every cell holds one value and every database uses identical SQL.\u0027 What three corrections would you give?",
+      "modelAnswer": "First, Codd proposed the theoretical Relational Model (not one specific RDBMS product). Second, Codd defined 12 rules plus Rule 0 covering access, metadata, nulls, and independence—not merely cell atomicity (1NF). Third, SQL is widely used by RDBMSs, but dialects and features differ across vendors and non-relational DBMSs may not use SQL.",
+      "detailedExplanation": "Separating theory (Relational Model) from implementation (RDBMS software), recognizing the scope of Codd\u0027s 13 rules vs 1NF atomicity, and understanding SQL dialect variation show genuine conceptual maturity rather than rote memorization.",
+      "example": "Oracle uses VARCHAR2 and NUMBER, whereas PostgreSQL uses VARCHAR/TEXT and NUMERIC/INTEGER—same relational theory, different SQL dialects.",
+      "interviewerExpects": "Precision on Codd\u0027s model vs RDBMS, Codd\u0027s 12+0 rules vs 1NF, and SQL dialect reality.",
+      "followUp": "How do data types and constraints work together in an RDBMS before a row is saved?"
+    }
+  ]'
 />
 
 </ModeSection>
