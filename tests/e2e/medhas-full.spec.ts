@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const VIEWPORTS = [320, 360, 375, 390, 430, 768, 1024, 1280, 1440];
+const VIEWPORTS = [320, 350, 360, 375, 390, 430, 768, 1024, 1280, 1440, 1920];
 
 test("draft lessons are strictly excluded from routes, search, listings, and sitemap", async ({
   page,
@@ -111,6 +111,7 @@ test("lesson pages with Python, NumPy, Pandas, and ML visualizers render with ze
 test("all target viewports have zero horizontal overflow on lesson and practice routes", async ({
   page,
 }) => {
+  test.setTimeout(120_000);
   for (const width of VIEWPORTS) {
     await page.setViewportSize({ width, height: 800 });
 

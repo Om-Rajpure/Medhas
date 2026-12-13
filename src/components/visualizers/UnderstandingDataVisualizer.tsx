@@ -123,7 +123,7 @@ export function UnderstandingDataVisualizer() {
           </button>
         </div>
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-5">
+        <div className="mt-4 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
           {[
             { label: "Name", value: name, setter: setName, id: "ud-name" },
             { label: "Age", value: age, setter: setAge, id: "ud-age" },

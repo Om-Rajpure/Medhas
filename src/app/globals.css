@@ -42,7 +42,12 @@
     color: #202020;
     font-family: var(--font-sans);
     line-height: 1.6;
-    overflow-x: clip;
+  }
+
+  img,
+  video,
+  canvas {
+    max-width: 100%;
   }
 
   code,
@@ -56,6 +61,14 @@
     outline: 2px solid #c65d25;
     outline-offset: 2px;
   }
+}
+
+.medhas-prose :where(p, li, dd, dt, h1, h2, h3, h4, blockquote) {
+  overflow-wrap: anywhere;
+}
+
+.medhas-prose :where(code):not(:where(pre code)) {
+  overflow-wrap: anywhere;
 }
 
 @media (prefers-reduced-motion: reduce) {

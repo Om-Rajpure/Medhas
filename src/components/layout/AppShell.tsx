@@ -106,9 +106,11 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
 
       {/* Mobile & Tablet Sticky Header */}
-      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border-warm bg-surface/95 px-3 backdrop-blur-sm sm:px-5 lg:hidden">
-        <BrandLogo variant="compact" />
-        <div className="flex items-center gap-1.5">
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-border-warm bg-surface/95 px-3 backdrop-blur-sm sm:h-16 sm:px-5 lg:hidden">
+        <div className="min-w-0">
+          <BrandLogo variant="compact" />
+        </div>
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <Link
             href="/search"
             aria-label="Search lessons and technologies"
@@ -139,9 +141,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           />
           <nav
             aria-label="Mobile navigation"
-            className="fixed inset-y-0 right-0 flex w-full max-w-xs flex-col border-l border-border-warm bg-surface shadow-xl"
+            className="fixed inset-y-0 right-0 flex w-full max-w-[min(20rem,100vw)] flex-col border-l border-border-warm bg-surface shadow-xl"
           >
-            <div className="flex h-16 items-center justify-between border-b border-border-warm px-4">
+            <div className="flex h-14 items-center justify-between border-b border-border-warm px-4 sm:h-16">
               <BrandLogo variant="compact" />
               <button
                 type="button"
@@ -195,7 +197,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               </div>
             </div>
 
-            <div className="border-t border-border-warm bg-canvas px-4 py-4 text-xs text-ink-muted">
+            <div className="border-t border-border-warm bg-canvas px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-xs text-ink-muted">
               <p className="font-semibold text-ink">{SITE_CONFIG.tagline}</p>
               <p className="mt-1">
                 MEDHAS is a product by{" "}
@@ -342,7 +344,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               onSubmit={handleSearchSubmit}
               role="search"
               aria-label="Global concept search"
-              className="relative w-full max-w-md"
+              className="relative min-w-0 flex-1 max-w-md"
             >
               <Search
                 className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-ink-muted"
@@ -358,15 +360,15 @@ export function AppShell({ children }: { children: ReactNode }) {
               />
             </form>
 
-            <div className="flex items-center gap-3">
-              <span className="rounded-lg border border-border-warm bg-canvas px-3 py-1.5 text-xs font-semibold text-ink-muted">
+            <div className="flex shrink-0 items-center gap-2.5 xl:gap-3">
+              <span className="hidden whitespace-nowrap rounded-lg border border-border-warm bg-canvas px-3 py-1.5 text-xs font-semibold text-ink-muted xl:inline-flex">
                 {SITE_CONFIG.tagline}
               </span>
               <Link
                 href="/practice"
-                className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand-orange px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-orange-hover"
+                className="inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-brand-orange px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-orange-hover"
               >
-                <Trophy className="h-4 w-4" aria-hidden="true" />
+                <Trophy className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Practice Arena</span>
               </Link>
             </div>
@@ -383,9 +385,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Mobile Bottom Quick-Access Bar */}
       <nav
         aria-label="Mobile bottom navigation"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-border-warm bg-surface/95 px-1 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] backdrop-blur-sm md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-border-warm bg-surface/95 px-1.5 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(32,32,32,0.06)] backdrop-blur-sm md:hidden"
       >
-        <ul className="grid grid-cols-5 gap-1">
+        <ul className="mx-auto grid max-w-md grid-cols-5 gap-1">
           {mobileBottomItems.map((item) => {
             const active = isRouteActive(pathname, item.href);
             const shortTitle =
@@ -395,11 +397,11 @@ export function AppShell({ children }: { children: ReactNode }) {
                   ? "Practice"
                   : item.label;
             return (
-              <li key={item.href}>
+              <li key={item.href} className="min-w-0">
                 <Link
                   href={item.href}
                   className={cn(
-                    "relative flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-1 text-[11px] font-semibold transition-colors",
+                    "relative flex min-h-11 min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-1 text-[11px] font-semibold leading-tight transition-colors",
                     active ? "text-brand-orange" : "text-ink-muted hover:text-ink",
                   )}
                 >
@@ -409,8 +411,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                       className="absolute top-0 h-0.5 w-7 rounded-full bg-brand-orange"
                     />
                   )}
-                  <NavIcon name={item.iconName} className="h-4.5 w-4.5" />
-                  <span className="truncate">{shortTitle}</span>
+                  <NavIcon name={item.iconName} className="h-4.5 w-4.5 shrink-0" />
+                  <span className="max-w-full truncate">{shortTitle}</span>
                 </Link>
               </li>
             );

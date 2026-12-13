@@ -170,7 +170,7 @@ const APPROVED_MDX_COMPONENTS = {
     return <CodeBlock code={extractText(children)} />;
   },
   table: ({ children }: ComponentPropsWithoutRef<"table">) => (
-    <div className="my-5 overflow-x-auto rounded-2xl border border-border-warm bg-surface">
+    <div className="my-5 min-w-0 max-w-full overflow-x-auto rounded-2xl border border-border-warm bg-surface">
       <table className="w-full min-w-[420px] border-collapse text-left text-sm">{children}</table>
     </div>
   ),

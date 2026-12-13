@@ -245,7 +245,7 @@ export function DbmsTypesVisualizer() {
           </div>
 
           {expanded.company && (
-            <div className="mt-2 ml-4 space-y-2 border-l-2 border-border-warm pl-4 sm:ml-6">
+            <div className="mt-2 ml-2 space-y-2 border-l-2 border-border-warm pl-2.5 sm:ml-6 sm:pl-4">
               {/* HR Branch */}
               <div>
                 <div className="flex items-center gap-1.5">
@@ -277,7 +277,7 @@ export function DbmsTypesVisualizer() {
                 </div>
 
                 {expanded.hr && (
-                  <div className="mt-2 ml-4 flex flex-wrap gap-2 border-l-2 border-border-warm pl-4">
+                  <div className="mt-2 ml-2 flex flex-wrap gap-2 border-l-2 border-border-warm pl-2.5 sm:ml-4 sm:pl-4">
                     {(["emp-a", "emp-b"] as TreeNodeId[]).map((id) => (
                       <button
                         key={id}
@@ -328,7 +328,7 @@ export function DbmsTypesVisualizer() {
                 </div>
 
                 {expanded.it && (
-                  <div className="mt-2 ml-4 flex flex-wrap gap-2 border-l-2 border-border-warm pl-4">
+                  <div className="mt-2 ml-2 flex flex-wrap gap-2 border-l-2 border-border-warm pl-2.5 sm:ml-4 sm:pl-4">
                     {(["emp-c", "emp-d"] as TreeNodeId[]).map((id) => (
                       <button
                         key={id}

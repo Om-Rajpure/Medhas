@@ -144,7 +144,7 @@ export function LinearRegressionVisualizer() {
           />
         </label>
 
-        <div className="flex items-center justify-between rounded-xl border border-border-warm bg-canvas p-3 text-xs">
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-border-warm bg-canvas p-3 text-xs">
           <span className="font-semibold text-ink">Inject Outlier (x=6, y=4)</span>
           <button
             type="button"

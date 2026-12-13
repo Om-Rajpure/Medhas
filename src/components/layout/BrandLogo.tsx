@@ -64,7 +64,7 @@ export function OfficialBrandBanner({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-2xl border border-border-warm bg-surface shadow-xs",
+        "aspect-[3/1] w-full overflow-hidden rounded-2xl border border-border-warm bg-surface shadow-xs",
         className,
       )}
     >
@@ -73,7 +73,8 @@ export function OfficialBrandBanner({ className }: { className?: string }) {
         alt="MEDHAS official brand identity — Learn. Experiment. Master."
         width={2172}
         height={724}
-        className="h-auto w-full object-contain"
+        sizes="(max-width: 1023px) calc(100vw - 4rem), 440px"
+        className="h-full w-full object-contain"
         priority
       />
     </div>

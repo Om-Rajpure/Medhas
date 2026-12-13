@@ -203,14 +203,16 @@ export function RelationalModelVisualizer() {
                   aria-pressed={selected === "relationship"}
                   onClick={() => setSelected("relationship")}
                   className={cn(
-                    "inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-3 py-1.5 font-bold",
+                    "inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-lg border px-3 py-1.5 text-left font-bold whitespace-normal break-words",
                     selected === "relationship"
                       ? "border-accent-green bg-accent-green text-white"
                       : "border-accent-green/40 bg-accent-green-soft/60 text-ink hover:border-accent-green",
                   )}
                 >
                   <Link2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>Link: STUDENT.BRANCH_ID &rarr; BRANCH.BRANCH_ID</span>
+                  <span className="min-w-0 break-all sm:break-normal">
+                    Link: STUDENT.BRANCH_ID &rarr; BRANCH.BRANCH_ID
+                  </span>
                 </button>
               </div>
 
@@ -408,7 +410,7 @@ export function Topic03ConceptMap() {
       <p className="text-xs font-bold tracking-wider text-ink-muted uppercase">
         How Topic 03 Connects Together
       </p>
-      <div className="mt-3 grid gap-2.5 sm:grid-cols-5">
+      <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
         {steps.map((step) => (
           <div
             key={step.num}

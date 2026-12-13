@@ -76,8 +76,8 @@ export function MermaidDiagram({
   }, [chart, safeId, mode]);
 
   return (
-    <figure className="my-5 overflow-hidden rounded-2xl border border-border-warm bg-surface p-4">
-      <div className="overflow-x-auto">
+    <figure className="my-5 min-w-0 max-w-full overflow-hidden rounded-2xl border border-border-warm bg-surface p-3.5 sm:p-4">
+      <div className="min-w-0 max-w-full overflow-x-auto">
         {failed ? (
           <pre className="rounded-xl bg-canvas p-3 font-mono text-xs text-ink-muted">
             {chart.trim()}

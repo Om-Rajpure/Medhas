@@ -57,16 +57,16 @@ export default async function TechnologyDetailPage({
     : starterLesson?.frontmatter.title ?? null;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-5xl px-3.5 py-6 sm:px-6 sm:py-8 lg:px-8">
       <Link
         href="/technologies"
         className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-ink-muted hover:text-brand-orange"
       >
-        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
         <span>All Technologies</span>
       </Link>
 
-      <header className="mt-4 rounded-2xl border border-border-warm bg-surface p-6 shadow-2xs sm:p-8">
+      <header className="mt-4 rounded-2xl border border-border-warm bg-surface p-4 shadow-2xs sm:p-8">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-lg border border-border-warm bg-canvas px-2.5 py-1 font-mono text-xs font-semibold text-ink-muted">
             {tech.category}
@@ -102,10 +102,10 @@ export default async function TechnologyDetailPage({
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <Link
               href={starterHref}
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand-orange px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-orange-hover"
+              className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-xl bg-brand-orange px-4 py-2.5 text-left text-sm font-bold text-white transition-colors hover:bg-brand-orange-hover sm:px-5"
             >
-              <span>Start with: {starterTitle}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <span className="min-w-0 break-words">Start with: {starterTitle}</span>
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </Link>
           </div>
         )}

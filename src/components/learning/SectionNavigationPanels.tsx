@@ -49,7 +49,7 @@ export function MobileSectionNav() {
   const viewedCount = ctx.sections.filter((s) => ctx.viewedSectionIds.includes(s.id)).length;
 
   return (
-    <div className="sticky top-[4.25rem] z-20 mb-4 xl:hidden">
+    <div className="sticky top-[3.75rem] z-20 mb-4 sm:top-[4.25rem] xl:hidden">
       <div className="overflow-hidden rounded-2xl border border-border-warm bg-surface/95 shadow-xs backdrop-blur-sm">
         <button
           ref={toggleBtnRef}

@@ -82,13 +82,13 @@ export function TopicSection({
       {ctx && total > 0 && (
         <div
           aria-label={`Section ${orderLabel} navigation`}
-          className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border-warm/90 bg-canvas/80 px-3 py-2.5"
+          className="mt-5 flex flex-col gap-2 rounded-xl border border-border-warm/90 bg-canvas/80 px-3 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
         >
           {prevSection ? (
             <button
               type="button"
               onClick={() => ctx.navigateToSection(prevSection.id)}
-              className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold text-ink hover:bg-surface hover:text-brand-orange"
+              className="inline-flex min-h-11 min-w-0 max-w-full items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold text-ink hover:bg-surface hover:text-brand-orange"
             >
               <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span className="truncate">
@@ -103,7 +103,7 @@ export function TopicSection({
             <button
               type="button"
               onClick={() => ctx.navigateToSection(nextSection.id)}
-              className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-lg bg-surface px-3 py-1.5 text-right text-xs font-bold text-brand-orange ring-1 ring-border-warm transition-colors hover:border-brand-orange hover:bg-brand-orange-tint/40"
+              className="inline-flex min-h-11 min-w-0 max-w-full items-center justify-between gap-1.5 rounded-lg bg-surface px-3 py-1.5 text-right text-xs font-bold text-brand-orange ring-1 ring-border-warm transition-colors hover:border-brand-orange hover:bg-brand-orange-tint/40 sm:justify-end"
             >
               <span className="truncate">
                 Next: {String(nextSection.order).padStart(2, "0")}. {nextSection.title}
@@ -115,7 +115,7 @@ export function TopicSection({
               type="button"
               onClick={() => markCompleted(ctx.lessonId, !isTopicCompleted)}
               className={cn(
-                "inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors",
+                "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors",
                 isTopicCompleted
                   ? "bg-accent-green text-white"
                   : "bg-brand-orange text-white hover:bg-brand-orange-hover",

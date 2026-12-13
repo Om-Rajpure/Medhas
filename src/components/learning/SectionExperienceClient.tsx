@@ -68,24 +68,32 @@ export interface SectionPageMetaProps {
 const MODE_OPTIONS: Array<{
   id: LearningMode;
   label: string;
+  shortLabel: string;
+  labelSuffix: string;
   icon: typeof BookOpenCheck;
   activeClass: string;
 }> = [
   {
     id: "understand",
     label: "Understand Completely",
+    shortLabel: "Understand",
+    labelSuffix: " Completely",
     icon: BookOpenCheck,
     activeClass: "bg-brand-orange text-white shadow-2xs",
   },
   {
     id: "revise",
     label: "Revise for Exams",
+    shortLabel: "Revise",
+    labelSuffix: " for Exams",
     icon: Zap,
     activeClass: "bg-ink text-white shadow-2xs",
   },
   {
     id: "interview",
     label: "Interview Preparation",
+    shortLabel: "Interview",
+    labelSuffix: " Preparation",
     icon: Briefcase,
     activeClass: "bg-accent-blue text-white shadow-2xs",
   },
@@ -188,7 +196,7 @@ function SectionInteractiveShell({
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div className="mx-auto max-w-7xl px-3.5 py-5 sm:px-6 sm:py-8 lg:px-8">
       {/* Breadcrumbs */}
       <nav
         aria-label="Breadcrumb"
@@ -206,7 +214,7 @@ function SectionInteractiveShell({
           Topic {meta.topicNumber}
         </Link>
         <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        <span className="font-semibold text-ink">
+        <span className="min-w-0 break-words font-semibold text-ink">
           Section {meta.sectionNumber}: {meta.sectionTitle}
         </span>
       </nav>
@@ -220,7 +228,7 @@ function SectionInteractiveShell({
           )}
         >
           {/* Section Header */}
-          <header className="rounded-2xl border border-border-warm bg-surface p-5 shadow-2xs sm:p-7">
+          <header className="rounded-2xl border border-border-warm bg-surface p-4 shadow-2xs sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <Link
@@ -256,7 +264,7 @@ function SectionInteractiveShell({
               <div
                 role="tablist"
                 aria-label="Section learning mode"
-                className="grid w-full grid-cols-1 gap-1 rounded-xl border border-border-warm bg-canvas p-1 sm:inline-flex sm:w-auto sm:flex-wrap"
+                className="grid w-full grid-cols-3 gap-1 rounded-xl border border-border-warm bg-canvas p-1 sm:inline-flex sm:w-auto sm:flex-wrap"
               >
                 {visibleModes.map((opt, idx) => {
                   const Icon = opt.icon;
@@ -274,12 +282,15 @@ function SectionInteractiveShell({
                       onClick={() => setMode(opt.id)}
                       onKeyDown={(e) => handleModeKeyDown(e, idx)}
                       className={cn(
-                        "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold transition-colors sm:justify-start",
+                        "inline-flex min-h-11 min-w-0 flex-col items-center justify-center gap-1 rounded-lg px-1.5 py-1.5 text-center text-[11px] leading-tight font-bold transition-colors sm:flex-row sm:justify-start sm:gap-1.5 sm:px-3 sm:py-2 sm:text-left sm:text-xs",
                         selected ? opt.activeClass : "text-ink-muted hover:text-ink",
                       )}
                     >
                       <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      <span>{opt.label}</span>
+                      <span className="max-w-full truncate sm:overflow-visible sm:whitespace-nowrap">
+                        {opt.shortLabel}
+                        <span className="sr-only sm:not-sr-only">{opt.labelSuffix}</span>
+                      </span>
                     </button>
                   );
                 })}
@@ -291,14 +302,14 @@ function SectionInteractiveShell({
                   onClick={() => toggleBookmark(meta.sectionId)}
                   aria-pressed={isBookmarked}
                   className={cn(
-                    "inline-flex min-h-11 items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors",
+                    "inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border px-3 py-2 text-xs font-bold transition-colors sm:flex-initial sm:px-3.5",
                     isBookmarked
                       ? "border-brand-orange bg-brand-orange-tint text-brand-orange"
                       : "border-border-warm bg-canvas text-ink hover:border-brand-orange/45",
                   )}
                 >
                   <Bookmark
-                    className={cn("h-4 w-4", isBookmarked && "fill-current")}
+                    className={cn("h-4 w-4 shrink-0", isBookmarked && "fill-current")}
                     aria-hidden="true"
                   />
                   <span>{isBookmarked ? "Bookmarked" : "Bookmark"}</span>
@@ -312,16 +323,16 @@ function SectionInteractiveShell({
                     }
                     aria-pressed={isCompleted}
                     className={cn(
-                      "inline-flex min-h-11 items-center gap-1.5 rounded-xl border px-4 py-2 text-xs font-bold transition-colors",
+                      "inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border px-3 py-2 text-xs font-bold transition-colors sm:flex-initial sm:px-4",
                       isCompleted
                         ? "border-accent-green bg-accent-green text-white"
                         : "border-border-warm bg-surface text-ink hover:border-accent-green hover:text-accent-green",
                     )}
                   >
                     {isCompleted ? (
-                      <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                      <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                     ) : (
-                      <Circle className="h-4 w-4" aria-hidden="true" />
+                      <Circle className="h-4 w-4 shrink-0" aria-hidden="true" />
                     )}
                     <span>{isCompleted ? "Completed" : "Mark Complete"}</span>
                   </button>
@@ -331,7 +342,7 @@ function SectionInteractiveShell({
           </header>
 
           {/* Mobile & Tablet Expandable Topic Section Navigation */}
-          <div className="sticky top-[4.25rem] z-20 mt-4 xl:hidden">
+          <div className="sticky top-[3.75rem] z-20 mt-4 sm:top-[4.25rem] xl:hidden">
             <div className="overflow-hidden rounded-2xl border border-border-warm bg-surface/95 shadow-xs backdrop-blur-sm">
               <button
                 ref={mobileToggleRef}
@@ -439,7 +450,7 @@ function SectionInteractiveShell({
           </div>
 
           {/* Server-rendered MDX Section Content */}
-          <div className="mt-5 min-w-0 max-w-full overflow-hidden rounded-2xl border border-border-warm bg-surface p-4 shadow-2xs sm:p-8">
+          <div className="mt-5 min-w-0 max-w-full rounded-2xl border border-border-warm bg-surface p-3.5 shadow-2xs sm:p-8">
             {children}
           </div>
 
@@ -496,7 +507,7 @@ function SectionInteractiveShell({
                   <span className="block text-[11px] font-bold text-ink-muted uppercase">
                     Previous Section · {meta.previousSection.sectionNumber}
                   </span>
-                  <span className="block truncate text-sm font-bold text-ink">
+                  <span className="block line-clamp-2 leading-snug text-sm font-bold text-ink">
                     {meta.previousSection.title}
                   </span>
                 </div>
@@ -511,7 +522,7 @@ function SectionInteractiveShell({
                   <span className="block text-[11px] font-bold text-ink-muted uppercase">
                     Topic Overview
                   </span>
-                  <span className="block truncate text-sm font-bold text-ink">
+                  <span className="block line-clamp-2 leading-snug text-sm font-bold text-ink">
                     Topic {meta.topicNumber}: {meta.topicTitle}
                   </span>
                 </div>
@@ -527,7 +538,7 @@ function SectionInteractiveShell({
                   <span className="block text-[11px] font-bold text-brand-orange uppercase">
                     Next Section · {meta.nextSection.sectionNumber}
                   </span>
-                  <span className="block truncate text-sm font-bold text-ink">
+                  <span className="block line-clamp-2 leading-snug text-sm font-bold text-ink">
                     {meta.nextSection.title}
                   </span>
                 </div>
@@ -542,7 +553,7 @@ function SectionInteractiveShell({
                   <span className="block text-[11px] font-bold text-brand-orange uppercase">
                     Next Topic · Topic {meta.nextTopic.topicNumber}
                   </span>
-                  <span className="block truncate text-sm font-bold text-ink">
+                  <span className="block line-clamp-2 leading-snug text-sm font-bold text-ink">
                     {meta.nextTopic.title}
                   </span>
                 </div>
@@ -557,7 +568,7 @@ function SectionInteractiveShell({
                   <span className="block text-[11px] font-bold text-brand-orange uppercase">
                     Learning Path
                   </span>
-                  <span className="block truncate text-sm font-bold text-ink">
+                  <span className="block line-clamp-2 leading-snug text-sm font-bold text-ink">
                     Return to {meta.technologyName} Path
                   </span>
                 </div>

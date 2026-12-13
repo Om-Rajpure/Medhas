@@ -109,8 +109,8 @@ export function PandasDataFrameExplorer() {
           ))}
         </div>
 
-        <label className="flex items-center gap-3 rounded-xl border border-border-warm bg-canvas px-3 py-2 text-xs">
-          <span className="font-semibold text-ink">
+        <label className="flex min-w-0 items-center gap-3 rounded-xl border border-border-warm bg-canvas px-3 py-2 text-xs">
+          <span className="shrink-0 font-semibold text-ink">
             score &gt;= <span className="font-mono text-brand-orange">{minScore}</span>
           </span>
           <input
@@ -120,7 +120,7 @@ export function PandasDataFrameExplorer() {
             step={5}
             value={minScore}
             onChange={(e) => setMinScore(Number(e.target.value))}
-            className="w-28 accent-[#C65D25]"
+            className="min-w-0 flex-1 max-w-36 accent-[#C65D25]"
           />
         </label>
       </div>

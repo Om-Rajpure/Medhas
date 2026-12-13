@@ -30,7 +30,7 @@ export function ModeSection({
     <div
       data-mode-section={targetMode}
       aria-hidden={!isActive}
-      className={isActive ? "space-y-4" : "hidden"}
+      className={isActive ? "min-w-0 max-w-full space-y-4" : "hidden"}
     >
       {children}
     </div>
@@ -174,13 +174,13 @@ export function ComparisonGrid({
   }
 
   return (
-    <div className="my-5 overflow-hidden rounded-2xl border border-border-warm bg-surface">
+    <div className="my-5 min-w-0 max-w-full overflow-hidden rounded-2xl border border-border-warm bg-surface">
       {caption && (
         <div className="border-b border-border-warm bg-canvas px-4 py-2.5 text-xs font-bold tracking-wide text-ink-muted uppercase">
           {caption}
         </div>
       )}
-      <div className="overflow-x-auto">
+      <div className="min-w-0 max-w-full overflow-x-auto">
         <table className="w-full min-w-[440px] border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-border-warm bg-surface-subtle">

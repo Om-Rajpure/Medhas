@@ -63,15 +63,15 @@ export function ExamConceptCard({
         )}
       </div>
 
-      <dl className="mt-3 space-y-2.5 text-sm leading-relaxed">
-        <div>
+      <dl className="mt-3 min-w-0 space-y-2.5 text-sm leading-relaxed">
+        <div className="min-w-0">
           <dt className="text-xs font-bold tracking-wider text-ink-muted uppercase">
             Standard Definition
           </dt>
           <dd className="mt-0.5 text-ink">{definition}</dd>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <dt className="text-xs font-bold tracking-wider text-ink-muted uppercase">
             One-Line Recall
           </dt>
@@ -112,10 +112,10 @@ export function ExamConceptCard({
         )}
 
         {syntax && (
-          <div>
+          <div className="min-w-0">
             <dt className="text-xs font-bold tracking-wider text-ink-muted uppercase">Syntax</dt>
-            <dd className="mt-1 overflow-x-auto rounded-xl bg-[#1E1D1B] p-3 font-mono text-xs text-[#F5F2ED]">
-              <pre className="m-0 whitespace-pre-wrap">{syntax}</pre>
+            <dd className="mt-1 min-w-0 max-w-full overflow-x-auto rounded-xl bg-[#1E1D1B] p-3 font-mono text-xs text-[#F5F2ED]">
+              <pre className="m-0 whitespace-pre-wrap break-words">{syntax}</pre>
             </dd>
           </div>
         )}

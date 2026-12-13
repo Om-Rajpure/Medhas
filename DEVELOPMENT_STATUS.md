@@ -1,7 +1,7 @@
 # MEDHAS — Development Status
 
-**Last Updated:** 2026-12-12  
-**Current Phase:** SQL Topic 03 Complete Educational Content & Interactive Learning Experiences Implemented
+**Last Updated:** 2026-12-13  
+**Current Phase:** Complete Mobile, Tablet & Desktop Responsiveness Audit & Optimization Implemented
 
 ---
 
@@ -91,3 +91,60 @@ All five sections of SQL Topic 03 (`content/technologies/sql/topics/topic-03-rel
 1. **Topics 04–05 Content Pending:** `Topic 04 — Oracle Character & Large Object Data Types` and `Topic 05 — Oracle Date & Numeric Data Types` retain structural placeholders pending the next content phases.
 2. **Client-Side Simulations:** Topic 03 interactive labs (`MetadataInspectorVisualizer`, `DataValidationLabVisualizer`, `AtomicAndMultiTableVisualizer`) are deterministic client simulations without any backend or arbitrary SQL execution.
 3. **Local Port 3000 Occupied:** An existing `next dev` process (`PID 9856`) held port `3000` locally, so Playwright E2E executed cleanly against a fresh build on port `3100` (`PLAYWRIGHT_PORT=3100`).
+
+---
+
+## 7. Mobile, Tablet & Desktop Responsiveness Audit & Optimization (`2026-12-13`)
+
+### Responsive Issues Discovered & Root Causes
+1. **Continue Learning & Bookmarks Horizontal Clipping (320px–350px):** `HomeDashboardClient.tsx` omitted `min-w-0` on its `lg:col-span-7` and `lg:col-span-5` grid columns while using single-line `truncate` on `lastVisitedLesson.title`, allowing long lesson titles (e.g., `NumPy Arrays, Slicing, and Broadcasting`) to expand the grid track past 350px and clip against `body { overflow-x: clip }`.
+2. **Silently Masked Text Overflow on 320px Lesson Pages:** `body { overflow-x: clip }` in `src/app/globals.css` hid real horizontal overflows. Removing it exposed a `339px` `scrollWidth` overflow at `320px` on `/technologies/sql/topic-02-database-management-systems/introduction-to-rdbms` caused by long slash-joined tokens (`Candidate/Composite/Primary/Foreign`) inside `.medhas-prose` / `TechnicalNote`.
+3. **Cramped Hero Sub-Cards (`Learning Modes` & `Tracks Covered`):** Unconditional `grid-cols-2` in `src/app/page.tsx` squeezed both cards to ~105–115px inner text width at 320–390px and at 1024px (`lg:col-span-5`).
+4. **Hero Top Badge Pill Wrapping:** `inline-flex rounded-full` without `flex-wrap` caused awkward multi-line pill wrapping on 320–375px screens.
+5. **1024px Desktop Top Bar Wrapping:** `SITE_CONFIG.tagline` badge and `Practice Arena` CTA wrapped to 3 and 2 lines at `1024px` due to missing `whitespace-nowrap`, `min-w-0 flex-1` on search, and hiding the secondary tagline pill below `xl`.
+6. **Bottom Navigation & Safe-Area Clearance:** Added `pb-[calc(5.5rem+env(safe-area-inset-bottom))]` on `Footer.tsx` and an upward separation shadow on the fixed mobile bottom nav (`AppShell.tsx`) so footer attribution links (`OS7`) and bottom content stay clear of the fixed bar across mobile screens.
+7. **Mobile Lesson/Section Mode Selector & Action Buttons:** Stacked 3-row mode tabs (`grid-cols-1`) pushed lesson content below the fold on 320–390px screens, and `"Mark Complete"` wrapped onto two lines at `320px`. Replaced with a compact 3-column mobile segmented control (`sr-only sm:not-sr-only` suffixes preserving accessible tab names) and single-line `Bookmark` / `Mark Complete` buttons.
+8. **Visualizer & Multi-Column Grid Squeezing:** Updated 5-column grids (`Topic03ConceptMap` in `RelationalModelVisualizer.tsx`, `UnderstandingDataVisualizer.tsx`), Practice Arena cards (`PracticeArenaClient.tsx`), `DbmsTypesVisualizer.tsx` tree indentation, `PandasDataFrameExplorer.tsx` range input width, and long link text in `RelationalModelVisualizer.tsx` (`Link: STUDENT.BRANCH_ID -> BRANCH.BRANCH_ID`) and `TechnologyDetailPage`.
+
+### Components & Files Modified
+- `src/app/globals.css`
+- `src/components/layout/AppShell.tsx`
+- `src/components/layout/BrandLogo.tsx`
+- `src/components/layout/Footer.tsx`
+- `src/app/page.tsx`
+- `src/components/learning/HomeDashboardClient.tsx`
+- `src/components/learning/LessonExperienceClient.tsx`
+- `src/components/learning/SectionExperienceClient.tsx`
+- `src/components/learning/SectionNavigationPanels.tsx`
+- `src/components/learning/TopicOverviewClient.tsx`
+- `src/components/learning/PracticeArenaClient.tsx`
+- `src/components/learning/ProgressDashboardClient.tsx`
+- `src/app/technologies/[slug]/page.tsx`
+- `src/components/mdx/CodeBlock.tsx`
+- `src/components/mdx/EducationalBlocks.tsx`
+- `src/components/mdx/MdxContent.tsx`
+- `src/components/mdx/MermaidDiagram.tsx`
+- `src/components/mdx/TopicSection.tsx`
+- `src/components/mdx/TopicStudyBlocks.tsx`
+- `src/components/visualizers/RelationalModelVisualizer.tsx`
+- `src/components/visualizers/UnderstandingDataVisualizer.tsx`
+- `src/components/visualizers/PandasDataFrameExplorer.tsx`
+- `src/components/visualizers/LinearRegressionVisualizer.tsx`
+- `src/components/visualizers/DbmsTypesVisualizer.tsx`
+- `tests/e2e/phase1-responsive.spec.ts`
+- `tests/e2e/medhas-full.spec.ts`
+
+### Viewports Tested
+All 11 target viewport widths verified in Chromium via Playwright: `320px`, `350px`, `360px`, `375px`, `390px`, `430px`, `768px`, `1024px`, `1280px`, `1440px`, and `1920px`.
+
+### Verification Results (Executed After Final Code Edit)
+- `npm run typecheck` (`tsc --noEmit`): **Passed** (0 errors)
+- `npm run lint` (`eslint .`): **Passed** (0 errors, 0 warnings)
+- `npm run build` (`next build`): **Passed** — 61/61 static/SSG routes + dynamic `/search`
+- `$env:PLAYWRIGHT_PORT="3100"; npm run test:e2e`: **Passed** — 23/23 Playwright E2E tests passed across all 11 viewports (`320px`–`1920px`), including zero horizontal overflow, bottom-navigation clearance (`OS7` attribution clears bottom bar), mobile navigation drawer, populated `Continue Learning` & `Bookmarks` clipping checks at `320px` & `350px`, and full Topic 01–03 + Practice Arena interactive suites.
+- `npm test` (`vitest run`): **27/28 passed** across 6 test files; 1 pre-existing date-sensitive test failed (`tests/unit/storage.test.ts:87`, `persists completions, bookmarks, quiz attempts, and clears cleanly`) because the test hardcodes `"2026-12-11"` while `repo.load()` checks streak against current system date `"2026-12-13"` (2 calendar days elapsed, resetting `currentStreak` to `0`).
+- **Visual Screenshot Inspection:** Verified screenshots captured in the session artifact directory across `320px`, `350px`, `375px`, `768px`, `1024px`, `1440px`, and `1920px` (top, mid, bottom, mobile drawer, section header, and populated `Continue Learning` / `Bookmarks` cards).
+
+### Remaining Known Issues (Responsive & Pre-Existing)
+1. **Pre-existing date-sensitive unit test:** `tests/unit/storage.test.ts:87` fails when system date is `>= 2026-12-13` because `"2026-12-11"` is hardcoded instead of a relative date (`toLocalDateKey()`). Left untouched as outside the responsiveness scope.
+2. **Topics 04–05 Content Pending:** `Topic 04` and `Topic 05` remain structural placeholders as noted above.

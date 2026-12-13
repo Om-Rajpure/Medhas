@@ -84,7 +84,7 @@ export function TopicOverviewClient({ topic }: { topic: TopicOverviewProps }) {
         : `Start with Section ${continueSection?.sectionNumber ?? "01"}`;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div className="mx-auto max-w-5xl px-3.5 py-5 sm:px-6 sm:py-8 lg:px-8">
       {/* Breadcrumbs */}
       <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-ink-muted">
         <Link href="/technologies" className="hover:text-brand-orange">
@@ -99,7 +99,7 @@ export function TopicOverviewClient({ topic }: { topic: TopicOverviewProps }) {
       </nav>
 
       {/* Topic Header */}
-      <header className="rounded-2xl border border-border-warm bg-surface p-5 shadow-2xs sm:p-7">
+      <header className="rounded-2xl border border-border-warm bg-surface p-4 shadow-2xs sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-lg border border-brand-orange/30 bg-brand-orange-tint px-2.5 py-1 font-mono text-xs font-bold text-brand-orange">
@@ -155,11 +155,11 @@ export function TopicOverviewClient({ topic }: { topic: TopicOverviewProps }) {
         </div>
 
         {/* Primary Continue Learning + Back to Path */}
-        <div className="mt-5 flex flex-wrap items-center gap-3">
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           {continueSection && (
             <Link
               href={continueSection.href}
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand-orange px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-orange-hover"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand-orange px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-orange-hover sm:w-auto"
             >
               <PlayCircle className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
               <span>{continueLabel}</span>
@@ -167,9 +167,9 @@ export function TopicOverviewClient({ topic }: { topic: TopicOverviewProps }) {
           )}
           <Link
             href={`/technologies/${topic.technologySlug}`}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-border-warm bg-canvas px-4 py-2.5 text-xs font-bold text-ink transition-colors hover:border-brand-orange/45 hover:text-brand-orange"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-border-warm bg-canvas px-4 py-2.5 text-xs font-bold text-ink transition-colors hover:border-brand-orange/45 hover:text-brand-orange sm:w-auto"
           >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Back to {topic.technologyName} Path</span>
           </Link>
         </div>

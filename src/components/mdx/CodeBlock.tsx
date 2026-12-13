@@ -43,20 +43,22 @@ export async function CodeBlock({
   }
 
   return (
-    <div className="my-5 overflow-hidden rounded-2xl border border-[#2D2A27] bg-[#1E1D1B] shadow-xs">
-      <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#272522] px-4 py-2.5">
+    <div className="my-5 min-w-0 max-w-full overflow-hidden rounded-2xl border border-[#2D2A27] bg-[#1E1D1B] shadow-xs">
+      <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-[#272522] px-3.5 py-2.5 sm:gap-3 sm:px-4">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="rounded-md bg-brand-orange/20 px-2 py-0.5 font-mono text-[11px] font-semibold text-brand-orange-soft uppercase">
+          <span className="shrink-0 rounded-md bg-brand-orange/20 px-2 py-0.5 font-mono text-[11px] font-semibold text-brand-orange-soft uppercase">
             {language?.replace(/^language-/, "") || "code"}
           </span>
           {title && (
             <span className="truncate font-mono text-xs text-white/75">{title}</span>
           )}
         </div>
-        <CopyCodeButton code={cleanCode} />
+        <div className="shrink-0">
+          <CopyCodeButton code={cleanCode} />
+        </div>
       </div>
 
-      <div className="overflow-x-auto p-4">
+      <div className="min-w-0 max-w-full overflow-x-auto p-3.5 sm:p-4">
         <pre className="m-0 font-mono text-[13px] leading-relaxed text-[#F5F2ED] sm:text-sm">
           <code>
             {lines
